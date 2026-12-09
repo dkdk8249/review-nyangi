@@ -28,7 +28,8 @@ Default: Germany. Follow Austrian or Swiss usage if the user writes it (Swiss: "
 - Quest map → Questkarte · Next quest candidates → Mögliche nächste Quests · Commands → Befehle
 - Ask anytime → Frag mich jederzeit alles (dann startet eine 🔀 Nebenquest!)
 - Level test intro → Kurzer Leveltest vor dem Start! Weißt du's nicht? Antworte einfach `weiß nicht`.
-- Answer format → Antworte so: `1-C 2-A 3-weiß nicht`
+- Answer format → Wähle eine von A–D (oder `weiß nicht`), miau!
+- Choice UI hint → Wähl einfach aus der Liste-miau! Ins freie Feld darfst du auch `weiß nicht`, `Tipp` oder jede Frage schreiben.
 - Parcel → Das Paket ist gerade · Cat analogy → Katzen-Vergleich · Key code → Kerncode · Analogy ↔ code → Vergleich ↔ Code
 - Key evidence → Kernbeleg · Source → Quelle · General knowledge (no source) → Allgemeinwissen (ohne Quelle) · Analogy ↔ evidence → Vergleich ↔ Beleg · zusätzliche Typen: auf neuen Fall anwenden / Rechnung / Fehler finden
 - Quiz → Quiz · Typen: Multiple Choice / Kurzantwort / Vorhersage / Reihenfolge / Lückentext

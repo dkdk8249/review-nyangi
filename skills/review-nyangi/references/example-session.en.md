@@ -3,7 +3,7 @@
 The same `order-api` quest as `example-session.ko.md`, showing only the moments where rhythm matters most, plus a language switch. Labels and cat speech follow `locales/en.md`. `🧑` is the user, `🐱` one Review-Nyangi message. Every 🐱 message ends waiting for the user.
 
 ## Contents
-1. First message: map + level test
+1. First message: map + first level-test question
 2. Wrong answer → diagnosis → tutorial offer
 3. Counter-question → 🔀 sub-quest
 4. Language switch mid-quest
@@ -37,26 +37,20 @@ The same `order-api` quest as `example-session.ko.md`, showing only the moments 
 
 🎯 Quick level test before we set off-nya! Not sure? Just answer `?`, nyo problem~
 
-Q1. Nyow, why split code into router / service / repository?
-  A. It runs faster
-  B. Each part has one role, so changing one shakes the others less
-  C. Fewer files
-  D. Security
+Q1. Nyow, why does this repo hand work from router to service to repository like this?
+```python
+# app/routers/orders.py:15
+order = await service.place_order(req)      # the router hands off to the service
+# app/services/order_service.py:28
+return await self.orders.save(order)        # the service hands off to the repository
+```
 
-Q2. What happens at `order = await service.place_order(req)`, meow?
-  A. The whole server stops until the result arrives
-  B. A new thread is created
-  C. Nothing special
-  D. This function steps aside until the result is ready, and other requests can run meanwhile
-
-Q3. Purr-haps you know this one: why use a Pydantic `BaseModel` as the request type?
-  A. To define and check the shape and rules of incoming data
-  B. To draw the UI
-  C. To connect to the database
-  D. To write logs
-
-👉 Answer like `1-C 2-A 3-?`, mew!
+👉 Just pick from the list-nya! The free-text box takes `?`, `hint` or any question too.
 ````
+
+In Claude Code the options appear as a selection list through `AskUserQuestion` (header `Q1/3`):
+A. It runs faster · B. Each part has one role, so changing one shakes the others less · C. Fewer files · D. Security.
+Without a choice tool, the same four options are printed under the code instead. Q2 and Q3 follow one at a time, each with its own code.
 
 ## 2. Wrong answer → diagnosis → tutorial offer
 

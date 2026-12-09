@@ -28,7 +28,8 @@ Default: France. If the user writes Québécois or Belgian/Swiss usage, follow i
 - Quest map → Carte de quête · Next quest candidates → Prochaines quêtes possibles · Commands → Commandes
 - Ask anytime → Pose-moi n'importe quelle question, n'importe quand (ça ouvre une 🔀 quête secondaire !)
 - Level test intro → Petit test de niveau avant de partir ! Tu ne sais pas ? Réponds `je sais pas`, c'est très bien.
-- Answer format → Réponds comme ça : `1-C 2-A 3-je sais pas`
+- Answer format → Choisis une réponse de A à D (ou `je sais pas`), miaou !
+- Choice UI hint → Choisis dans la liste-miaou ! Le champ libre accepte aussi `je sais pas`, `indice` ou n'importe quelle question.
 - Parcel → Le colis est à · Cat analogy → Analogie féline · Key code → Code clé · Analogy ↔ code → Analogie ↔ code
 - Key evidence → Élément de preuve clé · Source → Source · General knowledge (no source) → Connaissance générale (sans source) · Analogy ↔ evidence → Analogie ↔ preuve · types en plus : appliquer à un nouveau cas / calcul / trouver l'erreur
 - Quiz → Quiz · types : QCM / réponse courte / prédiction / remise en ordre / texte à trous

@@ -74,7 +74,7 @@ Use the stage template from SKILL.md [4] with these substitutions:
 
 ## 5. Quizzes, level test and boss for knowledge
 
-All quiz rules from SKILL.md [5] apply. Extra types that work well outside code:
+All quiz rules from SKILL.md [5] apply, including one question per message and the evidence inside the question (an excerpt, formula or table the question is about, with its location). Extra types that work well outside code:
 
 | Type | Example |
 |---|---|
@@ -84,7 +84,7 @@ All quiz rules from SKILL.md [5] apply. Extra types that work well outside code:
 | Sort / classify | "Which of these are requirements and which are effects?" |
 | Explain in one sentence | "Say in one sentence why slow mixing comes after fast mixing." Judge the key point, not wording |
 
-**Level test**: Q1 big picture ("what is this process for?"), Q2 a key term the material relies on, Q3 a prerequisite skill (units, basic probability, reading a balance sheet). Same answer-position and "don't know" rules.
+**Level test** (one question per message): Q1 big picture ("what is this process for?"), Q2 a key term the material relies on, Q3 a prerequisite skill (units, basic probability, reading a balance sheet). Same answer-position and "don't know" rules.
 
 **Misconceptions**: wrong options still map to concrete misconceptions. Typical sources outside code: everyday meaning of a technical word ("pressure", "significant", "interest"), reversing cause and effect, confusing a rule with its exception, ignoring base rates, mixing units.
 
@@ -156,27 +156,18 @@ On resume, if the user's document might have changed (new edition, edited notes)
 ⏩ 퀴즈 없이 바로 설명만 듣고 싶으면 `정답만`이라고 하라냥.
 ⌨️ 명령어: `힌트` · `맵` · `세이브` · `스킵`(튜토리얼) · `난이도 업/다운` · 궁금한 건 언제든 그냥 물어보라냥 (🔀 서브 퀘스트가 열린다냥!)
 
-🎯 출발 전 레벨 테스트다냥! 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
+🎯 출발 전 레벨 테스트다냥! (1/3) 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
 
-Q1. 베이즈 정리는 무엇을 하는 도구냥?
+Q1. 아래 식이 베이즈 정리다냥. 이 식은 무엇을 하는 도구냥?
+```text
+P(병|양성) = P(양성|병) × P(병) / P(양성)      ← 일반 지식(출처 없음)
+```
   A. 평균을 구하는 공식
   B. 새 증거를 보고 원래 믿음(확률)을 고쳐 쓰는 방법
   C. 표본 크기를 정하는 방법
   D. 두 변수의 상관관계를 재는 방법
 
-Q2. P(A|B)는 무슨 뜻이냥?
-  A. A와 B가 동시에 일어날 확률
-  B. A가 일어났을 때 B가 일어날 확률
-  C. A 또는 B가 일어날 확률
-  D. B가 일어났다는 걸 알 때 A가 일어날 확률
-
-Q3. 1,000명 중 1%는 몇 명이냥?
-  A. 10명
-  B. 1명
-  C. 100명
-  D. 0.1명
-
-👉 `1-C 2-A 3-모름`처럼 번호-보기로 답해달라냥!
+👉 A~D 중 하나로 답해달라냥! (`모름`도 괜찮다냥)
 ````
 
 A later stage's key-evidence block in the same quest:

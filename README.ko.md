@@ -73,7 +73,7 @@ AI 고양이가 코드베이스, PR, 내 질문, 그리고 어떤 주제나 문�
 |---|---|---|
 | 🗺️ | **데이터 흐름 스테이지** | 파일 순서가 아니라 데이터가 지나가는 길(진입 → 검증 → 로직 → 저장 → 응답)로 나눕니다. 📦 '택배'가 지금 어디서 어떤 모습인지 매 스테이지 보여줍니다. |
 | 🧶 | **실제 코드 + 쉬운 비유** | `경로:줄` 이 붙은 실제 발췌, 퀘스트 내내 이어지는 하나의 비유 세계관, 그리고 비유와 코드 줄의 1:1 연결. 코드가 아닌 주제에서는 쪽수·절·출처가 붙은 **핵심 근거**가 그 자리를 맡습니다. |
-| ❓ | **퀴즈 관문** | 객관식·단답형·예측형·순서·빈칸. 정답은 같은 메시지에 절대 쓰지 않고, 표현이 아니라 의미로 채점합니다. |
+| ❓ | **퀴즈 관문** | 한 번에 한 문제씩, 묻는 코드(또는 근거)를 항상 지문 안에 함께 보여줍니다. 객관식·단답형·예측형·순서·빈칸이 있고, Claude Code에서는 A~D를 목록에서 골라 답합니다. 정답은 같은 메시지에 절대 쓰지 않고, 표현이 아니라 의미로 채점합니다. |
 | 🎯 | **레벨 테스트** | 코드가 실제로 쓰는 개념에서 2~3문항. 🐣 아기냥 / 🐱 집냥이 / 🐯 호랑냥으로 시작해 진행 중 자동 조정. |
 | 🔎 | **힌트보다 진단 먼저** | 오답을 코드 디테일 놓침 / 앞 스테이지 연결 끊김 / 선행 지식 부족 / 판단 불가로 나눠 처방이 달라집니다. |
 | 🎓 | **선행 튜토리얼** | 최소 예제로 1~3스텝, 마지막엔 레포 코드로 다리 놓기. 언제든 `스킵`. |
@@ -133,7 +133,7 @@ AI 고양이가 코드베이스, PR, 내 질문, 그리고 어떤 주제나 문�
 3. **Customize › Skills** 에서 **+** → **Create skill › Upload a skill** 을 누르고 ZIP을 올립니다.
 4. 스킬을 켜고 "리뷰냥이 ㄱㄱ"라고 말해 보세요.
 
-메뉴 이름은 바뀔 수 있으니 최신 절차는 Anthropic 도움말 [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)를 참고하세요. Claude 계정에서 켠 스킬은 같은 계정으로 로그인한 Claude Code에서도 불러와집니다.
+Claude 앱에 올린 ZIP은 자동으로 업데이트되지 않습니다. [CHANGELOG.md](CHANGELOG.md)에 새 버전이 보이면 ZIP을 다시 받아 다시 올려 주세요. 메뉴 이름은 바뀔 수 있으니 최신 절차는 Anthropic 도움말 [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)를 참고하세요. Claude 계정에서 켠 스킬은 같은 계정으로 로그인한 Claude Code에서도 불러와집니다.
 
 ### 2. Claude Code 플러그인 (업데이트 받기 편함, 추천)
 
@@ -148,7 +148,12 @@ claude plugin install review-nyangi@review-nyangi
 /plugin install review-nyangi --marketplace dkdk8249/review-nyangi
 ```
 
-업데이트는 `claude plugin update review-nyangi@review-nyangi`.
+**자동 업데이트 켜기** — 이 저장소에 새 커밋이 올라오면 아무것도 안 해도 반영됩니다.
+
+1. Claude Code에서 `/plugin`을 실행하고 **Marketplaces**에서 **review-nyangi**를 선택해 **auto-update**를 켭니다.
+2. 플러그인에 버전을 고정하지 않아서 `main`의 커밋 하나하나가 새 버전으로 인식됩니다. 세션이 시작되면 Claude Code가 백그라운드에서 확인하고 설치합니다.
+
+자동 업데이트를 켜지 않았다면 세션에서 `/plugin marketplace update review-nyangi`, 셸에서 `claude plugin update review-nyangi@review-nyangi`로 직접 업데이트합니다. GitHub SSH 키가 없는 PC라면 `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` 환경 변수를 설정해야 세션 안에서 설치·업데이트가 HTTPS로 진행됩니다.
 
 ### 3. Claude Code 수동 설치
 
@@ -174,7 +179,7 @@ cp -r review-nyangi/skills/review-nyangi ~/.claude/skills/        # 모든 프�
 | 지식 퀘스트 | "리뷰냥이, 이 정수처리 노트로 퀘스트 하자" (파일 첨부) · "베이즈 정리를 퀘스트로 공부하고 싶어" |
 | 이어하기 | `💾 REVIEW-NYANGI SAVE` 블록 붙여넣기, 또는 "리뷰냥이 이어하기" |
 
-첫 응답은 항상 **퀘스트 맵**(스테이지 이름만, 스포일러 없음)과 짧은 **레벨 테스트**입니다. `1-B 2-D 3-모름`처럼 답하면 됩니다.
+첫 응답은 항상 **퀘스트 맵**(스테이지 이름만, 스포일러 없음)과 **레벨 테스트 첫 문제**입니다. 이후 문제는 한 번에 하나씩, 묻는 코드와 함께 나옵니다. Claude Code에서는 목록에서 골라 답하고, 다른 곳에서는 A~D를 입력하면 됩니다. 직접 입력란(또는 일반 메시지)에 `모름`, `힌트`, 궁금한 질문을 써도 됩니다.
 
 ### 명령어
 

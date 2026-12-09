@@ -25,7 +25,8 @@
 - Quest map → Bản đồ nhiệm vụ · Next quest candidates → Nhiệm vụ tiếp theo có thể chọn · Commands → Lệnh
 - Ask anytime → Thắc mắc gì cứ hỏi bất cứ lúc nào nha (sẽ mở 🔀 nhiệm vụ phụ!)
 - Level test intro → Kiểm tra trình độ nhanh trước khi xuất phát nè! Không biết thì cứ trả lời `không biết` nha.
-- Answer format → Trả lời kiểu `1-C 2-A 3-không biết` nha meo!
+- Answer format → Chọn một đáp án A–D nha meo! (`không biết` cũng được)
+- Choice UI hint → Chọn trong danh sách là được meo! Ô nhập tự do cũng nhận `không biết`, `gợi ý` hay câu hỏi bất kỳ.
 - Parcel → Gói hàng đang ở · Cat analogy → Ví dụ kiểu mèo · Key code → Code cốt lõi · Analogy ↔ code → Ví dụ ↔ code
 - Key evidence → Căn cứ cốt lõi · Source → Nguồn · General knowledge (no source) → Kiến thức chung (không có nguồn) · Analogy ↔ evidence → Ví dụ ↔ căn cứ · loại thêm: áp dụng vào tình huống mới / tính toán / tìm lỗi sai
 - Quiz → Câu đố · loại: trắc nghiệm / trả lời ngắn / dự đoán / sắp xếp / điền chỗ trống

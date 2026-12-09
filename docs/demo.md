@@ -4,6 +4,8 @@ First-turn outputs of Review-Nyangi on the sample material in [`examples/`](../e
 
 > These were produced by following the skill by hand during development and checked against the eval graders by the author, not by an independent run. Run `claude plugin eval` (see the README) for an independent check.
 
+Questions come **one at a time**, and each one shows the code (or evidence) it is about. The A–D options are printed as text here; in Claude Code they appear as a selection list through `AskUserQuestion`, with a free-text box for `don't know`, `hint` or any question.
+
 For full multi-turn walkthroughs (wrong answer → diagnosis → tutorial → return, sub-quests, save, boss, clear report) see [`example-session.ko.md`](../skills/review-nyangi/references/example-session.ko.md) and [`example-session.en.md`](../skills/review-nyangi/references/example-session.en.md). Knowledge quests are described in [`knowledge-quests.md`](../skills/review-nyangi/references/knowledge-quests.md).
 
 ## Contents
@@ -48,27 +50,18 @@ For full multi-turn walkthroughs (wrong answer → diagnosis → tutorial → re
 ⏩ 퀴즈 없이 정리만 듣고 싶으면 `정답만`이라고 하라냥.
 ⌨️ 명령어: `힌트` · `맵` · `세이브` · `스킵`(튜토리얼) · `난이도 업/다운` · `언어 <언어>` · `냥체 풀/살짝/끄기` · 궁금한 건 언제든 그냥 물어보라냥 (🔀 서브 퀘스트가 열린다냥!)
 
-🎯 출발 전 레벨 테스트다냥! 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
+🎯 출발 전 레벨 테스트다냥! (1/3) 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
 
-Q1. 정수장이 하는 일의 큰 목적에 가장 가까운 건 뭐냥?
+Q1. 노트의 한 줄 요약이다냥. 이 공정 전체의 큰 목적에 가장 가까운 건 뭐냥?
+> 원수 → (빠르게 섞어) 입자 전하 중화 → (천천히 섞어) 플록 키우기 → 가라앉히기 → 걸러내기 → 소독 → 저장·공급
+> — `water-treatment-notes.md` 「한 줄 요약」
+
   A. 물의 온도를 일정하게 맞추기
   B. 물맛을 달게 바꾸기
   C. 물을 빠르게 많이 퍼 올리기
   D. 탁한 입자와 병원성 미생물을 없애 마실 수 있는 물로 만들기
 
-Q2. 물속 아주 작은 입자(콜로이드)가 그냥 두면 잘 가라앉지 않는 주된 이유는 뭐냥?
-  A. 입자가 너무 무거워서
-  B. 입자들이 같은 전하를 띠어 서로 밀어내서
-  C. 물이 너무 차가워서
-  D. 입자가 물에 완전히 녹아 있어서
-
-Q3. 양(+)전하와 음(-)전하는 서로 어떻게 작용하냥?
-  A. 같은 전하끼리 끌어당긴다
-  B. 전하끼리는 서로 영향이 없다
-  C. 서로 다른 전하끼리 끌어당긴다
-  D. 어떤 전하든 항상 서로 밀어낸다
-
-👉 `1-C 2-A 3-모름`처럼 번호-보기로 답해달라냥!
+👉 A~D 중 하나로 답해달라냥! 직접 입력으로 `모름`·`힌트`·궁금한 질문을 써도 된다냥!
 ````
 
 ---
@@ -102,27 +95,21 @@ Q3. 양(+)전하와 음(-)전하는 서로 어떻게 작용하냥?
 
 ⌨️ コマンド：`ヒント` · `マップ` · `セーブ` · `スキップ`（チュートリアル）· `レベルアップ/ダウン` · `言語 <コード>` · `猫語 全開/控えめ/オフ` · 気になることはいつでも聞いてにゃ（🔀 サブクエストが始まるにゃ！）
 
-🎯 出発前のレベルテストだにゃ！わからなければ `わからない` と正直に答えてにゃ。
+🎯 出発前のレベルテストだにゃ！（1/3）わからなければ `わからない` と正直に答えてにゃ。
 
-Q1. コードを router / service / repository に分ける一番の理由はどれにゃ？
+Q1. このレポは下のように router → service → repository へ仕事を渡してるにゃ。こう分ける一番の理由はどれにゃ？
+```python
+# app/routers/orders.py:15
+order = await service.place_order(req)      # router は service に任せる
+# app/services/order_service.py:28
+return await self.orders.save(order)        # service は repository に任せる
+```
   A. 実行速度が上がるから
   B. ファイル数を減らすため
   C. 役割を分けて、片方を変えてももう片方が揺れにくくするため
   D. セキュリティのため
 
-Q2. `order = await service.place_order(req)` で `await` に来ると何が起きるにゃ？
-  A. この関数だけ一旦道を譲って、その間ほかのリクエストを処理できる
-  B. サーバー全体が結果が来るまで止まる
-  C. 新しいスレッドが作られる
-  D. 何も起きない
-
-Q3. Pydantic の `BaseModel` をリクエストの型に使う目的はどれにゃ？
-  A. 画面を描くため
-  B. データベースに接続するため
-  C. ログを残すため
-  D. 届いたデータの形とルールを決めてチェックするため
-
-👉 `1-A 2-B 3-わからない` のように番号-選択肢で答えてにゃ！
+👉 A〜Dから一つ選んでにゃ！自由入力欄に `わからない`・`ヒント`・質問を書いてもOKだにゃ。
 ````
 
 ---
@@ -154,21 +141,22 @@ Q3. Pydantic の `BaseModel` をリクエストの型に使う目的はどれに
 ⏩ Want just the answer-nya? Say `answer only` and I'll tell you straight, nyo quest needed~
 ⌨️ Commands: `hint` · `map` · `save` · `skip` (tutorials) · `level up/down` · `lang <code>` · `cat full/light/off` · Ask me anything anytime-nya! (it opens a 🔀 sub-quest)
 
-🎯 Quick level test, just 2 questions-nya! Not sure? Just answer `?`, nyo problem~
+🎯 Quick level test, just 2 questions-nya! (1/2) Not sure? Just answer `?`, nyo problem~
 
-Q1. Nyow, what does `coupon_code: str | None = None` mean?
+Q1. Nyow, what does the `coupon_code` line below mean?
+```python
+# app/schemas.py:9-12
+class OrderCreate(BaseModel):
+    customer_id: str
+    items: list[OrderItemIn] = Field(min_length=1)
+    coupon_code: str | None = None          # ← this one
+```
   A. A string is required
   B. Only numbers are allowed
   C. It can be left out, and then it's `None`
   D. Only an empty string is allowed
 
-Q2. Purr-haps an easy one: in Python, what is `105 // 100`?
-  A. 1.05
-  B. 1
-  C. 2
-  D. 0
-
-👉 Answer like `1-A 2-C`, mew!
+👉 Just pick one of A–D-nya! The free-text box takes `?`, `hint` or any question too.
 ````
 
 ---
@@ -201,27 +189,28 @@ Q2. Purr-haps an easy one: in Python, what is `105 // 100`?
 
 ⌨️ 명령어: `힌트` · `맵` · `세이브` · `스킵`(튜토리얼) · `난이도 업/다운` · 궁금한 건 언제든 그냥 물어보라냥 (서브 퀘스트가 열린다냥!)
 
-🎯 출발 전 레벨 테스트다냥! 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
+🎯 출발 전 레벨 테스트다냥! (1/3) 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
 
-Q1. MVVM에서 ViewModel의 역할로 가장 알맞은 건 뭐냥?
+Q1. 이 프로젝트의 화면(XAML)은 값을 직접 갖지 않고, 아래처럼 `MainViewModel`에 연결돼 있다냥. MVVM에서 ViewModel의 역할로 가장 알맞은 건 뭐냥?
+```csharp
+// App.xaml.cs:12-15
+var window = new MainWindow
+{
+    DataContext = new MainViewModel(hydraulics)
+};
+```
+```xml
+<!-- MainWindow.xaml:7, 10-11 -->
+<TextBox Text="{Binding DiameterMm, UpdateSourceTrigger=PropertyChanged}" />
+<Button Content="계산" Margin="0,12,0,0" Command="{Binding CalculateCommand}" />
+<TextBlock Text="{Binding VelocityText}" FontSize="16" Margin="0,12,0,0" />
+```
   A. 버튼·텍스트박스 같은 화면 컨트롤을 직접 만들고 배치한다
   B. 계산 결과를 데이터베이스에 저장한다
   C. 화면에 보여줄 값과 동작(명령)을 들고 있고, 화면은 바인딩으로 그걸 본다
   D. 화면이 멈추지 않게 스레드를 관리한다
 
-Q2. 속성 값을 바꿨는데 `PropertyChanged` 이벤트를 안 올리면 화면은 어떻게 되냥?
-  A. 값은 바뀌었지만 화면은 예전 값을 계속 보여준다
-  B. 화면이 알아서 새 값으로 바뀐다
-  C. 컴파일 에러가 난다
-  D. 앱이 종료된다
-
-Q3. 생성자에서 `HydraulicsService` 대신 `IHydraulicsService`(인터페이스)로 받으면 좋은 점은 뭐냥?
-  A. 실행 속도가 빨라진다
-  B. 메모리를 덜 쓴다
-  C. C# 문법상 반드시 그래야 한다
-  D. 계산 방식을 바꾸거나 테스트용 가짜를 넣어도 ViewModel 코드는 그대로 둘 수 있다
-
-👉 `1-A 2-B 3-모름`처럼 번호-보기로 답해달라냥!
+👉 A~D 중 하나로 답해달라냥! 직접 입력으로 `모름`·`힌트`·궁금한 질문을 써도 된다냥!
 ````
 
 ---
@@ -253,27 +242,20 @@ Q3. 생성자에서 `HydraulicsService` 대신 `IHydraulicsService`(인터페이
 
 ⌨️ 명령어: `힌트` · `맵` · `세이브` · `스킵`(튜토리얼) · `난이도 업/다운` · 궁금한 건 언제든 그냥 물어보라냥 (서브 퀘스트가 열린다냥!)
 
-🎯 출발 전 레벨 테스트다냥! 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
+🎯 출발 전 레벨 테스트다냥! (1/3) 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
 
-Q1. 서비스 계층에서 `raise HTTPException(status_code=400, ...)`을 하면 어떻게 되냥?
+Q1. 이번 PR은 서비스 계층 안에서 아래처럼 예외를 던진다냥. 이렇게 `raise`하면 어떻게 되냥?
+```python
+# app/services/order_service.py:42-43 (변경 후)
+        if coupon.expires_at < datetime.now():
+            raise HTTPException(status_code=400, detail="coupon expired")
+```
   A. 서비스 함수만 끝나고 라우터는 정상 응답(201)을 보낸다
   B. 예외가 라우터를 거쳐 위로 올라가고, FastAPI가 400 응답으로 바꿔서 돌려준다
   C. 서버가 재시작된다
   D. 예외는 무시되고 다음 줄이 실행된다
 
-Q2. `subtotal = 25000`, `percent = 30`일 때 `subtotal * percent // 100`은 얼마냥?
-  A. 750
-  B. 7500.0
-  C. 7500
-  D. 8333
-
-Q3. diff에서 `-`로 시작하는 줄은 뭘 뜻하냥?
-  A. 주석 처리된 줄
-  B. 새로 추가된 줄
-  C. 에러가 난 줄
-  D. 바뀌기 전 코드에 있다가 지워진 줄
-
-👉 `1-A 2-B 3-모름`처럼 번호-보기로 답해달라냥!
+👉 A~D 중 하나로 답해달라냥! 직접 입력으로 `모름`·`힌트`·궁금한 질문을 써도 된다냥!
 ````
 
 ---
@@ -306,21 +288,22 @@ Q3. diff에서 `-`로 시작하는 줄은 뭘 뜻하냥?
 ⏩ 퀴즈 없이 바로 답만 듣고 싶으면 `정답만`이라고 하라냥. 그럼 곧장 알려주겠다냥.
 ⌨️ 명령어: `힌트` · `맵` · `세이브` · `스킵`(튜토리얼) · `난이도 업/다운` · 또 궁금한 게 생기면 그냥 물어보라냥 (서브 퀘스트가 열린다냥!)
 
-🎯 짧은 레벨 테스트다냥! 2문항이고, 모르면 `모름`이라고 하면 된다냥.
+🎯 짧은 레벨 테스트다냥! (1/2) 모르면 `모름`이라고 하면 된다냥.
 
-Q1. `coupon_code: str | None = None`인 필드는 무슨 뜻이냥?
+Q1. 아래 `coupon_code` 줄은 무슨 뜻이냥?
+```python
+# app/schemas.py:9-12
+class OrderCreate(BaseModel):
+    customer_id: str
+    items: list[OrderItemIn] = Field(min_length=1)
+    coupon_code: str | None = None          # ← 이 줄
+```
   A. 반드시 문자열을 보내야 한다
   B. 숫자만 넣을 수 있다
   C. 안 보내도 되고, 안 보내면 `None`이 된다
   D. 빈 문자열만 허용된다
 
-Q2. 파이썬에서 `105 // 100`의 결과는 뭐냥?
-  A. 1.05
-  B. 1
-  C. 2
-  D. 0
-
-👉 `1-A 2-C`처럼 번호-보기로 답해달라냥!
+👉 A~D 중 하나로 답해달라냥! 직접 입력으로 `모름`·`힌트`·궁금한 질문을 써도 된다냥!
 ````
 
 ---

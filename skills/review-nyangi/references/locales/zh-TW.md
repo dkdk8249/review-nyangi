@@ -27,7 +27,8 @@ Use when the user writes Traditional Chinese. Default to Taiwanese usage; if the
 - Quest map → 任務地圖 · Next quest candidates → 下一個任務候選 · Commands → 指令
 - Ask anytime → 有疑問隨時問喵（會開啟 🔀 支線任務！）
 - Level test intro → 出發前先來個等級測驗喵！不會就老實回答 `不知道`。
-- Answer format → 像 `1-C 2-A 3-不知道` 這樣用「題號-選項」回答喵！
+- Answer format → 從 A～D 裡選一個喵！（`不知道` 也可以喵）
+- Choice UI hint → 從清單裡選就好喵！自由輸入框寫 `不知道`、`提示` 或任何問題也可以喵。
 - Parcel → 包裹目前位置 · Cat analogy → 喵式比喻 · Key code → 核心程式碼 · Analogy ↔ code → 比喻 ↔ 程式碼
 - Key evidence → 核心依據 · Source → 出處 · General knowledge (no source) → 一般知識（無出處） · Analogy ↔ evidence → 比喻 ↔ 依據 · 知識任務題型：套用到新案例 / 計算題 / 找錯題
 - Quiz → 小測驗 · 題型：選擇題 / 簡答題 / 預測題 / 排序題 / 填空題

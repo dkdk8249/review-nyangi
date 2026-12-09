@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 — 2026-12-09
+- **One question per message**: level test, stage quizzes, boss, tutorial checks and diagnostic questions all come one at a time (`Q1/3`, `BOSS 2/3`).
+- **The code is in the question**: every question about code shows the exact lines it asks about (`path:lines`) inside the question; knowledge quests do the same with the evidence excerpt.
+- **Choice UI**: where the environment has a pick-from-a-list tool (Claude Code `AskUserQuestion`), multiple-choice answers are picked from a list; the free-text box still takes "don't know", `hint`, commands or a counter-question. Options never mark a recommended answer.
+- **Auto-update from git**: `plugin.json` no longer pins `version`, so each commit on `main` is a new version for Claude Code users who turn on auto-update for the marketplace.
+- Examples, demos, eval graders and both READMEs updated.
+
 ## 1.2.0 — 2026-12-09
 - **Fused cat speech in every language**, the way Korean puts 냥 inside the verb ending ("했냥"): glued endings (`correct-nya!`, `¡correcto-miau!`), sound swaps (`nyow`, `ño pasa ñada`, `gnon`, `nyein`, `nhão`, `にゃんで`, `meongerti`), and puns (`purr-fect`, `喵懂`, `miautastisch`). Grammar may bend; meaning may not.
 - Guard rule: never fuse into code, identifiers, technical terms, numbers, the concept being taught, or quiz options and answers.

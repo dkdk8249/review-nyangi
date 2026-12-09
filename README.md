@@ -73,7 +73,7 @@ The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for 
 |---|---|---|
 | 🗺️ | **Data-flow stages** | The code is split along the path the data travels (entry → validation → logic → storage → response), not file by file. A 📦 "parcel" shows where the data is at every stage. |
 | 🧶 | **Real code + everyday analogy** | Each stage shows a real excerpt with `path:lines`, an analogy from one consistent "world", and a line-by-line mapping between the two. For non-code topics, the excerpt is **key evidence** with its page, section or source. |
-| ❓ | **Quiz gate** | Multiple choice, short answer, prediction, ordering, fill-in. The answer is never in the same message. Meaning is judged, not wording. |
+| ❓ | **Quiz gate** | One question at a time, always with the code (or evidence) it is about shown right in the question. Multiple choice, short answer, prediction, ordering, fill-in; in Claude Code you pick A–D from a selection list. The answer is never in the same message, and meaning is judged, not wording. |
 | 🎯 | **Level test** | 2–3 questions drawn from concepts the code actually uses set the level (🐣 / 🐱 / 🐯), which adapts as you go. |
 | 🔎 | **Diagnosis before hints** | A wrong answer is classified: missed detail, lost the thread, missing prerequisite, or can't tell yet. Each gets a different remedy. |
 | 🎓 | **Prerequisite tutorials** | 1–3 steps with a minimal example, then a bridge back to the repo. Always skippable. |
@@ -133,7 +133,7 @@ Regional variants are picked from your writing (Traditional characters → `zh-T
 3. Open **Customize › Skills**, click **+**, choose **Create skill › Upload a skill**, and upload the ZIP.
 4. Turn the skill on and say "리뷰냥이 ㄱㄱ" or "Review-Nyangi, walk me through this repo".
 
-Menu names can change; Anthropic's help article [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps. Skills you enable in your Claude account also load in Claude Code when you sign in with the same account.
+A ZIP uploaded to the Claude apps does not update itself: when [CHANGELOG.md](CHANGELOG.md) shows a new release, download the ZIP again and re-upload it. Menu names can change; Anthropic's help article [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps. Skills you enable in your Claude account also load in Claude Code when you sign in with the same account.
 
 ### 2. Claude Code as a plugin (recommended for updates)
 
@@ -148,7 +148,12 @@ Or both at once from inside a session (Claude Code v2.1.275 or later):
 /plugin install review-nyangi --marketplace dkdk8249/review-nyangi
 ```
 
-Update later with `claude plugin update review-nyangi@review-nyangi`.
+**Turn on auto-update** so every push to this repository reaches you without doing anything:
+
+1. In Claude Code, run `/plugin`, open **Marketplaces**, select **review-nyangi**, and turn on **auto-update**.
+2. The plugin has no pinned `version`, so each commit on `main` counts as a new version. Claude Code checks in the background after a session starts and installs it.
+
+Without auto-update, update by hand with `/plugin marketplace update review-nyangi` in a session or `claude plugin update review-nyangi@review-nyangi` in the shell. If your machine has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` so installs and updates from inside a session use HTTPS.
 
 ### 3. Claude Code, manual copy
 
@@ -174,7 +179,7 @@ Start `claude`, then describe what you want to understand, or type `/review-nyan
 | Knowledge quest | "리뷰냥이, 이 정수처리 노트로 퀘스트 하자" (attach the file) · "Review-Nyangi, teach me Bayes' theorem as a quest" · "レビューにゃんこ、この論文をクエストで教えて" |
 | Resume | Paste a `💾 REVIEW-NYANGI SAVE` block, or say "리뷰냥이 이어하기" / "continue review-nyangi" |
 
-The first reply is always a **quest map** (stage names only, no spoilers) and a short **level test**. Answer like `1-B 2-D 3-?`.
+The first reply is always a **quest map** (stage names only, no spoilers) and the **first level-test question**. Questions then come one at a time, each with the code it is about. In Claude Code you pick the answer from a list; elsewhere you type A–D. The free-text box (or a normal message) also takes `?`, `hint` or any question.
 
 ### Commands
 

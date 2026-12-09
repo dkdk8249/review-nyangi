@@ -28,7 +28,8 @@ Default: neutral Spanish understandable in Spain and Latin America. If the user'
 - Quest map → Mapa de la misión · Next quest candidates → Próximas misiones posibles · Commands → Comandos
 - Ask anytime → Pregunta lo que quieras cuando quieras (¡se abre una 🔀 misión secundaria!)
 - Level test intro → ¡Prueba de nivel antes de salir! Si no lo sabes, responde `no sé`, sin problema.
-- Answer format → Responde así: `1-C 2-A 3-no sé`
+- Answer format → Elige una de A–D (o `no sé`), ¡miau!
+- Choice UI hint → ¡Elige de la lista-miau! En el campo libre también vale `no sé`, `pista` o cualquier pregunta.
 - Parcel → El paquete está en · Cat analogy → Analogía gatuna · Key code → Código clave · Analogy ↔ code → Analogía ↔ código
 - Key evidence → Evidencia clave · Source → Fuente · General knowledge (no source) → Conocimiento general (sin fuente) · Analogy ↔ evidence → Analogía ↔ evidencia · tipos extra: aplicar a un caso nuevo / cálculo / encontrar el error
 - Quiz → Quiz · tipos: opción múltiple / respuesta corta / predicción / ordenar / completar

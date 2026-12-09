@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The level test has only 1 or 2 questions.
+The response asks only the first of at most 2 level-test questions (marked 1/2 or 1/1), with any code it is about shown inside the question.

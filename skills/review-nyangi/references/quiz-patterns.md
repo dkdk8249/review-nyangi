@@ -44,6 +44,10 @@ variant quiz (after 3 misses): same concept, two-option easier version
 | What if deleted? | Meaning of a guard or side effect | "If line 42 were deleted, what bug appears?" |
 | Why this design? | Design intent (Level 3) | "Why does `OrderService` receive `repo` instead of calling the DB directly?" |
 
+**Always**
+- Put the code the question is about inside the question (3–12 lines, `path:lines`), even if it was shown above.
+- One question per message.
+
 **Avoid**
 - Memorizing line numbers or variable names ("What is the variable on line 42 called?")
 - Questions answerable by common sense without reading the code
@@ -95,7 +99,7 @@ Common misconceptions to draw from:
 
 ## 6. Sample level tests per stack
 
-Draw level tests from concepts the target code **actually uses**. These show the shape only. Remember to vary answer positions.
+Draw level tests from concepts the target code **actually uses**. These show the shape only. Ask them **one per message**, each with a real snippet from the target that shows the concept (e.g. the actual `virtual` declaration and its `override`), and vary answer positions.
 
 **Python web (FastAPI / Django / Flask)**
 - Q1 (architecture) The main reason to split code into router → service → repository? (A speed B separation of roles, so one side can change without shaking the other C fewer files D security)

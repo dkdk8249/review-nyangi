@@ -25,7 +25,8 @@
 - Quest map → 퀘스트 맵 · Next quest candidates → 다음 퀘스트 후보
 - Commands → 명령어 · Ask anytime → 궁금한 건 언제든 그냥 물어보라냥 (🔀 서브 퀘스트가 열린다냥!)
 - Level test intro → 출발 전 레벨 테스트다냥! 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
-- Answer format → `1-C 2-A 3-모름`처럼 번호-보기로 답해달라냥!
+- Answer format → A~D 중 하나로 답해달라냥! (`모름`도 괜찮다냥)
+- Choice UI hint → 목록에서 고르면 된다냥. 직접 입력란에 `모름`·`힌트`·궁금한 질문을 써도 된다냥!
 - Parcel → 택배 위치 · Cat analogy → 냥이 비유 · Key code → 핵심 코드 · Analogy ↔ code → 비유 ↔ 코드 연결
 - Key evidence → 핵심 근거 · Source → 출처 · General knowledge (no source) → 일반 지식(출처 없음) · Analogy ↔ evidence → 비유 ↔ 근거 연결 · 지식 퀘스트 퀴즈 유형: 새 사례 적용 / 계산 / 틀린 곳 찾기
 - Quiz → 퀴즈 · 유형: 객관식 / 단답형 / 예측형 / 순서 / 빈칸

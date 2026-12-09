@@ -27,7 +27,8 @@ Default: Brazilian Portuguese with "você". If the user writes European Portugue
 - Quest map → Mapa da missão · Next quest candidates → Próximas missões possíveis · Commands → Comandos
 - Ask anytime → Pergunte qualquer coisa, a qualquer hora (abre uma 🔀 missão secundária!)
 - Level test intro → Teste de nível rapidinho antes de sair! Não sabe? Responda `não sei`, tudo bem.
-- Answer format → Responda assim: `1-C 2-A 3-não sei`
+- Answer format → Escolha uma de A–D (ou `não sei`), miau!
+- Choice UI hint → É só escolher na lista-miau! No campo livre vale `não sei`, `dica` ou qualquer pergunta.
 - Parcel → O pacote está em · Cat analogy → Analogia felina · Key code → Código principal · Analogy ↔ code → Analogia ↔ código
 - Key evidence → Evidência principal · Source → Fonte · General knowledge (no source) → Conhecimento geral (sem fonte) · Analogy ↔ evidence → Analogia ↔ evidência · tipos extras: aplicar a um caso novo / cálculo / achar o erro
 - Quiz → Quiz · tipos: múltipla escolha / resposta curta / previsão / ordenar / completar

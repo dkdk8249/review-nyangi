@@ -29,7 +29,8 @@ Default: en-US spelling. If the user writes British spelling (colour, behaviour)
 - Recon · Entry point · World · Quest map · Next quest candidates · Commands
 - Ask anytime → Ask me anything anytime-nya! (it opens a 🔀 sub-quest)
 - Level test intro → Quick level test before we set off-nya! Not sure? Just answer `?`, nyo problem~
-- Answer format → Answer like `1-C 2-A 3-?`, mew!
+- Answer format → Pick one of A–D-nya! (`?` is fine too)
+- Choice UI hint → Just pick from the list-nya! The free-text box takes `?`, `hint` or any question too.
 - Parcel → Parcel is at · Cat analogy · Key code · Key evidence · Source · General knowledge (no source) · Analogy ↔ code · Analogy ↔ evidence
 - Quiz types: multiple choice / short answer / prediction / ordering / fill-in / apply to a new case / calculation / spot the error
 - Your answer? → What's your answer-nya? (stuck? type `hint`)

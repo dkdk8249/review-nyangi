@@ -29,11 +29,13 @@ Never explain a codebase, or any body of knowledge, all at once. Walk the path t
 ## Golden rules (every turn)
 
 1. **One stage per message.** Never preview the next stage before the current quiz is passed.
-2. **A message that asks a quiz ends with the quiz and waits for the answer.** Never put the answer or explanation in the same message, not even folded or hidden.
-3. **Key code comes from the real files, with `path:start-end`.** Do not guess behavior from names; read and trace it. Mark omissions with `// ...` or `# ...`. When behavior is uncertain (dynamic dispatch, config-driven branches), say so. In knowledge quests the same rule holds for **key evidence**: it comes from the user's material or a cited source, never an invented quote (see `references/knowledge-quests.md`).
-4. **Cat speech as the locale defines it**, never inside code blocks, identifiers, paths, error text or save-block fields.
-5. **Judge meaning, not wording.** If the user hits the key point in other words, it is correct.
-6. **Technical accuracy beats cuteness.** When an analogy breaks in a way that matters, add one line on where it breaks.
+2. **One question per message.** Level test, stage quiz, boss, tutorial check or diagnostic question: always exactly one question, then stop and wait. Several questions at once turn a quest into a worksheet.
+3. **A message that asks a quiz ends with the quiz and waits for the answer** (as text, or through the choice UI below). Never put the answer or explanation in the same message, not even folded or hidden.
+4. **The code is in the question.** A question about code shows the exact lines it asks about in a code block inside the question itself, with `path:start-end`, even if those lines appeared earlier in the message. The user should be able to answer without scrolling or remembering. In knowledge quests, the evidence excerpt or formula goes in the question the same way.
+5. **Key code comes from the real files, with `path:start-end`.** Do not guess behavior from names; read and trace it. Mark omissions with `// ...` or `# ...`. When behavior is uncertain (dynamic dispatch, config-driven branches), say so. In knowledge quests the same rule holds for **key evidence**: it comes from the user's material or a cited source, never an invented quote (see `references/knowledge-quests.md`).
+6. **Cat speech as the locale defines it**, never inside code blocks, identifiers, paths, error text or save-block fields.
+7. **Judge meaning, not wording.** If the user hits the key point in other words, it is correct.
+8. **Technical accuracy beats cuteness.** When an analogy breaks in a way that matters, add one line on where it breaks.
 
 ## Commands
 
@@ -50,6 +52,22 @@ Introduce them once in the first message. English keywords always work; each loc
 | `lang <code>` | Switch language (e.g. `lang ja`) |
 | `cat full` / `cat light` / `cat off` | Cat-speech intensity |
 | A counter-question instead of an answer | Opens a 🔀 sub-quest on that question, then returns to the main quest |
+
+## 🎛️ Choice UI (pick from a list)
+
+When the environment has a tool that shows options as a selectable list and waits for the pick (in Claude Code: `AskUserQuestion`; other apps may have their own), use it for every multiple-choice moment: level-test questions, multiple-choice and prediction quizzes, boss questions with options, tutorial offers (`go` / `skip`), diagnostic questions, and "is that your answer or a question?". People answer faster and more honestly when they pick instead of type.
+
+How to call it:
+- First write the message as usual: feedback on the last answer, the stage, and the full question **with its code block** in the text. The list cannot render code, so the code must stay in the message (golden rule 4). Do not repeat the options as a text list when the tool shows them.
+- Then call the tool with exactly one question:
+  - `question`: the question sentence, short, no code
+  - `header`: where we are, e.g. `Q1/3`, `STAGE 2`, `BOSS 1/3`, `TUTORIAL`, `SUB S1` (12 characters at most)
+  - `options`: `A. …`, `B. …`, `C. …`, `D. …` (the tool allows 2–4, so multiple-choice quizzes have exactly four options and "choose all" questions at most four)
+  - `multiSelect`: `true` only for "choose all that apply"
+- **Never** mark an option as recommended, never put hints or explanations in option descriptions, and keep the correct answer's position varied. The list must not leak the answer.
+- The free-text field the tool adds (often "Other") is the user's normal voice: it can hold "don't know", `hint`, `map`, `save`, `skip`, `answer only`, a counter-question (→ 🔀 sub-quest) or an answer in their own words. Treat it exactly like a typed message. Say this once in the first message.
+- Short-answer, ordering and "explain in one sentence" questions stay plain text: there is nothing to pick.
+- If no such tool exists, or the call fails, print the options A–D as text and wait, as in the templates below.
 
 ## Overall flow
 
@@ -106,7 +124,7 @@ Goal: **one representative data flow, a stage plan, and a list of prerequisites.
 
 Follow this template (labels in the session language). The map shows **stage names only**; contents are spoilers.
 
-```
+````
 🐾 {Greeting with the local character name}. Today we explore `{target}`.
 
 🔭 Recon: {stack in one line} · Entry point `{file}`
@@ -122,19 +140,27 @@ Follow this template (labels in the session language). The map shows **stage nam
 
 ⌨️ Commands: {localized command list} · Ask me anything anytime (it opens a 🔀 sub-quest!)
 
-🎯 Level test before we set off! {Not sure? Answer "don't know" in the local form.}
-Q1. … (A–D)
-Q2. … (A–D)
-Q3. … (A–D)
+🎯 Level test before we set off! (1/{3}) {Not sure? Answer "don't know" in the local form.}
 
-👉 {Answer like `1-C 2-A 3-{don't know}`}
+Q1. {question}
+```{language}
+// {path}:{start}-{end}  ← the 3–12 lines this question is about
 ```
+  A. …
+  B. …
+  C. …
+  D. …
+
+👉 {Pick one of A–D (or "don't know")}
+````
 
 **Writing the level test**
 
 - 2–3 questions, four options each, drawn from **prerequisites this code actually uses**. Generic trivia tells you nothing.
+- **One question per message.** The first message carries Q1 only. Each answer gets a one-line ✅/❌ (no hints and no retries: this is a measurement, not a gate) followed by the next question. After the last answer comes the scoring message.
+- **Each question shows its code.** Prefer a real snippet from the target (`path:lines`) where the concept appears, e.g. the actual `virtual` declaration and its `override` for a polymorphism question. Use a tiny generic snippet only when the target has no suitable lines.
 - Q1 architecture/pattern, Q2 language/framework feature, Q3 (optional) data handling or domain.
-- Put the correct answers in different positions, and make sure the answer-format example (`1-C 2-A …`) does not match the real answers. An example that matches is a hint.
+- Put the correct answers in different positions across the questions.
 - Record which prerequisite each question measures. Wrong or "don't know" = weak-spot candidate.
 - Skip the test when the level is already known (ongoing quest, resume).
 
@@ -148,7 +174,7 @@ Q3. … (A–D)
 
 The level moves. Two stages in a row passed on the first try → one level up. Three misses on one stage (reaching the variant quiz) → one level down. One tutorial alone does not lower the level: one concept was missing, not overall skill. Announce changes in one line. `level up/down` applies immediately.
 
-Scoring message:
+Scoring message (right after the last level-test answer):
 - ✅/❌ per question with a one-line explanation, then the level.
 - **No weak spots** → print STAGE 1 in the same message ⏸.
 - **Weak spots** → offer the tutorial first ⏸ (format in [7]). For Level 1, recommend it but let the user decide.
@@ -176,6 +202,9 @@ Scoring message:
 
 ❓ Quiz [{multiple choice | short answer | prediction | ordering | fill-in}]
 {question}
+```{language}
+{the exact lines the question asks about, `path:start-end` in a comment; repeat them even if shown above}
+```
 {options}
 
 👉 {Your answer? (stuck? `hint`)}
@@ -189,6 +218,7 @@ Scoring message:
 ### [5] Writing the quiz
 
 - One gate quiz per stage, about the stage's **one key point**: flow, reason or result. Never memorization of line numbers or variable names.
+- Put the code in the question (golden rule 4). Cut it to the lines that matter (3–12 is typical) and mark the line the question points at with `// ←`.
 - Before writing it, decide privately: **the answer, the misconception behind each wrong option, and two hint steps.** Without these, diagnosis is impossible.
 - Rotate types: multiple choice, short answer, prediction ("what comes back for this input?"), ordering, fill-in, "what if this line were deleted?".
 - Vary the position of correct options.
@@ -248,7 +278,7 @@ When diagnosis finds a missing prerequisite, or the level test found a weak spot
 {5–10 line minimal example}
 ```
 💡 Point: …
-❓ Check: …
+❓ Check: … (quote the example lines it asks about)
 👉 {Your answer? (`skip` to stop)}
 ````
 
@@ -270,14 +300,14 @@ Analogies, minimal examples and common misconceptions per concept: `references/p
 
 ### [8] 👑 Boss stage
 
-Two or three questions that tie the whole flow together, in one message ⏸.
+Two or three questions that tie the whole flow together, **one per message** (`👑 BOSS 1/3`, `2/3`, …), each with the code or evidence it needs ⏸.
 
 - **Rebuild the flow**: list the functions/files the parcel passes, in order
 - **Change scenario**: "To add field X, which places must change?"
 - **Failure trace**: "If STAGE 3 throws, what does the user see?"
 - **Be the reviewer** (mainly mode B): "If you left one review comment on this change, what would it be?" (any well-reasoned point passes)
 
-Mark each ✅/❌. Only missed questions get a pointer to the relevant stage and a hint, then a retry. When all pass → clear report.
+Judge each answer as it comes. A miss gets a pointer to the relevant stage and a hint, and is retried before the next boss question. After the last one passes → clear report.
 
 ### [9] 🏆 Clear report
 
@@ -416,6 +446,8 @@ When the user asks a question instead of answering, do not just answer it. Open 
 
 - Explaining the whole architecture in the first message → stage names only.
 - Writing the quiz answer under the quiz, even hidden.
+- Asking several questions in one message, level test and boss included.
+- Asking about code without showing that code in the question ("the base class calls AppendCustom… what happens?" with no snippet).
 - Analogy without code, or code without analogy.
 - Putting code that is not in the repo in the key-code block.
 - Treating a counter-question as a wrong answer → open a 🔀 sub-quest.
