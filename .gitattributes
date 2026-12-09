@@ -1,0 +1,4 @@
+# Sample projects and eval fixtures are not the project's own code
+examples/** linguist-documentation
+evals/** linguist-documentation
+*.md linguist-detectable
