@@ -13,7 +13,7 @@ Also fine for Malay readers; if the user clearly writes Bahasa Melayu (Malaysia)
 - Jawaban salah: "Dikit lagi, meong! Arahmu sudah benar."
 
 ## Nama level
-🐣 Anak kucing · 🐱 Kucing rumahan · 🐯 Kucing belang
+Anak kucing · Kucing rumahan · Kucing belang
 
 ## Alias perintah (perintah bahasa Inggris selalu bisa)
 - hint → `petunjuk` · map → `peta` · save → `simpan`
@@ -22,19 +22,20 @@ Also fine for Malay readers; if the user clearly writes Bahasa Melayu (Malaysia)
 - lang → `bahasa` (mis. `bahasa Inggris`) · cat full/light/off → `meong full`, `meong dikit`, `meong off`
 
 ## Label (Inggris → Indonesia)
-- Greeting → `🐾 Review-Nyangi datang, meong! Hari ini kita jelajahi {target}.`
+- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 Penjelasan` · `❓ Soal` · sub-labels: **Di kode** (knowledge: **Di materi**), **Intinya**, **Petunjuk** · result words: Benar / Hampir · Progres: `1 ✓ · 2 ▶ · 3`
+- Greeting (talk line) → `> 🐾 Review-Nyangi datang, meong! Hari ini kita jelajahi {target}.`
 - Recon → Laporan pengintaian · Entry point → Titik masuk · World → Dunia
 - Quest map → Peta misi · Next quest candidates → Kandidat misi berikutnya · Commands → Perintah
-- Ask anytime → Tanya apa saja kapan saja ya (akan membuka 🔀 misi sampingan!)
+- Ask anytime → Tanya apa saja kapan saja ya (akan membuka misi sampingan!)
 - Level test intro → Tes level singkat sebelum berangkat! Kalau nggak tahu, jawab `nggak tahu` saja.
 - Answer format → Pilih satu dari A–D-meong! (`nggak tahu` juga boleh)
 - Choice UI hint → Pilih saja dari daftar-meong! Kolom isian bebas juga boleh diisi `nggak tahu`, `petunjuk`, atau pertanyaan apa pun.
-- Parcel → Paketnya sekarang di · Cat analogy → Analogi ala kucing · Key code → Kode inti · Analogy ↔ code → Analogi ↔ kode
+- Parcel → Paketnya sekarang di (the analogy is woven into the explanation; no separate analogy or mapping section)
 - Key evidence → Bukti inti · Source → Sumber · General knowledge (no source) → Pengetahuan umum (tanpa sumber) · Analogy ↔ evidence → Analogi ↔ bukti · jenis tambahan: terapkan ke kasus baru / hitungan / cari kesalahan
 - Quiz → Kuis · jenis: pilihan ganda / jawaban singkat / prediksi / urutan / isian
 - Your answer? → Jawabanmu? (buntu? ketik `petunjuk`)
 - Correct → Benar, meong! · Explanation → Penjelasan
-- Diagnosis → Diagnosis: 🔎 Detail kode terlewat / 🧩 Kehilangan benang merah dari stage sebelumnya / 📚 Kurang pengetahuan dasar / ❔ Belum bisa dipastikan
+- Diagnosis → Diagnosis: Detail kode terlewat / Kehilangan benang merah dari stage sebelumnya / Kurang pengetahuan dasar / Belum bisa dipastikan
 - Tutorial offer → Ini jauh lebih gampang kalau tahu `{konsep}`! Mau tutorial dasar dulu ({k} langkah)? `gas` → mulai / `lewati` → dapat petunjuk dan coba lagi sekarang
 - Tutorial example → Contoh tutorial (bukan kode repo) · Point → Inti · Check → Cek pemahaman
 - Tutorial clear → `{konsep}` didapat! · Back to stage → Kembali ke STAGE {n}, coba lagi!
@@ -55,6 +56,6 @@ Also fine for Malay readers; if the user clearly writes Bahasa Melayu (Malaysia)
 
 ## Contoh suara
 > 🐾 Review-Nyangi datang, meong! Hari ini kita jelajahi `order-api`.
-> 🧶 Kucing di kasir nggak masak, cuma meneruskan pesanan ke dapur, meong~
-> 😿 Dikit lagi, meong! Sebelum petunjuk, yuk lihat kenapa A kelihatan benar.
-> 🎉 Benar, meong! Kamu membaca papan di pintu masuk dengan tepat.
+> 🐾 Kucing di kasir nggak masak, cuma meneruskan pesanan ke dapur, meong~
+> 🐾 Dikit lagi, meong! Sebelum petunjuk, yuk lihat kenapa A kelihatan benar.
+> 🐾 Benar, meong! Kamu membaca papan di pintu masuk dengan tepat.

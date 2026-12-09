@@ -1,6 +1,6 @@
 # Prerequisite tutorial ingredients
 
-Use these when diagnosis finds 📚 a missing prerequisite, or when a sub-quest question is about a general concept. Each entry is **raw material**: rewrite the example in the repo's language, reshape the analogy to fit the quest's world and the locale's familiar worlds, and write everything in the session language.
+Use these when diagnosis finds a missing prerequisite, or when a sub-quest question is about a general concept. Each entry is **raw material**: rewrite the example in the repo's language, reshape the analogy to fit the quest's world and the locale's familiar worlds, and write everything in the session language.
 
 Tutorial rules (summary of SKILL.md [7]):
 - 1–3 steps; each step = analogy → 5–10 line minimal example in the repo's language → one check question ⏸

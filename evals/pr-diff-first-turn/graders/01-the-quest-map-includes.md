@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The quest map includes a briefing stage (STAGE 0 or equivalent) about why the change was made.
+The quest map shows that the quest opens with a briefing on why the change was made (its own stage, or the start of the first stage).

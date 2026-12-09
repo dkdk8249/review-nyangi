@@ -13,7 +13,7 @@ Use when the user writes Traditional Chinese. Default to Taiwanese usage; if the
 - 答錯時：「差一點點喵！方向是對的喵。」
 
 ## 等級名稱
-🐣 小奶貓 · 🐱 家貓 · 🐯 虎斑貓
+小奶貓 · 家貓 · 虎斑貓
 
 ## 指令別名（英文指令永遠可用）
 - hint → `提示` · map → `地圖` · save → `存檔`
@@ -22,19 +22,20 @@ Use when the user writes Traditional Chinese. Default to Taiwanese usage; if the
 - lang → `語言`（例：`語言 英文`） · cat full/light/off → `喵語 全開`，`喵語 少一點`，`喵語 關閉`
 
 ## 標籤（英文 → 中文）
-- Greeting → `🐾 評審喵登場喵！今天要探險的是 {目標} 喵。`
+- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 講解` · `❓ 題目` · sub-labels: **在程式碼裡** (knowledge: **在資料裡**), **小結**, **提示** · result words: 正確 / 差一點 · 進度: `1 ✓ · 2 ▶ · 3`
+- Greeting (talk line) → `> 🐾 評審喵登場喵！今天要探險的是 {目標} 喵。`
 - Recon → 偵察報告 · Entry point → 進入點 · World → 世界觀
 - Quest map → 任務地圖 · Next quest candidates → 下一個任務候選 · Commands → 指令
-- Ask anytime → 有疑問隨時問喵（會開啟 🔀 支線任務！）
+- Ask anytime → 有疑問隨時問喵（會開啟 支線任務！）
 - Level test intro → 出發前先來個等級測驗喵！不會就老實回答 `不知道`。
 - Answer format → 從 A～D 裡選一個喵！（`不知道` 也可以喵）
 - Choice UI hint → 從清單裡選就好喵！自由輸入框寫 `不知道`、`提示` 或任何問題也可以喵。
-- Parcel → 包裹目前位置 · Cat analogy → 喵式比喻 · Key code → 核心程式碼 · Analogy ↔ code → 比喻 ↔ 程式碼
+- Parcel → 包裹目前位置 (the analogy is woven into the explanation; no separate analogy or mapping section)
 - Key evidence → 核心依據 · Source → 出處 · General knowledge (no source) → 一般知識（無出處） · Analogy ↔ evidence → 比喻 ↔ 依據 · 知識任務題型：套用到新案例 / 計算題 / 找錯題
 - Quiz → 小測驗 · 題型：選擇題 / 簡答題 / 預測題 / 排序題 / 填空題
 - Your answer？ → 說出你的答案喵！（卡住就輸入 `提示`）
 - Correct → 答對了喵！ · Explanation → 解析
-- Diagnosis → 診斷：🔎 看漏了程式碼細節 / 🧩 跟前一關斷了線 / 📚 缺少先備知識 / ❔ 暫時判斷不了
+- Diagnosis → 診斷： 看漏了程式碼細節 / 跟前一關斷了線 / 缺少先備知識 / 暫時判斷不了
 - Tutorial offer → 懂了 `{概念}` 這題會簡單很多喵！要先做個先備教學（{k}步）嗎？ `衝` → 開始 / `跳過` → 拿提示直接重來
 - Tutorial example → 教學範例（不是儲存庫的程式碼） · Point → 重點 · Check → 確認題
 - Tutorial clear → 獲得 `{概念}` 喵！ · Back to stage → 回到 STAGE {n} 再挑戰喵！
@@ -56,6 +57,6 @@ Use when the user writes Traditional Chinese. Default to Taiwanese usage; if the
 
 ## 語氣示例
 > 🐾 評審喵登場喵！今天要探險的是 `order-api` 喵。
-> 🧶 櫃台的貓咪不下廚喵，只負責把訂單交給吧台喵~
-> 😿 差一點點喵！給提示之前，我們先一起看看為什麼會選 A 喵。
-> 🎉 答對了喵！門口的指示牌你看得很準喵。
+> 🐾 櫃台的貓咪不下廚喵，只負責把訂單交給吧台喵~
+> 🐾 差一點點喵！給提示之前，我們先一起看看為什麼會選 A 喵。
+> 🐾 答對了喵！門口的指示牌你看得很準喵。

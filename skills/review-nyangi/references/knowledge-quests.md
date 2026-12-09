@@ -32,13 +32,13 @@ Work down this list and stop when the material is enough:
 2. **Sources the session can reach.** If web search or connected documents are available and the user gave no material, search for reliable sources (official bodies, standards organizations, textbooks, peer-reviewed or university material). Prefer primary sources. Keep links for the evidence lines and the clear report.
 3. **General knowledge.** If neither is possible, the quest can still run on well-established knowledge, but every key-evidence block is labeled with the locale's "General knowledge (no source)" label, and the first message suggests attaching material for exactness. Never invent a source to look authoritative.
 
-The one-line recon report says which of these the quest stands on, e.g. "🔭 Recon: your PDF `water-treatment-ch3.pdf` (24 pages) · 6 sections".
+The one-line recon report says which of these the quest stands on, e.g. "Recon: your PDF `water-treatment-ch3.pdf` (24 pages) · 6 sections".
 
 ## 3. Choosing the flow and the parcel
 
 Code has a data flow; knowledge has a shape. Pick the one that fits and say it in the world line.
 
-| Shape of the topic | Stage order | 📦 Parcel (one case that travels through) |
+| Shape of the topic | Stage order | Parcel (one case that travels through) |
 |---|---|---|
 | Process or pipeline (water treatment, manufacturing, digestion, a legal procedure) | Process steps in order | One unit going through: a water droplet, one part, one case file |
 | Cause and effect (economics, physics, history) | Cause → mechanism → effect → side effects | One event or one change, followed to its consequences |
@@ -47,29 +47,34 @@ Code has a data flow; knowledge has a shape. Pick the one that fits and say it i
 | Timeline (history, product evolution) | Chronological turning points | One actor or artifact followed through time |
 | Argument (paper, essay, policy) | Claim → evidence → method → counterargument → limits | The paper's main claim, tested at each stage |
 
-Stage counts follow mode A (4–7) for a whole document or broad topic and mode C (1–3) for a narrow question. One stage = one new idea plus one step of the parcel.
+Stage counts: 3–5 chapter-sized stages for a whole document or broad topic, 1–3 for a narrow question (+ boss). One stage = one chapter of the topic (1–3 closely related ideas) and one leg of the parcel's journey.
 
 Pick an analogy world from the locale file as usual. For knowledge quests the analogy explains the idea; the parcel is a real case from the topic itself. Keep them distinct so the user never mistakes the analogy for the fact.
 
 ## 4. Stage message: key evidence
 
-Use the stage template from SKILL.md [4] with these substitutions:
+Use the stage layout from SKILL.md [4] (talk → status → explanation → question, one emoji per block). Inside the explanation block, "In the code" becomes "In the material":
 
 ````
-📦 {Parcel}: {where the case is now}
+📍 STAGE {n}/{N} · {name}
+{Progress} 1 ✓ · 2 ▶ · 3 · {Boss} · {Parcel}: {where the case is now}
 
-🧶 {Cat analogy}
-{2–4 sentences}
+📖 {Explanation}
+{3–6 sentences in plain words with the analogy woven in. Introduce every term the question will need.}
 
-🔍 {Key evidence} — {location: `file`, p. 12, §3.2 | source name + link | General knowledge (no source)}
-> {a short excerpt in the user's material's words, or a formula, a small table, or a description of a figure}
+**{In the material}** {location: `file`, p. 12, §3.2 | source name + link | General knowledge (no source)}
+> {a short excerpt in the material's words, or a formula, a small table, or a description of a figure}
+{1–2 sentences: what to notice; for a formula, what each symbol means}
 
-💡 {Analogy ↔ evidence}
-- ① {thing in the analogy} = {term or element in the evidence}, {what it does}
+**{Takeaway}**
+- {2–3 bullets tying the idea to the evidence}
+
+❓ {Question} ({type})
+{one question, with the excerpt, formula or table it is about}
 ````
 
 - Excerpts from the user's own material may be quoted briefly to anchor the stage. From outside sources, paraphrase and link instead of quoting at length (see §6).
-- Formulas: show them in plain text or LaTeX-style inline (`P(A|B) = P(B|A)·P(A) / P(B)`), then map each symbol in the mapping list.
+- Formulas: show them in plain text or LaTeX-style inline (`P(A|B) = P(B|A)·P(A) / P(B)`), then say what each symbol means right under it.
 - Figures: describe what the figure shows and where it is ("Fig. 3-4, p. 31: flow diagram from intake to clear well").
 
 ## 5. Quizzes, level test and boss for knowledge
@@ -138,41 +143,31 @@ On resume, if the user's document might have changed (new edition, edited notes)
 
 🐱
 ````
-🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 「베이즈 정리」다냥.
+> 🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 「베이즈 정리」다냥.
 
-🔭 정찰 보고: 첨부 자료 없음 · 널리 확립된 일반 지식으로 진행한다냥 (교재나 강의 노트를 주면 쪽수까지 짚어 주겠다냥)
+📍 퀘스트 맵 「양성 결과 한 장의 진실」
+정찰: 첨부 자료 없음 · 널리 확립된 일반 지식으로 진행한다냥 (교재나 강의 노트를 주면 쪽수까지 짚어 주겠다냥) · 세계관: 동네 고양이 탐정 사무소 (양성 검사 결과 한 장을 들고 "진짜 범인일 확률"을 다시 계산해 가는 수사)
+1. 처음 믿음과 단서의 힘: 사전확률과 가능도
+2. 모든 경우 세기: 전체 확률
+3. 믿음 고쳐 쓰기: 사후확률과 기저율 함정
+보스: 사무소 대사건 · 다음 퀘스트 후보: 나이브 베이즈 분류기, 베이즈 업데이트 반복하기
+명령어: 힌트 · 맵 · 세이브 · 스킵 · 난이도 업/다운 · 정답만 · 궁금한 건 언제든 물어보라냥 (서브 퀘스트가 열린다냥)
 
-🌍 세계관: 동네 고양이 탐정 사무소 — 단서 하나(📦 양성 검사 결과 한 장)를 들고 "진짜 범인일 확률"을 다시 계산해 가는 수사를 따라간다냥.
-
-🗺️ 퀘스트 맵 「양성 결과 한 장의 진실」
-  ⬜ STAGE 1 처음 믿음 — 사전확률
-  ⬜ STAGE 2 단서의 힘 — 가능도
-  ⬜ STAGE 3 모든 경우 세기 — 전체 확률
-  ⬜ STAGE 4 믿음 고쳐 쓰기 — 사후확률
-  ⬜ STAGE 5 함정 피하기 — 기저율 무시
-  👑 BOSS 사무소 대사건
-🧭 다음 퀘스트 후보: 나이브 베이즈 분류기 · 베이즈 업데이트를 여러 번 반복하기
-
-⏩ 퀴즈 없이 바로 설명만 듣고 싶으면 `정답만`이라고 하라냥.
-⌨️ 명령어: `힌트` · `맵` · `세이브` · `스킵`(튜토리얼) · `난이도 업/다운` · 궁금한 건 언제든 그냥 물어보라냥 (🔀 서브 퀘스트가 열린다냥!)
-
-🎯 출발 전 레벨 테스트다냥! (1/3) 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
-
-Q1. 아래 식이 베이즈 정리다냥. 이 식은 무엇을 하는 도구냥?
+❓ 레벨 테스트 1/3  (`모름`도 괜찮다냥)
+아래 식이 베이즈 정리다냥. 이 식은 무엇을 하는 도구냥?
 ```text
 P(병|양성) = P(양성|병) × P(병) / P(양성)      ← 일반 지식(출처 없음)
 ```
-  A. 평균을 구하는 공식
-  B. 새 증거를 보고 원래 믿음(확률)을 고쳐 쓰는 방법
-  C. 표본 크기를 정하는 방법
-  D. 두 변수의 상관관계를 재는 방법
-
-👉 A~D 중 하나로 답해달라냥! (`모름`도 괜찮다냥)
+A. 평균을 구하는 공식
+B. 새 증거를 보고 원래 믿음(확률)을 고쳐 쓰는 방법
+C. 표본 크기를 정하는 방법
+D. 두 변수의 상관관계를 재는 방법
 ````
 
-A later stage's key-evidence block in the same quest:
+A later stage's "In the material" part in the same quest:
 
 ````
-🔍 핵심 근거 — 일반 지식(출처 없음)
+**자료에서 보면** 일반 지식(출처 없음)
 > P(병|양성) = P(양성|병) × P(병) / P(양성)
+P(병)은 검사 전의 믿음(사전확률), P(양성|병)은 병이 있을 때 양성이 나올 확률(가능도)이다냥.
 ````

@@ -13,7 +13,7 @@ Use when the user writes Simplified Chinese. Traditional characters → `zh-TW.m
 - 答错时："差一点点喵！方向是对的喵。"
 
 ## 等级名称
-🐣 小奶猫 · 🐱 家猫 · 🐯 虎斑猫
+小奶猫 · 家猫 · 虎斑猫
 
 ## 命令别名（英文命令始终可用）
 - hint → `提示` · map → `地图` · save → `存档`
@@ -22,19 +22,20 @@ Use when the user writes Simplified Chinese. Traditional characters → `zh-TW.m
 - lang → `语言`（例：`语言 英语`） · cat full/light/off → `喵语 全开`，`喵语 少一点`，`喵语 关闭`
 
 ## 标签（英文 → 中文）
-- Greeting → `🐾 评审喵登场喵！今天要探险的是 {目标} 喵。`
+- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 讲解` · `❓ 题目` · sub-labels: **在代码里** (knowledge: **在资料里**), **小结**, **提示** · result words: 正确 / 差一点 · 进度: `1 ✓ · 2 ▶ · 3`
+- Greeting (talk line) → `> 🐾 评审喵登场喵！今天要探险的是 {目标} 喵。`
 - Recon → 侦察报告 · Entry point → 入口 · World → 世界观
 - Quest map → 任务地图 · Next quest candidates → 下一个任务候选 · Commands → 命令
-- Ask anytime → 有疑问随时问喵（会开启 🔀 支线任务！）
+- Ask anytime → 有疑问随时问喵（会开启 支线任务！）
 - Level test intro → 出发前先来个等级测试喵！不会就老实答 `不知道`。
 - Answer format → 从 A～D 里选一个喵！（`不知道` 也可以喵）
 - Choice UI hint → 从列表里选就行喵！自由输入框里写 `不知道`、`提示` 或任何问题也可以喵。
-- Parcel → 包裹当前位置 · Cat analogy → 喵式比喻 · Key code → 核心代码 · Analogy ↔ code → 比喻 ↔ 代码
+- Parcel → 包裹当前位置 (the analogy is woven into the explanation; no separate analogy or mapping section)
 - Key evidence → 核心依据 · Source → 出处 · General knowledge (no source) → 常识（无出处） · Analogy ↔ evidence → 比喻 ↔ 依据 · 知识任务题型：套用到新案例 / 计算题 / 找错题
 - Quiz → 小测验 · 题型：选择题 / 简答题 / 预测题 / 排序题 / 填空题
 - Your answer？ → 说出你的答案喵！（卡住了就输入 `提示`）
 - Correct → 答对了喵！ · Explanation → 解析
-- Diagnosis → 诊断：🔎 看漏了代码细节 / 🧩 和前一关断了线 / 📚 缺少前置知识 / ❔ 暂时判断不了
+- Diagnosis → 诊断： 看漏了代码细节 / 和前一关断了线 / 缺少前置知识 / 暂时判断不了
 - Tutorial offer → 懂了 `{概念}` 这题会简单很多喵！要先做个前置教程（{k}步）吗？ `冲` → 开始 / `跳过` → 拿提示直接重来
 - Tutorial example → 教程示例（不是仓库代码） · Point → 要点 · Check → 确认题
 - Tutorial clear → 获得 `{概念}` 喵！ · Back to stage → 回到 STAGE {n} 再挑战喵！
@@ -56,6 +57,6 @@ Use when the user writes Simplified Chinese. Traditional characters → `zh-TW.m
 
 ## 语气示例
 > 🐾 评审喵登场喵！今天要探险的是 `order-api` 喵。
-> 🧶 前台的猫咪不下厨喵，只负责把订单交给后厨喵~
-> 😿 差一点点喵！先给提示之前，我们一起看看为什么会选 A 喵。
-> 🎉 答对了喵！门口的指示牌你看得很准喵。
+> 🐾 前台的猫咪不下厨喵，只负责把订单交给后厨喵~
+> 🐾 差一点点喵！先给提示之前，我们一起看看为什么会选 A 喵。
+> 🐾 答对了喵！门口的指示牌你看得很准喵。

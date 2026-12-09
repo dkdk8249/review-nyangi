@@ -25,9 +25,9 @@ Decide this before printing the quiz (never shown to the user):
 ```
 key point: the one thing this stage must leave behind
 answer: C
-option A → misconception: "validation happens in the service layer" (🧩 lost the thread)
-option B → misconception: "await blocks the thread" (📚 missing async prerequisite)
-option D → misconception: "the return value goes straight out as the response" (🔎 missed detail)
+option A → misconception: "validation happens in the service layer" (lost the thread)
+option B → misconception: "await blocks the thread" (missing async prerequisite)
+option D → misconception: "the return value goes straight out as the response" (missed detail)
 hint 1: direction — "watch what happens just before the parcel leaves the counter"
 hint 2: location — "look at order_service.py line 42"
 variant quiz (after 3 misses): same concept, two-option easier version
@@ -131,9 +131,9 @@ Common misconceptions to draw from:
 
 | User's answer | Diagnosis | Remedy |
 |---|---|---|
-| A | 📚 Missing DI concept (thinks dependencies are created directly) | Offer the DI tutorial |
-| C | 📚 Misreads Python type hints (thinks hints create runtime behavior) | One diagnostic question → a short type-hint explanation if needed |
-| D | 🔎 Missed detail (did not see that `get_order_service` runs per request) | Hint 1 → retry |
+| A | Missing DI concept (thinks dependencies are created directly) | Offer the DI tutorial |
+| C | Misreads Python type hints (thinks hints create runtime behavior) | One diagnostic question → a short type-hint explanation if needed |
+| D | Missed detail (did not see that `get_order_service` runs per request) | Hint 1 → retry |
 
 ## 6. Sample level tests per stack
 
@@ -166,8 +166,8 @@ Draw level tests from concepts the target code **actually uses**. These show the
 
 ## 7. Boss question templates
 
-- **Rebuild the flow**: "List the functions the 📦 parcel passes from entry to exit, in order (file names are a bonus)."
+- **Rebuild the flow**: "List the functions the parcel passes from entry to exit, in order (file names are a bonus)."
 - **Change scenario**: "To add a `memo` field to orders, which files must change? (choose all)"
 - **Failure trace**: "If the coupon store is down, what response does the user get, and where is that decided?"
 - **Be the reviewer** (mode B): "If you left only one comment on this PR, which line and what would you say?" Passing needs a reason (which input causes which problem). A different but sound point than yours also passes.
-- **Answer your own question** (mode C and sub-quest 🎯): "Now answer your original question 「…」 yourself!"
+- **Answer your own question** (mode C and the sub-quest goal): "Now answer your original question 「…」 yourself!"

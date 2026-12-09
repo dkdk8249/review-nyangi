@@ -33,7 +33,7 @@ Translate "Kitten / House Cat / Tiger Cat" naturally (e.g. Italian: Gattino / Ga
 English commands always work. Accept the obvious native words for hint, map, save, skip, level up/down, answer only, go, don't know, language. List them once in the first message.
 
 ## Labels
-Translate the English labels used in SKILL.md templates. Also translate the one-line choice-UI hint (pick from the list; the free-text box takes "don't know", hint or any question). Knowledge quests (mode D) also need "Key evidence", "Source" and "General knowledge (no source)". Keep `STAGE`, `BOSS`, `TUTORIAL`, `SUB QUEST`, `QUEST CLEAR` in English (game-style), everything else in the session language.
+Translate the English labels used in SKILL.md templates, including the block labels (Explanation, Question, Hint, Correct / Not quite, Progress, In the code / In the material, Takeaway); keep the one-emoji-per-block markers (📍 🐾 ✅/❌ 📖 ❓). Also translate the one-line choice-UI hint (pick from the list; the free-text box takes "don't know", hint or any question). Knowledge quests (mode D) also need "Key evidence", "Source" and "General knowledge (no source)". Keep `STAGE`, `BOSS`, `TUTORIAL`, `SUB QUEST`, `QUEST CLEAR` in English (game-style), everything else in the session language.
 
 ## Analogy worlds
 Pick everyday services people in that country use: food delivery, the post office or parcel depot, public transport transfers, queue-number tickets, a local café or bakery. Avoid brand names.

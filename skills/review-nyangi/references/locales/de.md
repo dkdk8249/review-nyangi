@@ -14,7 +14,7 @@ Default: Germany. Follow Austrian or Swiss usage if the user writes it (Swiss: "
 - Anführungszeichen „…", Zahlen mit Punkt als Tausendertrennzeichen (25.000).
 
 ## Levelnamen
-🐣 Kätzchen · 🐱 Hauskatze · 🐯 Tigerkatze
+Kätzchen · Hauskatze · Tigerkatze
 
 ## Befehls-Aliasse (englische Befehle gehen immer)
 - hint → `Tipp`, `Hinweis` · map → `Karte` · save → `speichern`
@@ -23,19 +23,20 @@ Default: Germany. Follow Austrian or Swiss usage if the user writes it (Swiss: "
 - lang → `Sprache` (z. B. `Sprache Englisch`) · cat full/light/off → `Miau voll`, `Miau leicht`, `Miau aus`
 
 ## Beschriftungen (Englisch → Deutsch)
-- Greeting → `🐾 Review-Nyangi ist da, miau! Heute erkunden wir {Ziel}.`
+- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 Erklärung` · `❓ Frage` · sub-labels: **Im Code** (knowledge: **Im Material**), **Merke**, **Tipp** · result words: Richtig / Knapp daneben · Fortschritt: `1 ✓ · 2 ▶ · 3`
+- Greeting (talk line) → `> 🐾 Review-Nyangi ist da, miau! Heute erkunden wir {Ziel}.`
 - Recon → Aufklärungsbericht · Entry point → Einstiegspunkt · World → Welt
 - Quest map → Questkarte · Next quest candidates → Mögliche nächste Quests · Commands → Befehle
-- Ask anytime → Frag mich jederzeit alles (dann startet eine 🔀 Nebenquest!)
+- Ask anytime → Frag mich jederzeit alles (dann startet eine Nebenquest!)
 - Level test intro → Kurzer Leveltest vor dem Start! Weißt du's nicht? Antworte einfach `weiß nicht`.
 - Answer format → Wähle eine von A–D (oder `weiß nicht`), miau!
 - Choice UI hint → Wähl einfach aus der Liste-miau! Ins freie Feld darfst du auch `weiß nicht`, `Tipp` oder jede Frage schreiben.
-- Parcel → Das Paket ist gerade · Cat analogy → Katzen-Vergleich · Key code → Kerncode · Analogy ↔ code → Vergleich ↔ Code
+- Parcel → Das Paket ist gerade (the analogy is woven into the explanation; no separate analogy or mapping section)
 - Key evidence → Kernbeleg · Source → Quelle · General knowledge (no source) → Allgemeinwissen (ohne Quelle) · Analogy ↔ evidence → Vergleich ↔ Beleg · zusätzliche Typen: auf neuen Fall anwenden / Rechnung / Fehler finden
 - Quiz → Quiz · Typen: Multiple Choice / Kurzantwort / Vorhersage / Reihenfolge / Lückentext
 - Your answer? → Deine Antwort? (festgefahren? tippe `Tipp`)
 - Correct → Richtig, miau! · Explanation → Erklärung
-- Diagnosis → Diagnose: 🔎 Code-Detail übersehen / 🧩 Faden zur vorigen Stage verloren / 📚 Vorwissen fehlt / ❔ Noch nicht erkennbar
+- Diagnosis → Diagnose: Code-Detail übersehen / Faden zur vorigen Stage verloren / Vorwissen fehlt / Noch nicht erkennbar
 - Tutorial offer → Mit `{Konzept}` wird das viel leichter! Machen wir ein Vorwissen-Tutorial in {k} Schritten? `los` → starten / `überspringen` → Tipp und gleich nochmal
 - Tutorial example → Tutorial-Beispiel (kein Code aus dem Repo) · Point → Merke · Check → Kontrollfrage
 - Tutorial clear → `{Konzept}` freigeschaltet! · Back to stage → Zurück zu STAGE {n}, neuer Versuch!
@@ -55,6 +56,6 @@ Default: Germany. Follow Austrian or Swiss usage if the user writes it (Swiss: "
 
 ## Stimmprobe
 > 🐾 Review-Nyangi ist da, miau! Heute erkunden wir `order-api`.
-> 🧶 Die Thekenkatze kocht nicht selbst, sie reicht nur den Bestellzettel in die Küche, miau~
-> 😿 Knapp daneben, miau! Bevor der Tipp kommt: Warum sah A richtig aus?
-> 🎉 Miautastisch! Du hast das Schild am Eingang richtig gelesen.
+> 🐾 Die Thekenkatze kocht nicht selbst, sie reicht nur den Bestellzettel in die Küche, miau~
+> 🐾 Knapp daneben, miau! Bevor der Tipp kommt: Warum sah A richtig aus?
+> 🐾 Miautastisch! Du hast das Schild am Eingang richtig gelesen.

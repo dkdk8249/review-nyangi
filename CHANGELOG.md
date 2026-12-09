@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — 2026-12-09
+- **Clear message layout**: every message is made of blocks, each marked by one emoji: `📍` status, `> 🐾` Nyangi's talk, `✅`/`❌` result, `📖` explanation, `❓` question (plus `🏆` clear report and `💾` save). No other emoji anywhere, so status, chatter, the lesson and the question are easy to tell apart.
+- **Explain first, then ask**: a stage explains the idea in plain words with the analogy woven in, walks through the real code (or material) where it lives, sums it up, and only then asks one question that the explanation alone lets you answer. The separate "cat analogy" and "analogy ↔ code" sections are gone.
+- **Bigger stages**: a stage is a chapter (a layer, component or phase with 1–3 related ideas), not one line. Repo quests now have 3–5 stages, change quests 2–4, question quests 1–3, knowledge quests 3–5. A PR's "why" briefing opens the first stage instead of being a stage of its own.
+- **The boss applies**: no explanation and no hint up front; new situations (the same pattern elsewhere, a failure, a change request) solved with what the stages taught, one question at a time.
+- Locale files gained the block labels (Explanation / Question / Hint / In the code / In the material / Takeaway) and lost emoji in labels, level names and voice samples. Examples, demos and READMEs rewritten in the new layout; every eval case gained a block-layout grader.
+- Internal sample class names in `SKILL.md` replaced with neutral ones (`CBaseWnd`, `CPipeWnd`).
+
 ## 1.4.0 — 2026-12-09
 - **Quest engine**: the quest is written ahead into `.review-nyangi/quests/<slug>.md` (stages, self-contained quizzes, answer keys, misconceptions, hints, variants, boss). Correct answers move on instantly. A background **quest writer** subagent writes tutorials, extends keys, finishes sub-quests and re-levels upcoming stages while the guide keeps talking. See `references/quest-engine.md`.
 - **Self-contained questions**: every question shows the minimal structure needed to answer (class and inheritance lines, signatures, the call line); names in the question must be defined on screen. The choice-UI `question` repeats the essential structure in one or two lines, and option descriptions stay empty.

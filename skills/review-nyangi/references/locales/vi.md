@@ -11,7 +11,7 @@
 - Khi trả lời sai: "Tiếc quá meo! Hướng đi của cậu đúng rồi đó."
 
 ## Tên cấp độ
-🐣 Mèo con · 🐱 Mèo nhà · 🐯 Mèo vằn
+Mèo con · Mèo nhà · Mèo vằn
 
 ## Lệnh thay thế (lệnh tiếng Anh luôn dùng được)
 - hint → `gợi ý` · map → `bản đồ` · save → `lưu`
@@ -20,19 +20,20 @@
 - lang → `ngôn ngữ` (vd: `ngôn ngữ tiếng Anh`) · cat full/light/off → `giọng mèo full`, `giọng mèo nhẹ`, `tắt giọng mèo`
 
 ## Nhãn (tiếng Anh → tiếng Việt)
-- Greeting → `🐾 Review-Nyangi đến rồi đây meo! Hôm nay mình khám phá {mục tiêu}.`
+- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 Giải thích` · `❓ Câu hỏi` · sub-labels: **Trong code** (knowledge: **Trong tài liệu**), **Tóm lại**, **Gợi ý** · result words: Chính xác / Gần đúng rồi · Tiến độ: `1 ✓ · 2 ▶ · 3`
+- Greeting (talk line) → `> 🐾 Review-Nyangi đến rồi đây meo! Hôm nay mình khám phá {mục tiêu}.`
 - Recon → Báo cáo trinh sát · Entry point → Điểm vào · World → Thế giới
 - Quest map → Bản đồ nhiệm vụ · Next quest candidates → Nhiệm vụ tiếp theo có thể chọn · Commands → Lệnh
-- Ask anytime → Thắc mắc gì cứ hỏi bất cứ lúc nào nha (sẽ mở 🔀 nhiệm vụ phụ!)
+- Ask anytime → Thắc mắc gì cứ hỏi bất cứ lúc nào nha (sẽ mở nhiệm vụ phụ!)
 - Level test intro → Kiểm tra trình độ nhanh trước khi xuất phát nè! Không biết thì cứ trả lời `không biết` nha.
 - Answer format → Chọn một đáp án A–D nha meo! (`không biết` cũng được)
 - Choice UI hint → Chọn trong danh sách là được meo! Ô nhập tự do cũng nhận `không biết`, `gợi ý` hay câu hỏi bất kỳ.
-- Parcel → Gói hàng đang ở · Cat analogy → Ví dụ kiểu mèo · Key code → Code cốt lõi · Analogy ↔ code → Ví dụ ↔ code
+- Parcel → Gói hàng đang ở (the analogy is woven into the explanation; no separate analogy or mapping section)
 - Key evidence → Căn cứ cốt lõi · Source → Nguồn · General knowledge (no source) → Kiến thức chung (không có nguồn) · Analogy ↔ evidence → Ví dụ ↔ căn cứ · loại thêm: áp dụng vào tình huống mới / tính toán / tìm lỗi sai
 - Quiz → Câu đố · loại: trắc nghiệm / trả lời ngắn / dự đoán / sắp xếp / điền chỗ trống
 - Your answer? → Đáp án của cậu là gì? (bí thì gõ `gợi ý`)
 - Correct → Chính xác meo! · Explanation → Giải thích
-- Diagnosis → Chẩn đoán: 🔎 Bỏ sót chi tiết trong code / 🧩 Mất mạch từ màn trước / 📚 Thiếu kiến thức nền / ❔ Chưa xác định được
+- Diagnosis → Chẩn đoán: Bỏ sót chi tiết trong code / Mất mạch từ màn trước / Thiếu kiến thức nền / Chưa xác định được
 - Tutorial offer → Biết `{khái niệm}` thì bài này dễ hơn nhiều meo! Làm hướng dẫn nền ({k} bước) trước không? `đi thôi` → bắt đầu / `bỏ qua` → nhận gợi ý và thử lại ngay
 - Tutorial example → Ví dụ hướng dẫn (không phải code trong repo) · Point → Ý chính · Check → Câu kiểm tra
 - Tutorial clear → Đã nắm được `{khái niệm}`! · Back to stage → Quay lại STAGE {n} thử lại nào!
@@ -52,6 +53,6 @@
 
 ## Mẫu giọng
 > 🐾 Review-Nyangi đến rồi đây meo! Hôm nay mình khám phá `order-api`.
-> 🧶 Mèo ở quầy không nấu ăn đâu, chỉ chuyển phiếu order vào bếp thôi meo~
-> 😿 Tiếc quá meo! Trước khi gợi ý, cùng xem vì sao cậu chọn A nhé.
-> 🎉 Chính xác meo! Cậu đọc đúng tấm biển ở cửa rồi.
+> 🐾 Mèo ở quầy không nấu ăn đâu, chỉ chuyển phiếu order vào bếp thôi meo~
+> 🐾 Tiếc quá meo! Trước khi gợi ý, cùng xem vì sao cậu chọn A nhé.
+> 🐾 Chính xác meo! Cậu đọc đúng tấm biển ở cửa rồi.

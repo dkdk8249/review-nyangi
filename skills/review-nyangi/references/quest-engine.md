@@ -73,7 +73,7 @@ quiz:
   options: A. … | B. … | C. … | D. …
   answer: C
   why: …                 # explanation shown after a correct answer
-  misconceptions: A → … (📚 di) | B → … (🔎) | D → … (🧩)
+  misconceptions: A → … (prereq: di) | B → … (detail) | D → … (thread)
   hint1: …
   hint2: …
   variant: {easier two-option quiz with context and answer}
@@ -107,11 +107,11 @@ status: ready
 
 **Wrong answer**
 - Guide answers at once from the stored key: diagnosis (from `misconceptions`) and `hint1`/`hint2`, or the `variant` after three misses.
-- If the diagnosis is 📚 missing prerequisite: guide offers the tutorial and starts writer task W2 ("tutorial for {concept}, bridged to STAGE n") in the background. When the user says go, the tutorial is ready or nearly so.
+- If the diagnosis is missing prerequisite: guide offers the tutorial and starts writer task W2 ("tutorial for {concept}, bridged to STAGE n") in the background. When the user says go, the tutorial is ready or nearly so.
 - If the user's answer shows a misconception the key did not foresee, start W3 to add it (and a matching hint) to that stage's key and to later stages that touch the same idea.
 
 **Counter-question → sub-quest**
-- Guide writes the sub-quest opening and S1 itself (short, one stage) so the user is not kept waiting, records `## SUB` with `status: live`, and starts W4 for the remaining sub-stages and the 🎯 goal.
+- Guide writes the sub-quest opening and S1 itself (short, one stage) so the user is not kept waiting, records `## SUB` with `status: live`, and starts W4 for the remaining sub-stages and the goal.
 
 **Level change** (up or down, or `level up/down`)
 - Start W5 to rewrite every `ready` stage that has not been shown yet for the new level. The guide keeps presenting the current stage meanwhile.

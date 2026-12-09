@@ -16,16 +16,17 @@ Each stage ends with a quiz, and the next stage opens only when you get it right
 </div>
 
 ```text
-🐾 Review-Nyangi has arrived-nya! Nyow let's explore `order-api`, meow~
+> 🐾 Review-Nyangi has arrived-nya! Nyow let's explore `order-api`, meow~
 
-🗺️ Quest map 「The Journey of One Order Slip」
-  ⬜ STAGE 1 Counter — taking the order
-  ⬜ STAGE 2 Inspection — checking the slip
-  ⬜ STAGE 3 Staffing — calling the right cat
-  …
-  👑 BOSS The Great Slip Chase
+📍 Quest map 「The Journey of One Order Slip」
+1. The way in: routing and checking the slip
+2. Who does the work: dependency injection and the service
+3. Where the price is decided: subtotal and coupon
+4. Store and answer: repository and response
+Boss: The Great Slip Chase
 
-🎯 Quick level test before we set off-nya! Not sure? Just answer `?`, nyo problem~
+❓ Level test 1/3
+Why does this repo hand work from router to service to repository like this?
 ```
 
 ---
@@ -71,15 +72,16 @@ The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for 
 
 | | Feature | What happens |
 |---|---|---|
-| 🗺️ | **Data-flow stages** | The code is split along the path the data travels (entry → validation → logic → storage → response), not file by file. A 📦 "parcel" shows where the data is at every stage. |
-| 🧶 | **Real code + everyday analogy** | Each stage shows a real excerpt with `path:lines`, an analogy from one consistent "world", and a line-by-line mapping between the two. For non-code topics, the excerpt is **key evidence** with its page, section or source. |
-| ❓ | **Quiz gate** | One question at a time, and each one is self-contained: the minimal structure needed to answer (class lines, signatures, the call) is right in the question, so you never answer about code you cannot see. Concepts the question needs are taught first. Multiple choice, short answer, prediction, ordering, fill-in; in Claude Code you pick A–D from a selection list. The answer is never in the same message, and meaning is judged, not wording. |
-| 🎯 | **Level test** | 2–3 questions drawn from concepts the code actually uses set the level (🐣 / 🐱 / 🐯), which adapts as you go. |
+| 🗺️ | **Data-flow stages** | The code is split along the path the data travels (entry → validation → logic → storage → response), not file by file, into 3–5 chapter-sized stages. A "parcel" shows where the data is at every stage. |
+| 📖 | **Explain first, then ask** | Each stage first explains the idea in plain words with an analogy from one consistent "world", then walks through the real code (`path:lines`) where it lives, sums it up, and only then asks. The question can be answered from that explanation alone. For non-code topics the code walk becomes **key evidence** with its page, section or source. |
+| ❓ | **Quiz gate** | One question at a time, and each one is self-contained: the minimal structure needed to answer (class lines, signatures, the call) is right in the question, so you never answer about code you cannot see. Everything the question needs is in the explanation above it. Multiple choice, short answer, prediction, ordering, fill-in; in Claude Code you pick A–D from a selection list. The answer is never in the same message, and meaning is judged, not wording. |
+| 🎯 | **Level test** | 2–3 questions drawn from concepts the code actually uses set the level (Kitten / House Cat / Tiger Cat), which adapts as you go. |
 | 🔎 | **Diagnosis before hints** | A wrong answer is classified: missed detail, lost the thread, missing prerequisite, or can't tell yet. Each gets a different remedy. |
 | 🎓 | **Prerequisite tutorials** | 1–3 steps with a minimal example, then a bridge back to the repo. Always skippable. |
 | 🔀 | **Sub-quests** | Ask a question instead of answering, and it becomes a mini quest. The main quest waits and resumes afterwards. |
 | 🪜 | **No dead ends** | Hint ladder → after three misses, the answer plus an easier variant quiz you must pass. |
-| 👑 | **Boss + clear report** | A final quiz that ties the whole flow together, then a flow diagram, summary and review list. |
+| 👑 | **Boss + clear report** | Application without teaching: new situations (another spot that uses the same pattern, a failure, a change request) solved with what the stages taught, one question at a time. Then a flow diagram, summary and review list. |
+| 📍 | **Easy-to-read messages** | Every message is made of labeled blocks, each with one emoji: 📍 status, 🐾 Nyangi's talk, ✅/❌ result, 📖 explanation, ❓ question. No emoji clutter anywhere else. |
 | ⚙️ | **Written ahead, updated in the background** | The whole quest is written into a quest file up front, so a correct answer moves on instantly. Tutorials, sub-quests and re-leveling are written by a background subagent (in Claude Code) while the conversation keeps going. |
 | 💾 | **Save & resume** | A copy-pasteable save block (and a file when possible). Paste it later to continue, even in a new chat. |
 | 🌏 | **12 languages** | Country-specific cat speech, labels, commands, analogy worlds and technical-term conventions. |
@@ -196,7 +198,7 @@ English commands always work; every locale adds native aliases (see `skills/revi
 | `answer only` | 정답만 | 答えだけ | Skip the quest and just answer the question |
 | `lang <code>` | 언어 | 言語 | Switch language |
 | `cat full/light/off` | 냥체 풀/살짝/끄기 | 猫語 全開/控えめ/オフ | Cat-speech intensity |
-| *(ask a question)* | *(질문하기)* | *(質問する)* | Opens a 🔀 sub-quest |
+| *(ask a question)* | *(질문하기)* | *(質問する)* | Opens a sub-quest |
 
 ### Save and resume
 
@@ -209,8 +211,8 @@ target: order-api (local repo)
 base: 3ca606b
 level: 2
 stages:
-  [x] 1 Counter | app/main.py, app/routers/orders.py | prefix="/orders" is prepended to router paths
-  [>] 3 Staffing | app/deps.py:10-24 | quiz asked
+  [x] 1 The way in | app/main.py, app/routers/orders.py, app/schemas.py | bad body → 422, handler never runs
+  [>] 2 Who does the work | app/deps.py | question asked
   …
 ```
 
@@ -224,17 +226,17 @@ More: full transcripts in [`docs/demo.md`](docs/demo.md), and complete walkthrou
 
 ```mermaid
 flowchart TD
-  R["🔭 Recon: pick one data flow, a parcel and a world"] --> M["🗺️ Quest map + 🎯 level test"]
+  R["Recon: pick one data flow, a parcel and a world"] --> M["Quest map + level test (one question at a time)"]
   M --> W{"Weak prerequisite?"}
-  W -- "yes" --> T["🎓 Tutorial (skippable)"]
-  W -- "no" --> S["🐾 STAGE n: code + analogy + quiz"]
+  W -- "yes" --> T["Tutorial (skippable)"]
+  W -- "no" --> S["STAGE n: explanation + code walk → one question"]
   T --> S
   S --> A{"Your answer"}
   A -- "correct" --> N{"Last stage?"}
   N -- "no" --> S
-  N -- "yes" --> B["👑 Boss"] --> C["🏆 Clear report"]
-  A -- "wrong" --> D["🔎 Diagnose"] --> H["Hint · recap · tutorial"] --> A
-  A -- "a question" --> Q["🔀 Sub-quest"] --> A
+  N -- "yes" --> B["Boss: apply it, no explanation"] --> C["Clear report"]
+  A -- "wrong" --> D["Diagnose"] --> H["Hint · recap · tutorial"] --> A
+  A -- "a question" --> Q["Sub-quest"] --> A
 ```
 
 ---
