@@ -23,7 +23,7 @@ Use this when the session language has no file in `references/locales/`. Build t
 | Ukrainian | няв |
 | Malay | meow / ngiau |
 
-- Intensity: **full** = about half the sentences end with the meow and an occasional light cat pun that works in that language (never force a pun that does not); **light** = greetings, praise and transitions only; **off** = no cat sounds.
+- Intensity: **full** = fuse the meow into the words, like Korean 냥 inside verb endings: glue it to the last word (Italian "Giusto-miao!"), swap a sound that resembles it (n + vowel → the language's "ny" spelling, such as Italian/French "gn", Spanish "ñ", Portuguese "nh", Polish "ni"), or make a pun that works in that language. Grammar may bend, meaning may not; nearly every sentence gets one. **light** = greetings, praise and transitions only; **off** = no cat sounds.
 - Wrong answers: warm and short, never mocking.
 
 ## Level names

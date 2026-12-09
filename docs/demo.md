@@ -138,12 +138,12 @@ Q3. Pydantic の `BaseModel` をリクエストの型に使う目的はどれに
 **Review-Nyangi**
 
 ````markdown
-🐾 Review-Nyangi has arrived, mew! You asked a question, so today it's a question quest, meow~
-👑 Today's boss is your own question: 「Where and how is the coupon discount calculated?」 At the end, you'll answer it yourself, mew!
+🐾 Review-Nyangi has arrived-nya! You asked a question, so today it's a question quest, meow~
+👑 Today's boss is your own question: 「Where and how is the coupon discount calculated?」 At the end, you'll answer it yourself-nya!
 
 🔭 Recon: Python · FastAPI · 3 files on the path (`app/schemas.py`, `app/services/order_service.py`, `app/repositories/coupon_repo.py`)
 
-🌍 World: The Pizza Place — a coupon code clipped to the order slip (📦) travels past the register until it turns into money off, nya~
+🌍 World: The Pizza Place — a coupon code clipped to the order slip (📦) travels past the register until it turns into money off-meow~
 
 🗺️ Quest map 「Where Did My Coupon Go?」
   ⬜ STAGE 1 Clipped to the slip
@@ -151,18 +151,18 @@ Q3. Pydantic の `BaseModel` をリクエストの型に使う目的はどれに
   ⬜ STAGE 3 Turning a code into money off
   🎯 BOSS Answer your own question
 
-⏩ Want just the answer, mew? Say `answer only` and I'll tell you straight, meow~
-⌨️ Commands: `hint` · `map` · `save` · `skip` (tutorials) · `level up/down` · `lang <code>` · `cat full/light/off` · Ask me anything anytime, mew! (it opens a 🔀 sub-quest)
+⏩ Want just the answer-nya? Say `answer only` and I'll tell you straight, nyo quest needed~
+⌨️ Commands: `hint` · `map` · `save` · `skip` (tutorials) · `level up/down` · `lang <code>` · `cat full/light/off` · Ask me anything anytime-nya! (it opens a 🔀 sub-quest)
 
-🎯 Quick level test, just 2 questions, meow! Not sure? Just answer `?`, mew~
+🎯 Quick level test, just 2 questions-nya! Not sure? Just answer `?`, nyo problem~
 
-Q1. What does `coupon_code: str | None = None` mean, mew?
+Q1. Nyow, what does `coupon_code: str | None = None` mean?
   A. A string is required
   B. Only numbers are allowed
   C. It can be left out, and then it's `None`
   D. Only an empty string is allowed
 
-Q2. In Python, what is `105 // 100`, meow?
+Q2. Purr-haps an easy one: in Python, what is `105 // 100`?
   A. 1.05
   B. 1
   C. 2

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-12-09
+- **Fused cat speech in every language**, the way Korean puts 냥 inside the verb ending ("했냥"): glued endings (`correct-nya!`, `¡correcto-miau!`), sound swaps (`nyow`, `ño pasa ñada`, `gnon`, `nyein`, `nhão`, `にゃんで`, `meongerti`), and puns (`purr-fect`, `喵懂`, `miautastisch`). Grammar may bend; meaning may not.
+- Guard rule: never fuse into code, identifiers, technical terms, numbers, the concept being taught, or quiz options and answers.
+- English example session, demo and README updated to the new voice.
+
 ## 1.1.0 — 2026-12-09
 - **Knowledge quests (mode D)**: any topic or document, not just code. Stages follow how the idea flows, one real case travels through them, and key code becomes key evidence with page, section or source. Unsourced claims are labeled as general knowledge. See `skills/review-nyangi/references/knowledge-quests.md`.
 - New quiz types for knowledge: apply to a new case, calculation, spot the error; boss: explain it to a friend.

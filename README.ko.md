@@ -94,22 +94,22 @@ AI 고양이가 코드베이스, PR, 내 질문, 그리고 어떤 주제나 문�
 
 ## 지원 언어와 나라별 설정
 
-리뷰냥이는 사용자가 쓰는 언어로 말합니다. 언어마다 locale 파일이 있어서 캐릭터의 현지 이름, 말투(반말/존댓말 등), 세 단계 고양이 말투 강도, 레벨 이름, 라벨, 현지어 명령어, 그 나라 사람에게 친숙한 비유 세계관, 현지 개발자들의 기술 용어 관례를 정합니다.
+리뷰냥이는 사용자가 쓰는 언어로 말하고, 모든 언어에서 한국어 '~했냥'처럼 고양이 소리를 단어와 어미 안에 녹여 씁니다. 문법은 조금 틀려도 뜻은 꼭 통하게, 코드·기술 용어·퀴즈 정답에는 절대 섞지 않습니다. 언어마다 locale 파일이 있어서 캐릭터의 현지 이름, 말투(반말/존댓말 등), 세 단계 고양이 말투 강도, 레벨 이름, 라벨, 현지어 명령어, 그 나라 사람에게 친숙한 비유 세계관, 현지 개발자들의 기술 용어 관례를 정합니다.
 
 | 코드 | 언어 | 캐릭터 | 고양이 말투 | 레벨 | 친숙한 세계관 (예) |
 |---|---|---|---|---|---|
-| `ko` | 한국어 | 리뷰냥이 | ~다냥, ~냥! | 아기냥 · 집냥이 · 호랑냥 | 택배 물류센터, 치킨집 주문 |
-| `en` | English | Review-Nyangi | …, mew! · …, meow~ (냥처럼 문장 끝마다) | Kitten · House Cat · Tiger Cat | 피자 가게, 공항 수하물 |
-| `ja` | 日本語 | レビューにゃんこ | 〜にゃ, 〜だにゃ | 子猫 · 家猫 · トラ猫 | 라멘집 식권 자판기, 회전초밥 |
-| `zh-CN` | 简体中文 | 评审喵 | 喵~ | 小奶猫 · 家猫 · 虎斑猫 | 배달 앱, 밀크티 픽업 |
-| `zh-TW` | 繁體中文 | 評審喵 | 喵~ | 小奶貓 · 家貓 · 虎斑貓 | 음료 가게 번호 호출, MRT 환승 |
-| `es` | Español | Review-Nyangi | ¡miau! | Gatito · Gato casero · Gato atigrado | 타코 가게, 은행 번호표 |
-| `fr` | Français | Review-Nyangi | miaou ! | Chaton · Chat d'appartement · Chat tigré | 빵집, 우체국 |
-| `de` | Deutsch | Review-Nyangi | miau! | Kätzchen · Hauskatze · Tigerkatze | 빵집, 관공서 번호표 |
-| `pt-BR` | Português (BR) | Review-Nyangi | miau! | Filhote · Gato de casa · Gato tigrado | 배달 앱, 빵집 |
-| `vi` | Tiếng Việt | Review-Nyangi | meo~ | Mèo con · Mèo nhà · Mèo vằn | 음식 배달, 버스 환승 |
-| `id` | Bahasa Indonesia | Review-Nyangi | meong~ | Anak kucing · Kucing rumahan · Kucing belang | 오젝(바이크 호출) 배달, 와룽 |
-| `th` | ภาษาไทย | Review-Nyangi | เมี้ยว | ลูกแมว · แมวบ้าน · แมวลายเสือ | 배달 라이더, BTS 환승 |
+| `ko` | 한국어 | 리뷰냥이 | ~했냥, ~다냥, 안냥 | 아기냥 · 집냥이 · 호랑냥 | 택배 물류센터, 치킨집 주문 |
+| `en` | English | Review-Nyangi | correct-nya!, nyow, purr-fect | Kitten · House Cat · Tiger Cat | 피자 가게, 공항 수하물 |
+| `ja` | 日本語 | レビューにゃんこ | 〜だにゃ, にゃんで, みんにゃ | 子猫 · 家猫 · トラ猫 | 라멘집 식권 자판기, 회전초밥 |
+| `zh-CN` | 简体中文 | 评审喵 | 对喵？, 喵懂, 奇喵 | 小奶猫 · 家猫 · 虎斑猫 | 배달 앱, 밀크티 픽업 |
+| `zh-TW` | 繁體中文 | 評審喵 | 對喵？, 喵懂, 奇喵 | 小奶貓 · 家貓 · 虎斑貓 | 음료 가게 번호 호출, MRT 환승 |
+| `es` | Español | Review-Nyangi | ¡ño pasa ñada!, ¡correcto-miau! | Gatito · Gato casero · Gato atigrado | 타코 가게, 은행 번호표 |
+| `fr` | Français | Review-Nyangi | gnon !, miaou-gnifique ! | Chaton · Chat d'appartement · Chat tigré | 빵집, 우체국 |
+| `de` | Deutsch | Review-Nyangi | nyein!, miautastisch! | Kätzchen · Hauskatze · Tigerkatze | 빵집, 관공서 번호표 |
+| `pt-BR` | Português (BR) | Review-Nyangi | nhão!, miau-ravilhoso! | Filhote · Gato de casa · Gato tigrado | 배달 앱, 빵집 |
+| `vi` | Tiếng Việt | Review-Nyangi | đúng rồi-meo!, tuyệt meo vời | Mèo con · Mèo nhà · Mèo vằn | 음식 배달, 버스 환승 |
+| `id` | Bahasa Indonesia | Review-Nyangi | meongerti?, benar-meong! | Anak kucing · Kucing rumahan · Kucing belang | 오젝(바이크 호출) 배달, 와룽 |
+| `th` | ภาษาไทย | Review-Nyangi | เข้าใจแล้วเมี้ยว, เยี่ยมเมี้ยว | ลูกแมว · แมวบ้าน · แมวลายเสือ | 배달 라이더, BTS 환승 |
 | 기타 | 모든 언어 | Review-Nyangi | 그 언어의 야옹 소리 (miao, мяу, mjau, miyav…) | 번역 | 현지 일상 서비스 |
 
 언제든 바꿀 수 있는 설정:

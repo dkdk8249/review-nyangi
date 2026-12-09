@@ -17,11 +17,11 @@ The same `order-api` quest as `example-session.ko.md`, showing only the moments 
 
 🐱
 ````
-🐾 Review-Nyangi has arrived, mew! Today we explore `order-api`, meow~
+🐾 Review-Nyangi has arrived-nya! Nyow let's explore `order-api`, meow~
 
 🔭 Recon: Python · FastAPI · Pydantic v2 · in-memory store · Entry point `app/main.py`
 
-🌍 World: The Pizza Place — an order slip (📦) comes in at the counter, gets checked, priced and stored, and leaves as a receipt, mew!
+🌍 World: The Pizza Place — an order slip (📦) comes in at the counter, gets checked, priced and stored, and leaves as a receipt-nya!
 
 🗺️ Quest map 「The Journey of One Order Slip」
   ⬜ STAGE 1 Counter — taking the order
@@ -33,11 +33,11 @@ The same `order-api` quest as `example-session.ko.md`, showing only the moments 
   👑 BOSS The Great Slip Chase
 🧭 Next quest candidates: order lookup (`GET /orders/{id}`) · coupon lookup
 
-⌨️ Commands: `hint` · `map` · `save` · `skip` (tutorials) · `level up/down` · `lang <code>` · `cat full/light/off` · Ask me anything anytime, mew! (it opens a 🔀 sub-quest)
+⌨️ Commands: `hint` · `map` · `save` · `skip` (tutorials) · `level up/down` · `lang <code>` · `cat full/light/off` · Ask me anything anytime-nya! (it opens a 🔀 sub-quest)
 
-🎯 Quick level test before we set off, meow! Not sure? Just answer `?`, mew~
+🎯 Quick level test before we set off-nya! Not sure? Just answer `?`, nyo problem~
 
-Q1. Why split code into router / service / repository, mew?
+Q1. Nyow, why split code into router / service / repository?
   A. It runs faster
   B. Each part has one role, so changing one shakes the others less
   C. Fewer files
@@ -49,7 +49,7 @@ Q2. What happens at `order = await service.place_order(req)`, meow?
   C. Nothing special
   D. This function steps aside until the result is ready, and other requests can run meanwhile
 
-Q3. Why use a Pydantic `BaseModel` as the request type, mew?
+Q3. Purr-haps you know this one: why use a Pydantic `BaseModel` as the request type?
   A. To define and check the shape and rules of incoming data
   B. To draw the UI
   C. To connect to the database
@@ -66,11 +66,11 @@ Q3. Why use a Pydantic `BaseModel` as the request type, mew?
 
 🐱
 ````
-😿 So close, mew! Before any hint, let's see why A looked right, meow~
-🔍 Diagnosis: 📚 Picking A means "rules written on the model don't stop real requests", mew. Q3 of the level test was `?` too, so this isn't one missed line, meow. Request validation itself is still new, mew~
+😿 So close-nya! Before any hint, let's see why A looked right-meow~
+🔍 Diagnosis: 📚 Picking A means "rules written on the model don't stop real requests"-nya. Q3 of the level test was `?` too, so this isn't one missed line-meow. Request validation itself is still nyew to you, nya~
 
 📚 This gets way easier once you know `Pydantic request validation`, mew!
-🎓 Take a 2-step prerequisite tutorial, meow?
+🎓 Take a 2-step prerequisite tutorial-meow?
   `go` → start / `skip` → get a hint and retry now
 ````
 
@@ -82,17 +82,17 @@ Q3. Why use a Pydantic `BaseModel` as the request type, mew?
 
 🐱
 ````
-🔀 SUB QUEST, mew! 「Why is `lru_cache` there?」
-⏸️ The main quest waits at the STAGE 3 quiz, meow. Clear this and we go straight back, mew!
+🔀 SUB QUEST-nya! 「Why is `lru_cache` there?」
+⏸️ The main quest waits at the STAGE 3 quiz. Clear this and we go straight back-meow!
 🗺️ Main: ✅1 → ✅2 → ⏸3 → ⬜4 → ⬜5 → ⬜6 → 👑
      └ 🔀 Sub: 🐱S1 How many ledgers? → 🎯 answer your own question
-(Just want the answer, mew? Say `answer only`.)
+(Just want the answer-nya? Say `answer only`.)
 
 🐾 SUB S1 「How many ledgers?」
-📦 Parcel is at: the counter, waiting, mew. We're peeking at the moment the ledger gets fetched, meow~
+📦 Parcel is at: the counter, waiting-nya. Nyow we peek at the moment the ledger gets fetched-meow~
 
 🧶 Cat analogy
-If the pizza place grabbed a brand-new notebook for every customer, yesterday's orders wouldn't be in today's notebook, nya~ `@lru_cache` is a sticky note saying "remember the first notebook and keep handing me that one", mew!
+If the pizza place grabbed a brand-new notebook for every customer, yesterday's orders wouldn't be in today's notebook, nya~ `@lru_cache` is a sticky note saying "remember the first notebook and keep handing me that one"-nya!
 
 🔍 Key code — `app/deps.py:10-12`, `app/repositories/order_repo.py:9-10`
 ```python
@@ -107,16 +107,16 @@ def __init__(self) -> None:
 
 💡 Analogy ↔ code
 - ① `lru_cache` = remembers the first result and returns it for the same arguments. No arguments here, so always the same `OrderRepository`, mew.
-- ② Orders live in this dict in memory, not a DB, meow. New notebook, empty pages, mew~
+- ② Orders live in this dict in memory, nyot a DB. New notebook, empty pages-meow~
 
 ❓ Quiz [prediction]
-Remove `@lru_cache`, create an order, then call `GET /orders/{id}` with its id. What happens, mew?
+Remove `@lru_cache`, create an order, then call `GET /orders/{id}` with its id. What happens-nya?
   A. It's found normally
   B. 404 "order not found"
   C. 422
   D. The server crashes
 
-👉 What's your answer, mew? (stuck? type `hint`)
+👉 What's your answer-nya? (stuck? type `hint`)
 ````
 
 Note: the sub-quest never says who calls `get_order_service`; that is the paused main quiz's answer.
@@ -147,7 +147,7 @@ Note: the sub-quest never says who calls `get_order_service`; that is the paused
 
 🐱
 ````
-💾 Progress saved, mew! Paste this block (or say "continue review-nyangi") next time and we'll pick up at the sub-quest, mew~
+💾 Progress saved-nya! Paste this block (or say "continue review-nyangi") next time and we'll pick up at the sub-quest-meow~
 
 ```
 💾 REVIEW-NYANGI SAVE v2

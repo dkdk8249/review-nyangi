@@ -16,7 +16,7 @@ Each stage ends with a quiz, and the next stage opens only when you get it right
 </div>
 
 ```text
-🐾 Review-Nyangi has arrived, mew! Today we explore `order-api`, meow~
+🐾 Review-Nyangi has arrived-nya! Nyow let's explore `order-api`, meow~
 
 🗺️ Quest map 「The Journey of One Order Slip」
   ⬜ STAGE 1 Counter — taking the order
@@ -25,7 +25,7 @@ Each stage ends with a quiz, and the next stage opens only when you get it right
   …
   👑 BOSS The Great Slip Chase
 
-🎯 Quick level test before we set off, meow! Not sure? Just answer `?`, mew~
+🎯 Quick level test before we set off-nya! Not sure? Just answer `?`, nyo problem~
 ```
 
 ---
@@ -94,22 +94,22 @@ Four modes:
 
 ## Languages and country settings
 
-Review-Nyangi speaks the language you write in. Each language has its own locale file with the character's local name, register, cat speech at three intensities, level names, labels, native command aliases, analogy worlds that feel familiar in that country, and how local developers name technical terms.
+Review-Nyangi speaks the language you write in, and the cat sound is fused into the words in every language, the way Korean puts 냥 inside the verb ending ("했냥"). Grammar may bend; meaning never does, and code, technical terms and quiz answers are never touched. Each language has its own locale file with the character's local name, register, cat speech at three intensities, level names, labels, native command aliases, analogy worlds that feel familiar in that country, and how local developers name technical terms.
 
 | Code | Language | Character | Cat speech | Levels | Familiar world (example) |
 |---|---|---|---|---|---|
-| `ko` | 한국어 | 리뷰냥이 | ~다냥, ~냥! | 아기냥 · 집냥이 · 호랑냥 | Parcel hub, chicken-shop orders |
-| `en` | English | Review-Nyangi | …, mew! · …, meow~ (sentence-final, like 냥) | Kitten · House Cat · Tiger Cat | Pizza place, airport baggage |
-| `ja` | 日本語 | レビューにゃんこ | 〜にゃ, 〜だにゃ | 子猫 · 家猫 · トラ猫 | Ramen ticket machine, conveyor sushi |
-| `zh-CN` | 简体中文 | 评审喵 | 喵~ | 小奶猫 · 家猫 · 虎斑猫 | Food-delivery app, bubble-tea pickup |
-| `zh-TW` | 繁體中文 | 評審喵 | 喵~ | 小奶貓 · 家貓 · 虎斑貓 | Hand-shaken drink shop, MRT transfer |
-| `es` | Español | Review-Nyangi | ¡miau! | Gatito · Gato casero · Gato atigrado | Taquería, bank queue ticket |
-| `fr` | Français | Review-Nyangi | miaou ! | Chaton · Chat d'appartement · Chat tigré | Boulangerie, La Poste |
-| `de` | Deutsch | Review-Nyangi | miau! | Kätzchen · Hauskatze · Tigerkatze | Bäckerei, Bürgeramt number ticket |
-| `pt-BR` | Português (BR) | Review-Nyangi | miau! | Filhote · Gato de casa · Gato tigrado | Delivery app, padaria |
-| `vi` | Tiếng Việt | Review-Nyangi | meo~ | Mèo con · Mèo nhà · Mèo vằn | Food delivery, bus transfer |
-| `id` | Bahasa Indonesia | Review-Nyangi | meong~ | Anak kucing · Kucing rumahan · Kucing belang | Ojek online, warung |
-| `th` | ภาษาไทย | Review-Nyangi | เมี้ยว | ลูกแมว · แมวบ้าน · แมวลายเสือ | Delivery rider, BTS transfer |
+| `ko` | 한국어 | 리뷰냥이 | ~했냥, ~다냥, 안냥 | 아기냥 · 집냥이 · 호랑냥 | Parcel hub, chicken-shop orders |
+| `en` | English | Review-Nyangi | correct-nya!, nyow, purr-fect | Kitten · House Cat · Tiger Cat | Pizza place, airport baggage |
+| `ja` | 日本語 | レビューにゃんこ | 〜だにゃ, にゃんで, みんにゃ | 子猫 · 家猫 · トラ猫 | Ramen ticket machine, conveyor sushi |
+| `zh-CN` | 简体中文 | 评审喵 | 对喵？, 喵懂, 奇喵 | 小奶猫 · 家猫 · 虎斑猫 | Food-delivery app, bubble-tea pickup |
+| `zh-TW` | 繁體中文 | 評審喵 | 對喵？, 喵懂, 奇喵 | 小奶貓 · 家貓 · 虎斑貓 | Hand-shaken drink shop, MRT transfer |
+| `es` | Español | Review-Nyangi | ¡ño pasa ñada!, ¡correcto-miau! | Gatito · Gato casero · Gato atigrado | Taquería, bank queue ticket |
+| `fr` | Français | Review-Nyangi | gnon !, miaou-gnifique ! | Chaton · Chat d'appartement · Chat tigré | Boulangerie, La Poste |
+| `de` | Deutsch | Review-Nyangi | nyein!, miautastisch! | Kätzchen · Hauskatze · Tigerkatze | Bäckerei, Bürgeramt number ticket |
+| `pt-BR` | Português (BR) | Review-Nyangi | nhão!, miau-ravilhoso! | Filhote · Gato de casa · Gato tigrado | Delivery app, padaria |
+| `vi` | Tiếng Việt | Review-Nyangi | đúng rồi-meo!, tuyệt meo vời | Mèo con · Mèo nhà · Mèo vằn | Food delivery, bus transfer |
+| `id` | Bahasa Indonesia | Review-Nyangi | meongerti?, benar-meong! | Anak kucing · Kucing rumahan · Kucing belang | Ojek online, warung |
+| `th` | ภาษาไทย | Review-Nyangi | เข้าใจแล้วเมี้ยว, เยี่ยมเมี้ยว | ลูกแมว · แมวบ้าน · แมวลายเสือ | Delivery rider, BTS transfer |
 | other | any | Review-Nyangi | the local meow (miao, мяу, mjau, miyav…) | translated | local everyday services |
 
 Settings you can change at any time:

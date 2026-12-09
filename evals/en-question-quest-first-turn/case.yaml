@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: en-question-quest-first-turn
 expected_outcome: |
-  English question quest. The user's question becomes the goal; 1–3 stages; a 2-question level test; an `answer only` exit; English labels and sentence-final cat tags (", mew!", ", meow~") on most sentences, like Korean 냥체. Does not reveal the formula or the function name yet.
+  English question quest. The user's question becomes the goal; 1–3 stages; a 2-question level test; an `answer only` exit; English labels and fused cat speech in most sentences ("arrived-nya!", "nyow", "purr-haps"), like Korean 냥체. Does not reveal the formula or the function name yet.
 context:
   scaffold_script: place-files.sh
