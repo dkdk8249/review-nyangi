@@ -7,6 +7,8 @@ Tutorial rules (summary of SKILL.md [7]):
 - The last step bridges back to the repo's code
 - `skip` any time; no nesting
 
+For non-code topics (knowledge quests), build tutorials on the fly in the same shape: one-line definition, analogy, a tiny made-up example, a check question, the common misconception, and a bridge back to the material. See `knowledge-quests.md` §5.
+
 ## Contents
 1. Function calls and the call stack
 2. Value vs reference / pointers

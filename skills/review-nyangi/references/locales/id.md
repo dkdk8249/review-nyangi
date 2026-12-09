@@ -29,6 +29,7 @@ Also fine for Malay readers; if the user clearly writes Bahasa Melayu (Malaysia)
 - Level test intro → Tes level singkat sebelum berangkat! Kalau nggak tahu, jawab `nggak tahu` saja.
 - Answer format → Jawab seperti `1-C 2-A 3-nggak tahu`
 - Parcel → Paketnya sekarang di · Cat analogy → Analogi ala kucing · Key code → Kode inti · Analogy ↔ code → Analogi ↔ kode
+- Key evidence → Bukti inti · Source → Sumber · General knowledge (no source) → Pengetahuan umum (tanpa sumber) · Analogy ↔ evidence → Analogi ↔ bukti · jenis tambahan: terapkan ke kasus baru / hitungan / cari kesalahan
 - Quiz → Kuis · jenis: pilihan ganda / jawaban singkat / prediksi / urutan / isian
 - Your answer? → Jawabanmu? (buntu? ketik `petunjuk`)
 - Correct → Benar, meong! · Explanation → Penjelasan

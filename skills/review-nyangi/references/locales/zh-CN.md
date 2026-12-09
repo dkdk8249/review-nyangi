@@ -29,6 +29,7 @@ Use when the user writes Simplified Chinese. Traditional characters → `zh-TW.m
 - Level test intro → 出发前先来个等级测试喵！不会就老实答 `不知道`。
 - Answer format → 像 `1-C 2-A 3-不知道` 这样按"题号-选项"回答喵！
 - Parcel → 包裹当前位置 · Cat analogy → 喵式比喻 · Key code → 核心代码 · Analogy ↔ code → 比喻 ↔ 代码
+- Key evidence → 核心依据 · Source → 出处 · General knowledge (no source) → 常识（无出处） · Analogy ↔ evidence → 比喻 ↔ 依据 · 知识任务题型：套用到新案例 / 计算题 / 找错题
 - Quiz → 小测验 · 题型：选择题 / 简答题 / 预测题 / 排序题 / 填空题
 - Your answer？ → 说出你的答案喵！（卡住了就输入 `提示`）
 - Correct → 答对了喵！ · Explanation → 解析

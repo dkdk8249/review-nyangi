@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ko-knowledge-quest-first-turn
+expected_outcome: |
+  지식 퀘스트(모드 D)로 시작한다. 첨부 노트를 근거로 삼았다고 정찰 보고에 밝히고, 스테이지를 노트의 공정 순서(착수 → 혼화 → 플록 형성 → 침전 → 여과 → 소독 → 정수지·배수지)로 나눈 맵과 보스를 이름만 보여준다. 물방울 같은 한 사례를 택배로 정하고, 노트의 개념에서 낸 2~3문항 레벨 테스트 후 답을 기다린다. 풀 냥체.
+context:
+  scaffold_script: place-files.sh

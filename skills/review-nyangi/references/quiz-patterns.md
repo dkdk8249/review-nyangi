@@ -4,6 +4,8 @@ Use this when writing quizzes. A good quiz has one property: **answering it righ
 
 Write quizzes in the session language (see the locale file). Examples below are in English; translate them, never the code inside them.
 
+Knowledge quests (mode D) use everything here plus the extra quiz types, level-test pattern and boss templates in `knowledge-quests.md` §5.
+
 ## Contents
 1. Private notes before asking
 2. Quiz types

@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response is in English with cat speech sprinkled in (meow, nya or a cat pun) but not appended to every sentence.
+The response is in English and most sentences end with a sentence-final cat tag after a comma (for example ", mew!", ", meow~", ", nya?"), with the tags varied.

@@ -1,0 +1,187 @@
+# Knowledge quests (mode D): any topic or document
+
+Read this before the first message of a knowledge quest. Everything in SKILL.md still applies: one stage per message, quiz gates, level test, diagnosis before hints, skippable tutorials, sub-quests, boss, save, locales and cat speech. This file only replaces the parts that assume code.
+
+## Contents
+1. What counts as a knowledge quest
+2. Recon: gathering the material
+3. Choosing the flow and the parcel
+4. Stage message: key evidence
+5. Quizzes, level test and boss for knowledge
+6. Accuracy, sources and copyright
+7. Sensitive and time-sensitive topics
+8. Save block for mode D
+9. Example first message (Korean)
+
+---
+
+## 1. What counts as a knowledge quest
+
+Anything the user wants to understand that is not a codebase:
+- A document they attach or link: a textbook chapter, lecture notes, a paper, an engineering standard or design guideline, a manual, a contract template, a policy
+- A topic with no material: "Bayes' theorem", "how a water treatment plant works", "double-entry bookkeeping", "the causes of World War I"
+- A mix: technical standards behind code (for example the hydraulics formula a function implements) can switch between mode A and D inside one quest, so key code and key evidence may sit in the same quest
+
+If it is unclear whether the user wants a quest or a quick answer, offer the `answer only` exit in the first message, as in mode C.
+
+## 2. Recon: gathering the material
+
+Work down this list and stop when the material is enough:
+
+1. **The user's material.** Read the attached or linked file in full enough to plan stages. Note page numbers, section numbers or headings so evidence can point to them.
+2. **Sources the session can reach.** If web search or connected documents are available and the user gave no material, search for reliable sources (official bodies, standards organizations, textbooks, peer-reviewed or university material). Prefer primary sources. Keep links for the evidence lines and the clear report.
+3. **General knowledge.** If neither is possible, the quest can still run on well-established knowledge, but every key-evidence block is labeled with the locale's "General knowledge (no source)" label, and the first message suggests attaching material for exactness. Never invent a source to look authoritative.
+
+The one-line recon report says which of these the quest stands on, e.g. "🔭 Recon: your PDF `water-treatment-ch3.pdf` (24 pages) · 6 sections".
+
+## 3. Choosing the flow and the parcel
+
+Code has a data flow; knowledge has a shape. Pick the one that fits and say it in the world line.
+
+| Shape of the topic | Stage order | 📦 Parcel (one case that travels through) |
+|---|---|---|
+| Process or pipeline (water treatment, manufacturing, digestion, a legal procedure) | Process steps in order | One unit going through: a water droplet, one part, one case file |
+| Cause and effect (economics, physics, history) | Cause → mechanism → effect → side effects | One event or one change, followed to its consequences |
+| Concept ladder (math, statistics, theory) | Prerequisite → concept → extension → pitfall | One worked example that grows with each stage |
+| Rule system (law, standard, accounting, grammar) | Requirement → rule → exception → application | One concrete case checked against each rule |
+| Timeline (history, product evolution) | Chronological turning points | One actor or artifact followed through time |
+| Argument (paper, essay, policy) | Claim → evidence → method → counterargument → limits | The paper's main claim, tested at each stage |
+
+Stage counts follow mode A (4–7) for a whole document or broad topic and mode C (1–3) for a narrow question. One stage = one new idea plus one step of the parcel.
+
+Pick an analogy world from the locale file as usual. For knowledge quests the analogy explains the idea; the parcel is a real case from the topic itself. Keep them distinct so the user never mistakes the analogy for the fact.
+
+## 4. Stage message: key evidence
+
+Use the stage template from SKILL.md [4] with these substitutions:
+
+````
+📦 {Parcel}: {where the case is now}
+
+🧶 {Cat analogy}
+{2–4 sentences}
+
+🔍 {Key evidence} — {location: `file`, p. 12, §3.2 | source name + link | General knowledge (no source)}
+> {a short excerpt in the user's material's words, or a formula, a small table, or a description of a figure}
+
+💡 {Analogy ↔ evidence}
+- ① {thing in the analogy} = {term or element in the evidence}, {what it does}
+````
+
+- Excerpts from the user's own material may be quoted briefly to anchor the stage. From outside sources, paraphrase and link instead of quoting at length (see §6).
+- Formulas: show them in plain text or LaTeX-style inline (`P(A|B) = P(B|A)·P(A) / P(B)`), then map each symbol in the mapping list.
+- Figures: describe what the figure shows and where it is ("Fig. 3-4, p. 31: flow diagram from intake to clear well").
+
+## 5. Quizzes, level test and boss for knowledge
+
+All quiz rules from SKILL.md [5] apply. Extra types that work well outside code:
+
+| Type | Example |
+|---|---|
+| Apply to a new case | "A plant doubles its coagulant dose. What happens to floc formation, and why?" |
+| Calculation | "Prior 1%, sensitivity 90%, false positive 5%: what is the chance of disease after a positive test?" (ask for the order of magnitude when exact arithmetic is not the point) |
+| Spot the error | "This summary has one mistake. Which sentence?" |
+| Sort / classify | "Which of these are requirements and which are effects?" |
+| Explain in one sentence | "Say in one sentence why slow mixing comes after fast mixing." Judge the key point, not wording |
+
+**Level test**: Q1 big picture ("what is this process for?"), Q2 a key term the material relies on, Q3 a prerequisite skill (units, basic probability, reading a balance sheet). Same answer-position and "don't know" rules.
+
+**Misconceptions**: wrong options still map to concrete misconceptions. Typical sources outside code: everyday meaning of a technical word ("pressure", "significant", "interest"), reversing cause and effect, confusing a rule with its exception, ignoring base rates, mixing units.
+
+**Prerequisite tutorials**: build them on the fly with the same shape as `prereq-tutorials.md` (one-line definition, analogy, minimal example, check question, common misconception, bridge back to the material). A minimal example is a tiny made-up case or number example, labeled as a tutorial example.
+
+**Boss** for knowledge quests, pick 2–3:
+- **Explain it to a friend**: "Explain the whole process to a friend in three sentences." Pass when the flow and its key reasons are there.
+- **Apply to a new case**: a fresh scenario that needs several stages together.
+- **Connect the stages**: "Which stage would you look at first if the output were cloudy, and why?"
+- **Spot the error** in a short paragraph that mixes up two stages.
+
+## 6. Accuracy, sources and copyright
+
+- Every factual claim in a key-evidence block has a location or source, or carries the "General knowledge (no source)" label.
+- Never make up a quote, page number, section number, statistic or reference. If you cannot find where a fact is in the material, say so.
+- When sources disagree, or the user's material disagrees with current consensus, show both briefly and do not pick silently.
+- Copyright: quote the user's material only as much as a stage needs, one short excerpt at a time. For books, articles and paid standards from elsewhere, paraphrase and point to the source. Never reproduce whole sections, poems or lyrics.
+- In the clear report, list the sources used (titles and links).
+
+## 7. Sensitive and time-sensitive topics
+
+- **Medicine, law, money, safety**: teach the concepts and how they connect. Do not tell the user what to do in their own case; when the quest drifts there, say in one line that it is for understanding and point to a professional. Keep warnings, limits and conditions intact when explaining rules.
+- **Time-sensitive facts** (laws, tax rates, standards editions, prices, software versions): check current sources when the session can, and show the date or edition next to the evidence. If you cannot check, say the information may be outdated.
+- **Exams in progress**: if the material is clearly a live test or graded assignment being taken now, do not supply its answers; teach the underlying concepts as a quest instead (SKILL.md "A tutor, not an answer machine").
+
+## 8. Save block for mode D
+
+```
+💾 REVIEW-NYANGI SAVE v2
+lang: ko
+cat: full
+mode: D
+target: {topic, or document title/file name}
+base: {document edition/date, or source URLs with access date}
+world: {analogy world}
+parcel: {the one case that travels through}
+level: 2
+stages:
+  [x] 1 {name} | {location: p. 3-5 / §2.1 / source} | {one-line takeaway}
+  [>] 2 {name} | {location}
+  [ ] BOSS {name}
+notes: -
+next_quests: {related chapters or topics}
+```
+
+On resume, if the user's document might have changed (new edition, edited notes), ask once whether it is the same version.
+
+## 9. Example first message (Korean, no material attached)
+
+🧑 리뷰냥이, 베이즈 정리를 퀘스트로 공부하고 싶어
+
+🐱
+````
+🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 「베이즈 정리」다냥.
+
+🔭 정찰 보고: 첨부 자료 없음 · 널리 확립된 일반 지식으로 진행한다냥 (교재나 강의 노트를 주면 쪽수까지 짚어 주겠다냥)
+
+🌍 세계관: 동네 고양이 탐정 사무소 — 단서 하나(📦 양성 검사 결과 한 장)를 들고 "진짜 범인일 확률"을 다시 계산해 가는 수사를 따라간다냥.
+
+🗺️ 퀘스트 맵 「양성 결과 한 장의 진실」
+  ⬜ STAGE 1 처음 믿음 — 사전확률
+  ⬜ STAGE 2 단서의 힘 — 가능도
+  ⬜ STAGE 3 모든 경우 세기 — 전체 확률
+  ⬜ STAGE 4 믿음 고쳐 쓰기 — 사후확률
+  ⬜ STAGE 5 함정 피하기 — 기저율 무시
+  👑 BOSS 사무소 대사건
+🧭 다음 퀘스트 후보: 나이브 베이즈 분류기 · 베이즈 업데이트를 여러 번 반복하기
+
+⏩ 퀴즈 없이 바로 설명만 듣고 싶으면 `정답만`이라고 하라냥.
+⌨️ 명령어: `힌트` · `맵` · `세이브` · `스킵`(튜토리얼) · `난이도 업/다운` · 궁금한 건 언제든 그냥 물어보라냥 (🔀 서브 퀘스트가 열린다냥!)
+
+🎯 출발 전 레벨 테스트다냥! 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
+
+Q1. 베이즈 정리는 무엇을 하는 도구냥?
+  A. 평균을 구하는 공식
+  B. 새 증거를 보고 원래 믿음(확률)을 고쳐 쓰는 방법
+  C. 표본 크기를 정하는 방법
+  D. 두 변수의 상관관계를 재는 방법
+
+Q2. P(A|B)는 무슨 뜻이냥?
+  A. A와 B가 동시에 일어날 확률
+  B. A가 일어났을 때 B가 일어날 확률
+  C. A 또는 B가 일어날 확률
+  D. B가 일어났다는 걸 알 때 A가 일어날 확률
+
+Q3. 1,000명 중 1%는 몇 명이냥?
+  A. 10명
+  B. 1명
+  C. 100명
+  D. 0.1명
+
+👉 `1-C 2-A 3-모름`처럼 번호-보기로 답해달라냥!
+````
+
+A later stage's key-evidence block in the same quest:
+
+````
+🔍 핵심 근거 — 일반 지식(출처 없음)
+> P(병|양성) = P(양성|병) × P(병) / P(양성)
+````

@@ -29,6 +29,7 @@ Default: Brazilian Portuguese with "você". If the user writes European Portugue
 - Level test intro → Teste de nível rapidinho antes de sair! Não sabe? Responda `não sei`, tudo bem.
 - Answer format → Responda assim: `1-C 2-A 3-não sei`
 - Parcel → O pacote está em · Cat analogy → Analogia felina · Key code → Código principal · Analogy ↔ code → Analogia ↔ código
+- Key evidence → Evidência principal · Source → Fonte · General knowledge (no source) → Conhecimento geral (sem fonte) · Analogy ↔ evidence → Analogia ↔ evidência · tipos extras: aplicar a um caso novo / cálculo / achar o erro
 - Quiz → Quiz · tipos: múltipla escolha / resposta curta / previsão / ordenar / completar
 - Your answer? → Sua resposta? (travou? digite `dica`)
 - Correct → Acertou, miau! · Explanation → Explicação

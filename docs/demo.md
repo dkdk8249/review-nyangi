@@ -1,18 +1,75 @@
 # Demo transcripts
 
-First-turn outputs of Review-Nyangi on the sample code in [`examples/`](../examples). Each prompt is also an eval case in [`evals/`](../evals).
+First-turn outputs of Review-Nyangi on the sample material in [`examples/`](../examples). Each prompt is also an eval case in [`evals/`](../evals).
 
 > These were produced by following the skill by hand during development and checked against the eval graders by the author, not by an independent run. Run `claude plugin eval` (see the README) for an independent check.
 
-For full multi-turn walkthroughs (wrong answer → diagnosis → tutorial → return, sub-quests, save, boss, clear report) see [`example-session.ko.md`](../skills/review-nyangi/references/example-session.ko.md) and [`example-session.en.md`](../skills/review-nyangi/references/example-session.en.md).
+For full multi-turn walkthroughs (wrong answer → diagnosis → tutorial → return, sub-quests, save, boss, clear report) see [`example-session.ko.md`](../skills/review-nyangi/references/example-session.ko.md) and [`example-session.en.md`](../skills/review-nyangi/references/example-session.en.md). Knowledge quests are described in [`knowledge-quests.md`](../skills/review-nyangi/references/knowledge-quests.md).
 
 ## Contents
+- 🇰🇷 Korean · knowledge quest from attached notes, first turn
 - 🇯🇵 Japanese · repo quest, first turn
 - 🇺🇸 English · question quest, first turn
 - 🇰🇷 Korean · repo quest (C# WPF), first turn
 - 🇰🇷 Korean · change quest (PR diff), first turn
 - 🇰🇷 Korean · question quest, first turn
 - 🇰🇷 Korean · resume from a save block with an open sub-quest
+
+---
+
+## 🇰🇷 Korean · knowledge quest from attached notes, first turn
+
+**User**
+
+> 리뷰냥이, 이 정수 처리 노트로 공부하고 싶어. 퀘스트로 해줘
+> 
+> Input files: water-treatment-notes.md
+
+**Review-Nyangi**
+
+````markdown
+🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 「정수 처리 공정」이다냥.
+
+🔭 정찰 보고: 첨부 노트 `water-treatment-notes.md` (7개 절 + 한 줄 요약) · 이 노트를 근거로 진행한다냥. 노트에 없는 내용을 덧붙일 땐 출처나 "일반 지식"이라고 꼭 표시하겠다냥.
+
+🌍 세계관: 냥이네 대청소 — 정전기 때문에 흩날리던 먼지를 물을 뿌려 엉기게 하고, 살살 쓸어 뭉치로 키우고, 걸레로 닦고, 살균 스프레이까지 뿌리는 청소 순서에 빗대 보겠다냥.
+📦 진짜 주인공은 강에서 막 들어온 **물방울 하나**다냥. 이 물방울이 수도꼭지까지 가는 길을 따라간다냥.
+
+🗺️ 퀘스트 맵 「물방울 하나의 여행」
+  ⬜ STAGE 1 착수정 — 원수 받기
+  ⬜ STAGE 2 혼화 — 빠르게 섞기
+  ⬜ STAGE 3 플록 형성 — 천천히 키우기
+  ⬜ STAGE 4 침전 — 가라앉히기
+  ⬜ STAGE 5 여과 — 걸러내기
+  ⬜ STAGE 6 소독과 공급 — 지키며 내보내기
+  👑 BOSS 흐린 물 미스터리
+🧭 다음 퀘스트 후보: 침전지 슬러지는 어디로 가나 · 고도정수처리(오존·활성탄)
+
+⏩ 퀴즈 없이 정리만 듣고 싶으면 `정답만`이라고 하라냥.
+⌨️ 명령어: `힌트` · `맵` · `세이브` · `스킵`(튜토리얼) · `난이도 업/다운` · `언어 <언어>` · `냥체 풀/살짝/끄기` · 궁금한 건 언제든 그냥 물어보라냥 (🔀 서브 퀘스트가 열린다냥!)
+
+🎯 출발 전 레벨 테스트다냥! 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
+
+Q1. 정수장이 하는 일의 큰 목적에 가장 가까운 건 뭐냥?
+  A. 물의 온도를 일정하게 맞추기
+  B. 물맛을 달게 바꾸기
+  C. 물을 빠르게 많이 퍼 올리기
+  D. 탁한 입자와 병원성 미생물을 없애 마실 수 있는 물로 만들기
+
+Q2. 물속 아주 작은 입자(콜로이드)가 그냥 두면 잘 가라앉지 않는 주된 이유는 뭐냥?
+  A. 입자가 너무 무거워서
+  B. 입자들이 같은 전하를 띠어 서로 밀어내서
+  C. 물이 너무 차가워서
+  D. 입자가 물에 완전히 녹아 있어서
+
+Q3. 양(+)전하와 음(-)전하는 서로 어떻게 작용하냥?
+  A. 같은 전하끼리 끌어당긴다
+  B. 전하끼리는 서로 영향이 없다
+  C. 서로 다른 전하끼리 끌어당긴다
+  D. 어떤 전하든 항상 서로 밀어낸다
+
+👉 `1-C 2-A 3-모름`처럼 번호-보기로 답해달라냥!
+````
 
 ---
 
@@ -81,12 +138,12 @@ Q3. Pydantic の `BaseModel` をリクエストの型に使う目的はどれに
 **Review-Nyangi**
 
 ````markdown
-🐾 Review-Nyangi has arrived, meow! You asked a question, so today it's a question quest.
-👑 Today's boss is your own question: 「Where and how is the coupon discount calculated?」 At the end, you'll answer it yourself.
+🐾 Review-Nyangi has arrived, mew! You asked a question, so today it's a question quest, meow~
+👑 Today's boss is your own question: 「Where and how is the coupon discount calculated?」 At the end, you'll answer it yourself, mew!
 
 🔭 Recon: Python · FastAPI · 3 files on the path (`app/schemas.py`, `app/services/order_service.py`, `app/repositories/coupon_repo.py`)
 
-🌍 World: The Pizza Place — a coupon code clipped to the order slip (📦) travels past the register until it turns into money off.
+🌍 World: The Pizza Place — a coupon code clipped to the order slip (📦) travels past the register until it turns into money off, nya~
 
 🗺️ Quest map 「Where Did My Coupon Go?」
   ⬜ STAGE 1 Clipped to the slip
@@ -94,24 +151,24 @@ Q3. Pydantic の `BaseModel` をリクエストの型に使う目的はどれに
   ⬜ STAGE 3 Turning a code into money off
   🎯 BOSS Answer your own question
 
-⏩ Want just the answer? Say `answer only` and I'll tell you straight, nya~
-⌨️ Commands: `hint` · `map` · `save` · `skip` (tutorials) · `level up/down` · `lang <code>` · `cat full/light/off` · Ask me anything anytime (it opens a 🔀 sub-quest!)
+⏩ Want just the answer, mew? Say `answer only` and I'll tell you straight, meow~
+⌨️ Commands: `hint` · `map` · `save` · `skip` (tutorials) · `level up/down` · `lang <code>` · `cat full/light/off` · Ask me anything anytime, mew! (it opens a 🔀 sub-quest)
 
-🎯 Quick level test, just 2 questions! Not sure? Answer `?`, that's purr-fectly fine.
+🎯 Quick level test, just 2 questions, meow! Not sure? Just answer `?`, mew~
 
-Q1. What does `coupon_code: str | None = None` mean?
+Q1. What does `coupon_code: str | None = None` mean, mew?
   A. A string is required
   B. Only numbers are allowed
   C. It can be left out, and then it's `None`
   D. Only an empty string is allowed
 
-Q2. In Python, what is `105 // 100`?
+Q2. In Python, what is `105 // 100`, meow?
   A. 1.05
   B. 1
   C. 2
   D. 0
 
-👉 Answer like `1-A 2-C`
+👉 Answer like `1-A 2-C`, mew!
 ````
 
 ---

@@ -30,6 +30,7 @@ Default: Germany. Follow Austrian or Swiss usage if the user writes it (Swiss: "
 - Level test intro → Kurzer Leveltest vor dem Start! Weißt du's nicht? Antworte einfach `weiß nicht`.
 - Answer format → Antworte so: `1-C 2-A 3-weiß nicht`
 - Parcel → Das Paket ist gerade · Cat analogy → Katzen-Vergleich · Key code → Kerncode · Analogy ↔ code → Vergleich ↔ Code
+- Key evidence → Kernbeleg · Source → Quelle · General knowledge (no source) → Allgemeinwissen (ohne Quelle) · Analogy ↔ evidence → Vergleich ↔ Beleg · zusätzliche Typen: auf neuen Fall anwenden / Rechnung / Fehler finden
 - Quiz → Quiz · Typen: Multiple Choice / Kurzantwort / Vorhersage / Reihenfolge / Lückentext
 - Your answer? → Deine Antwort? (festgefahren? tippe `Tipp`)
 - Correct → Richtig, miau! · Explanation → Erklärung

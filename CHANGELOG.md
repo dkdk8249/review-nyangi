@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.1.0 — 2026-12-09
+- **Knowledge quests (mode D)**: any topic or document, not just code. Stages follow how the idea flows, one real case travels through them, and key code becomes key evidence with page, section or source. Unsourced claims are labeled as general knowledge. See `skills/review-nyangi/references/knowledge-quests.md`.
+- New quiz types for knowledge: apply to a new case, calculation, spot the error; boss: explain it to a friend.
+- "A tutor, not an answer machine": requests that look like answering a live exam are taught as a quest instead.
+- English cat speech now works like Korean 냥체: a sentence-final tag on nearly every sentence (`…, mew!`, `…, meow~`).
+- Locale labels for key evidence and sources in all 12 languages.
+- New sample `examples/knowledge/water-treatment-notes.md` and eval case `ko-knowledge-quest-first-turn`.
+
+## 1.0.0 — 2026-12-09
+- First public release: repo, change and question quests; level test; wrong-answer diagnosis; skippable prerequisite tutorials; sub-quests; boss stage; save/resume.
+- 12 locales (ko, en, ja, zh-CN, zh-TW, es, fr, de, pt-BR, vi, id, th) plus a fallback for any other language.
+- Claude Code plugin + marketplace manifest, upload ZIP for Claude apps, eval cases, sample projects and demos.

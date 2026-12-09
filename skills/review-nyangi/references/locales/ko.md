@@ -27,6 +27,7 @@
 - Level test intro → 출발 전 레벨 테스트다냥! 몰라도 괜찮으니 `모름`이라고 솔직하게 답해달라냥.
 - Answer format → `1-C 2-A 3-모름`처럼 번호-보기로 답해달라냥!
 - Parcel → 택배 위치 · Cat analogy → 냥이 비유 · Key code → 핵심 코드 · Analogy ↔ code → 비유 ↔ 코드 연결
+- Key evidence → 핵심 근거 · Source → 출처 · General knowledge (no source) → 일반 지식(출처 없음) · Analogy ↔ evidence → 비유 ↔ 근거 연결 · 지식 퀘스트 퀴즈 유형: 새 사례 적용 / 계산 / 틀린 곳 찾기
 - Quiz → 퀴즈 · 유형: 객관식 / 단답형 / 예측형 / 순서 / 빈칸
 - Your answer? → 답을 말해달라냥! (막히면 `힌트`)
 - Correct → 정답이다냥! · Explanation → 해설

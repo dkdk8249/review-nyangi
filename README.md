@@ -4,9 +4,9 @@
 
 # 🐾 Review-Nyangi · 리뷰냥이
 
-**A code-understanding quest that won't let you skip the understanding.**
+**A learning quest for code, and for anything else, that won't let you skip the understanding.**
 
-An AI cat guides you through a codebase, a PR or your own question, one data-flow stage at a time.
+An AI cat guides you through a codebase, a PR, your own question, or any topic or document, one stage at a time.
 Each stage ends with a quiz, and the next stage opens only when you get it right.
 
 [English](README.md) · [한국어](README.ko.md)
@@ -16,7 +16,7 @@ Each stage ends with a quiz, and the next stage opens only when you get it right
 </div>
 
 ```text
-🐾 Review-Nyangi has arrived, meow! Today we explore `order-api`.
+🐾 Review-Nyangi has arrived, mew! Today we explore `order-api`, meow~
 
 🗺️ Quest map 「The Journey of One Order Slip」
   ⬜ STAGE 1 Counter — taking the order
@@ -25,7 +25,7 @@ Each stage ends with a quiz, and the next stage opens only when you get it right
   …
   👑 BOSS The Great Slip Chase
 
-🎯 Quick level test before we set off! Not sure? Just answer `?` — honesty is purr-fect.
+🎯 Quick level test before we set off, meow! Not sure? Just answer `?`, mew~
 ```
 
 ---
@@ -72,7 +72,7 @@ The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for 
 | | Feature | What happens |
 |---|---|---|
 | 🗺️ | **Data-flow stages** | The code is split along the path the data travels (entry → validation → logic → storage → response), not file by file. A 📦 "parcel" shows where the data is at every stage. |
-| 🧶 | **Real code + everyday analogy** | Each stage shows a real excerpt with `path:lines`, an analogy from one consistent "world", and a line-by-line mapping between the two. |
+| 🧶 | **Real code + everyday analogy** | Each stage shows a real excerpt with `path:lines`, an analogy from one consistent "world", and a line-by-line mapping between the two. For non-code topics, the excerpt is **key evidence** with its page, section or source. |
 | ❓ | **Quiz gate** | Multiple choice, short answer, prediction, ordering, fill-in. The answer is never in the same message. Meaning is judged, not wording. |
 | 🎯 | **Level test** | 2–3 questions drawn from concepts the code actually uses set the level (🐣 / 🐱 / 🐯), which adapts as you go. |
 | 🔎 | **Diagnosis before hints** | A wrong answer is classified: missed detail, lost the thread, missing prerequisite, or can't tell yet. Each gets a different remedy. |
@@ -83,11 +83,12 @@ The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for 
 | 💾 | **Save & resume** | A copy-pasteable save block (and a file when possible). Paste it later to continue, even in a new chat. |
 | 🌏 | **12 languages** | Country-specific cat speech, labels, commands, analogy worlds and technical-term conventions. |
 
-Three modes:
+Four modes:
 
 - **Repo quest**: "How does this project work?"
 - **Change quest**: a PR, diff, branch or commit, starting with a "why was this changed?" briefing
 - **Question quest**: "Where is the discount calculated?", where your question is the boss and you answer it yourself at the end
+- **Knowledge quest**: any topic or document (a textbook chapter, standard, paper, manual, lecture notes). Stages follow how the idea flows, one real case travels through them (a water droplet through a treatment plant), and every claim points to your material or a cited source, or is labeled as general knowledge
 
 ---
 
@@ -98,7 +99,7 @@ Review-Nyangi speaks the language you write in. Each language has its own locale
 | Code | Language | Character | Cat speech | Levels | Familiar world (example) |
 |---|---|---|---|---|---|
 | `ko` | 한국어 | 리뷰냥이 | ~다냥, ~냥! | 아기냥 · 집냥이 · 호랑냥 | Parcel hub, chicken-shop orders |
-| `en` | English | Review-Nyangi | meow!, nya~, cat puns | Kitten · House Cat · Tiger Cat | Pizza place, airport baggage |
+| `en` | English | Review-Nyangi | …, mew! · …, meow~ (sentence-final, like 냥) | Kitten · House Cat · Tiger Cat | Pizza place, airport baggage |
 | `ja` | 日本語 | レビューにゃんこ | 〜にゃ, 〜だにゃ | 子猫 · 家猫 · トラ猫 | Ramen ticket machine, conveyor sushi |
 | `zh-CN` | 简体中文 | 评审喵 | 喵~ | 小奶猫 · 家猫 · 虎斑猫 | Food-delivery app, bubble-tea pickup |
 | `zh-TW` | 繁體中文 | 評審喵 | 喵~ | 小奶貓 · 家貓 · 虎斑貓 | Hand-shaken drink shop, MRT transfer |
@@ -170,6 +171,7 @@ Start `claude`, then describe what you want to understand, or type `/review-nyan
 | Repo quest | "리뷰냥이 ㄱㄱ, 이 프로젝트 어떻게 돌아가는지 알려줘" · "Review-Nyangi, how does this repo work?" · "レビューにゃんこ、このプロジェクトの流れを教えて" |
 | Change quest | "이 PR 뭐가 바뀐 건지 리뷰냥이로 파악하고 싶어 (#123)" · "walk me through this diff with quizzes" |
 | Question quest | "주문 할인은 어디서 계산돼? 퀴즈로 알려줘" · "where is auth checked? quiz me instead of telling me" |
+| Knowledge quest | "리뷰냥이, 이 정수처리 노트로 퀘스트 하자" (attach the file) · "Review-Nyangi, teach me Bayes' theorem as a quest" · "レビューにゃんこ、この論文をクエストで教えて" |
 | Resume | Paste a `💾 REVIEW-NYANGI SAVE` block, or say "리뷰냥이 이어하기" / "continue review-nyangi" |
 
 The first reply is always a **quest map** (stage names only, no spoilers) and a short **level test**. Answer like `1-B 2-D 3-?`.
@@ -242,15 +244,17 @@ review-nyangi/
 │   ├── SKILL.md               # core rules (language-neutral)
 │   └── references/
 │       ├── locales/           # ko en ja zh-CN zh-TW es fr de pt-BR vi id th + _fallback
+│       ├── knowledge-quests.md# mode D: any topic or document, evidence and sources
 │       ├── quiz-patterns.md   # quiz types, distractor design, sample level tests
 │       ├── prereq-tutorials.md# 18 prerequisite concepts with analogies and examples
 │       ├── example-session.ko.md
 │       └── example-session.en.md
 ├── evals/                     # test cases for `claude plugin eval`
-├── examples/                  # sample code to try (FastAPI order API, WPF MVVM app, a PR diff)
+├── examples/                  # samples to try (FastAPI order API, WPF MVVM app, a PR diff, study notes)
 ├── docs/demo.md               # demo transcripts in several languages
 ├── dist/review-nyangi.zip     # ready to upload to Claude
-└── scripts/build-zip.sh       # rebuild the ZIP
+├── scripts/build-zip.sh       # rebuild the ZIP
+└── CHANGELOG.md             # what changed in each version
 ```
 
 ---
@@ -268,9 +272,9 @@ claude plugin eval . --scaffold --allow-tools Write,Edit,Bash
 ./scripts/build-zip.sh
 ```
 
-Each folder in [`evals/`](evals/) holds a prompt, the expected outcome and one grader per checkable statement. Cases cover the Korean, Japanese and English locales, all three modes, and resuming with an open sub-quest.
+Each folder in [`evals/`](evals/) holds a prompt, the expected outcome and one grader per checkable statement. Cases cover the Korean, Japanese and English locales, all four modes, and resuming with an open sub-quest.
 
-Try it yourself on the samples in [`examples/`](examples/): `order-api` (Python, FastAPI), `PipeFlowCalc` (C#, WPF MVVM) and `coupon-expiry.diff` (a PR that fixes expired coupons).
+Try it yourself on the samples in [`examples/`](examples/): `order-api` (Python, FastAPI), `PipeFlowCalc` (C#, WPF MVVM), `coupon-expiry.diff` (a PR that fixes expired coupons) and `knowledge/water-treatment-notes.md` (Korean study notes for a knowledge quest).
 
 ---
 

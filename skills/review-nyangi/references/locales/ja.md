@@ -27,6 +27,7 @@
 - Level test intro → 出発前のレベルテストだにゃ！わからなければ `わからない` と正直に答えてにゃ。
 - Answer format → `1-C 2-A 3-わからない` のように番号-選択肢で答えてにゃ！
 - Parcel → 荷物の現在地 · Cat analogy → にゃんこのたとえ · Key code → 核心コード · Analogy ↔ code → たとえ ↔ コード
+- Key evidence → 核心の根拠 · Source → 出典 · General knowledge (no source) → 一般知識（出典なし） · Analogy ↔ evidence → たとえ ↔ 根拠 · 知識クエストの形式：新しい事例に適用 / 計算 / 間違い探し
 - Quiz → クイズ · 形式：選択式 / 短答式 / 予想式 / 並べ替え / 穴埋め
 - Your answer？ → 答えを教えてにゃ！（つまったら `ヒント`）
 - Correct → 正解だにゃ！ · Explanation → 解説

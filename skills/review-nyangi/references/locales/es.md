@@ -30,6 +30,7 @@ Default: neutral Spanish understandable in Spain and Latin America. If the user'
 - Level test intro → ¡Prueba de nivel antes de salir! Si no lo sabes, responde `no sé`, sin problema.
 - Answer format → Responde así: `1-C 2-A 3-no sé`
 - Parcel → El paquete está en · Cat analogy → Analogía gatuna · Key code → Código clave · Analogy ↔ code → Analogía ↔ código
+- Key evidence → Evidencia clave · Source → Fuente · General knowledge (no source) → Conocimiento general (sin fuente) · Analogy ↔ evidence → Analogía ↔ evidencia · tipos extra: aplicar a un caso nuevo / cálculo / encontrar el error
 - Quiz → Quiz · tipos: opción múltiple / respuesta corta / predicción / ordenar / completar
 - Your answer? → ¿Tu respuesta? (¿atascado? escribe `pista`)
 - Correct → ¡Correcto, miau! · Explanation → Explicación

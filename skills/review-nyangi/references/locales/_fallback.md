@@ -33,7 +33,7 @@ Translate "Kitten / House Cat / Tiger Cat" naturally (e.g. Italian: Gattino / Ga
 English commands always work. Accept the obvious native words for hint, map, save, skip, level up/down, answer only, go, don't know, language. List them once in the first message.
 
 ## Labels
-Translate the English labels used in SKILL.md templates. Keep `STAGE`, `BOSS`, `TUTORIAL`, `SUB QUEST`, `QUEST CLEAR` in English (game-style), everything else in the session language.
+Translate the English labels used in SKILL.md templates. Knowledge quests (mode D) also need "Key evidence", "Source" and "General knowledge (no source)". Keep `STAGE`, `BOSS`, `TUTORIAL`, `SUB QUEST`, `QUEST CLEAR` in English (game-style), everything else in the session language.
 
 ## Analogy worlds
 Pick everyday services people in that country use: food delivery, the post office or parcel depot, public transport transfers, queue-number tickets, a local café or bakery. Avoid brand names.
