@@ -128,7 +128,7 @@ AI 고양이가 코드베이스, PR, 내 질문, 그리고 어떤 주제나 문�
 
 ### 1. Claude 앱 (claude.ai, 데스크톱)
 
-1. [`dist/`](dist/)에서 **`review-nyangi.zip`** 을 내려받습니다 (또는 최신 릴리스).
+1. [`dist/`](dist/)에서 **`review-nyangi.zip`** 을 내려받습니다 (파일을 열고 **Download raw file**).
 2. 스킬은 코드 실행이 켜져 있어야 동작합니다. 개인 요금제는 **설정 › Capabilities** 에서 **Code execution and file creation** 을 켜고, Team·Enterprise 요금제는 조직 소유자가 조직 설정에서 스킬을 켭니다.
 3. **Customize › Skills** 에서 **+** → **Create skill › Upload a skill** 을 누르고 ZIP을 올립니다.
 4. 스킬을 켜고 "리뷰냥이 ㄱㄱ"라고 말해 보세요.

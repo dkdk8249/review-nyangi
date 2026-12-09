@@ -128,7 +128,7 @@ Regional variants are picked from your writing (Traditional characters → `zh-T
 
 ### 1. Claude apps (claude.ai, desktop)
 
-1. Download **`review-nyangi.zip`** from [`dist/`](dist/) (or the latest release).
+1. Download **`review-nyangi.zip`** from [`dist/`](dist/) (open the file, then **Download raw file**).
 2. Skills need code execution. On individual plans, turn on **Code execution and file creation** under **Settings › Capabilities**. On Team and Enterprise plans, an owner enables skills in organization settings.
 3. Open **Customize › Skills**, click **+**, choose **Create skill › Upload a skill**, and upload the ZIP.
 4. Turn the skill on and say "리뷰냥이 ㄱㄱ" or "Review-Nyangi, walk me through this repo".
