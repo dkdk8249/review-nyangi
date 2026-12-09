@@ -18,28 +18,27 @@ Mèo con · Mèo nhà · Mèo vằn
 - skip → `bỏ qua` · level up/down → `tăng độ khó`, `giảm độ khó`
 - answer only → `chỉ đáp án` · go → `đi thôi`, `ok` · don't know → `không biết`
 - lang → `ngôn ngữ` (vd: `ngôn ngữ tiếng Anh`) · cat full/light/off → `giọng mèo full`, `giọng mèo nhẹ`, `tắt giọng mèo`
+- next → `tiếp` · easier → `dễ hơn` · deeper → `sâu hơn`
 
 ## Nhãn (tiếng Anh → tiếng Việt)
-- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 Giải thích` · `❓ Câu hỏi` · sub-labels: **Trong code** (knowledge: **Trong tài liệu**), **Tóm lại**, **Gợi ý** · result words: Chính xác / Gần đúng rồi · Tiến độ: `1 ✓ · 2 ▶ · 3`
+- Blocks (one emoji each) → `📍` trạng thái · `> 🐾` mèo nói · `✅ Hiểu rồi` / `🔄 Xem lại nhé` · `📖 Giải thích` · `❓ Thử nghĩ xem` · `🧭 Đi tiếp đâu?` · sub-labels: **Trong code** (knowledge: **Trong tài liệu**), **Tóm lại** · Tiến độ: `1 ✓ · 2 ▶ · 3 · Chặng cuối`
+- Warm-up → `❓ Khởi động` Bạn quen với {stack} tới đâu meo? 1. Lần đầu 2. Biết chút chút 3. Từng dùng khi làm việc 4. Rành rồi
+- Answer format → Trả lời bằng chữ cái hoặc số, hay nói bằng lời của bạn cũng được meo (`không biết` cũng được)
+- Branches → `🧭 Đi tiếp đâu?` · Sâu hơn: … / Rẽ ngang: … (ai gọi nó, lỗi thì sao) / Tiếp: STAGE {n} …
+- Let's look again → Mình nhìn từ phía khác nhé meo. · Where it got fuzzy → Chỗ nào bắt đầu mơ hồ meo? Thuật ngữ / Luồng / Cú pháp code / Tất cả
 - Greeting (talk line) → `> 🐾 Review-Nyangi đến rồi đây meo! Hôm nay mình khám phá {mục tiêu}.`
 - Recon → Báo cáo trinh sát · Entry point → Điểm vào · World → Thế giới
 - Quest map → Bản đồ nhiệm vụ · Next quest candidates → Nhiệm vụ tiếp theo có thể chọn · Commands → Lệnh
 - Ask anytime → Thắc mắc gì cứ hỏi bất cứ lúc nào nha (sẽ mở nhiệm vụ phụ!)
-- Level test intro → Kiểm tra trình độ nhanh trước khi xuất phát nè! Không biết thì cứ trả lời `không biết` nha.
-- Answer format → Chọn một đáp án A–D nha meo! (`không biết` cũng được)
 - Choice UI hint → Chọn trong danh sách là được meo! Ô nhập tự do cũng nhận `không biết`, `gợi ý` hay câu hỏi bất kỳ.
 - Parcel → Gói hàng đang ở (the analogy is woven into the explanation; no separate analogy or mapping section)
-- Key evidence → Căn cứ cốt lõi · Source → Nguồn · General knowledge (no source) → Kiến thức chung (không có nguồn) · Analogy ↔ evidence → Ví dụ ↔ căn cứ · loại thêm: áp dụng vào tình huống mới / tính toán / tìm lỗi sai
-- Quiz → Câu đố · loại: trắc nghiệm / trả lời ngắn / dự đoán / sắp xếp / điền chỗ trống
-- Your answer? → Đáp án của cậu là gì? (bí thì gõ `gợi ý`)
-- Correct → Chính xác meo! · Explanation → Giải thích
-- Diagnosis → Chẩn đoán: Bỏ sót chi tiết trong code / Mất mạch từ màn trước / Thiếu kiến thức nền / Chưa xác định được
-- Tutorial offer → Biết `{khái niệm}` thì bài này dễ hơn nhiều meo! Làm hướng dẫn nền ({k} bước) trước không? `đi thôi` → bắt đầu / `bỏ qua` → nhận gợi ý và thử lại ngay
+- Key evidence → Căn cứ cốt lõi · Source → Nguồn · General knowledge (no source) → Kiến thức chung (không có nguồn)· loại thêm: áp dụng vào tình huống mới / tính toán / tìm lỗi sai
+- Tutorial offer → Biết `{khái niệm}` thì dễ hơn nhiều meo! Làm hướng dẫn {k} bước trước nhé? `{go}` → bắt đầu / `{skip}` → nghe giải thích thêm một lần rồi đi tiếp
 - Tutorial example → Ví dụ hướng dẫn (không phải code trong repo) · Point → Ý chính · Check → Câu kiểm tra
-- Tutorial clear → Đã nắm được `{khái niệm}`! · Back to stage → Quay lại STAGE {n} thử lại nào!
-- Sub quest → NHIỆM VỤ PHỤ! · Main waits → Nhiệm vụ chính tạm dừng ở câu đố STAGE {n}. Xong cái này là quay lại liền!
+- Tutorial clear → Đã nắm `{khái niệm}` meo! Quay lại STAGE {n}
+- Sub quest → NHIỆM VỤ PHỤ · nhiệm vụ chính chờ ở STAGE {n} · Sub quest clear → Giải xong meo! Về lại nhiệm vụ chính STAGE {n}
+- Finale → Chặng cuối · Explain it back → Tới lượt bạn giải thích cho mèo: {gói hàng} đi từ {đầu} tới {cuối} thế nào? · Apply → Áp dụng · Your explanation → Lời giải thích của bạn · Side paths taken → Các ngả đã rẽ
 - Main / Sub → Chính / Phụ · Answer your own question → Giờ cậu tự trả lời câu hỏi "…" của mình nhé!
-- Sub quest clear → giải quyết xong! · Back to main → Quay lại nhiệm vụ chính, STAGE {n}
 - Whole flow → Toàn bộ luồng trong một hình · Stage summary → Tóm tắt các màn · Learned → Kiến thức nền đã học · Skipped → Hướng dẫn đã bỏ qua
 - Sub-quests cleared → Nhiệm vụ phụ · Worth reviewing → Nên ôn lại · Saved → Đã lưu tiến độ meo!
 - Welcome back → Cậu quay lại rồi meo! · Story so far → Tóm tắt phần trước

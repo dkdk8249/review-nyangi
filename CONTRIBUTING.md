@@ -9,7 +9,7 @@ Thanks for helping the cat! 🐾 (한국어 안내는 아래에 있습니다.)
    - **Character and voice**: local name (optional), register (informal/polite), and what `cat full / light / off` sound like. Cat speech should feel natural in your language. A suffix on every sentence works in Korean and Japanese but reads badly in many other languages.
    - **Level names**: Kitten / House Cat / Tiger Cat, translated naturally.
    - **Command aliases**: the words people will really type.
-   - **Labels**: translate every English label from `en.md`. Keep `STAGE`, `BOSS`, `TUTORIAL`, `SUB QUEST`, `QUEST CLEAR` in English.
+   - **Labels**: translate every English label from `en.md`. Keep `STAGE`, `FINALE`, `TUTORIAL`, `SUB QUEST`, `QUEST CLEAR` in English.
    - **Familiar analogy worlds**: everyday services that people in your country know (a ticket machine, a delivery app, a transit transfer, a queue-number ticket). Avoid brand names.
    - **Technical terms**: the terms local developers actually use.
    - **Voice sample**: four short lines.

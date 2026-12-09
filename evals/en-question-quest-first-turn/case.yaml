@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: en-question-quest-first-turn
 expected_outcome: |
-  English question quest. The user's question becomes the goal; 1–3 stages; a the first of 2 level-test questions, with its code; an `answer only` exit; English labels and fused cat speech in most sentences ("arrived-nya!", "nyow", "purr-haps"), like Korean 냥체. Does not reveal the formula or the function name yet.
+  English question quest. The user's question becomes the goal; 1–3 stages; a warm-up question about how familiar the user is with Python/FastAPI (the 2-question level test comes after it); an `answer only` exit; English labels and fused cat speech in most sentences ("arrived-nya!", "nyow", "purr-haps"), like Korean 냥체. Does not reveal the formula or the function name yet.
 context:
   scaffold_script: place-files.sh

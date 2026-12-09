@@ -21,28 +21,27 @@ Gatito · Gato casero · Gato atigrado
 - skip → `saltar` · level up/down → `subir nivel`, `bajar nivel`
 - answer only → `solo la respuesta` · go → `vamos`, `dale` · don't know → `no sé`
 - lang → `idioma` (p. ej. `idioma inglés`) · cat full/light/off → `miau total`, `miau suave`, `miau off`
+- next → `siguiente` · easier → `más fácil` · deeper → `más a fondo`
 
 ## Etiquetas (inglés → español)
-- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 Explicación` · `❓ Pregunta` · sub-labels: **En el código** (knowledge: **En el material**), **En resumen**, **Pista** · result words: Correcto / Casi · Progreso: `1 ✓ · 2 ▶ · 3`
+- Blocks (one emoji each) → `📍` estado · `> 🐾` lo que dice Nyangi · `✅ Entendido` / `🔄 Veámoslo otra vez` · `📖 Explicación` · `❓ Piénsalo` · `🧭 ¿Por dónde seguimos?` · sub-labels: **En el código** (knowledge: **En el material**), **En resumen** · Progreso: `1 ✓ · 2 ▶ · 3 · Final`
+- Warm-up → `❓ Calentamiento` ¿Qué tanto conoces {stack}-miau? 1. Es la primera vez 2. Un poco 3. Lo usé en el trabajo 4. Lo conozco bien
+- Answer format → Responde con la letra o el número, o con tus propias palabras-miau (`no sé` también vale)
+- Branches → `🧭 ¿Por dónde seguimos?` · Más a fondo: … / De lado: … (quién lo llama, qué pasa si falla) / Siguiente: STAGE {n} …
+- Let's look again → Miremos esto desde otro lado-miau. · Where it got fuzzy → ¿Dónde se volvió confuso? El término / El flujo / La sintaxis del código / Todo
 - Greeting (talk line) → `> 🐾 ¡Llegó Review-Nyangi, miau! Hoy exploramos {objetivo}.`
 - Recon → Informe de reconocimiento · Entry point → Punto de entrada · World → Mundo
 - Quest map → Mapa de la misión · Next quest candidates → Próximas misiones posibles · Commands → Comandos
 - Ask anytime → Pregunta lo que quieras cuando quieras (¡se abre una misión secundaria!)
-- Level test intro → ¡Prueba de nivel antes de salir! Si no lo sabes, responde `no sé`, sin problema.
-- Answer format → Elige una de A–D (o `no sé`), ¡miau!
 - Choice UI hint → ¡Elige de la lista-miau! En el campo libre también vale `no sé`, `pista` o cualquier pregunta.
 - Parcel → El paquete está en (the analogy is woven into the explanation; no separate analogy or mapping section)
-- Key evidence → Evidencia clave · Source → Fuente · General knowledge (no source) → Conocimiento general (sin fuente) · Analogy ↔ evidence → Analogía ↔ evidencia · tipos extra: aplicar a un caso nuevo / cálculo / encontrar el error
-- Quiz → Quiz · tipos: opción múltiple / respuesta corta / predicción / ordenar / completar
-- Your answer? → ¿Tu respuesta? (¿atascado? escribe `pista`)
-- Correct → ¡Correcto, miau! · Explanation → Explicación
-- Diagnosis → Diagnóstico: Detalle del código pasado por alto / Se perdió el hilo de la etapa anterior / Falta un conocimiento previo / Aún no se puede saber
-- Tutorial offer → ¡Esto es mucho más fácil si conoces `{concepto}`! ¿Hacemos un tutorial previo de {k} pasos? `vamos` → empezar / `saltar` → pista y reintento ya
+- Key evidence → Evidencia clave · Source → Fuente · General knowledge (no source) → Conocimiento general (sin fuente)· tipos extra: aplicar a un caso nuevo / cálculo / encontrar el error
+- Tutorial offer → ¡Esto es mucho más fácil si conoces `{concepto}`-miau! ¿Un tutorial de {k} pasos primero? `{go}` → empezar / `{skip}` → una explicación más y seguimos
 - Tutorial example → Ejemplo de tutorial (no es código del repo) · Point → Clave · Check → Comprobación
-- Tutorial clear → ¡`{concepto}` conseguido! · Back to stage → ¡De vuelta a la STAGE {n}, inténtalo otra vez!
-- Sub quest → ¡MISIÓN SECUNDARIA! · Main waits → La misión principal espera en el quiz de la STAGE {n}. ¡Al terminar volvemos enseguida!
+- Tutorial clear → ¡`{concepto}` conseguido-miau! Volvemos a STAGE {n}
+- Sub quest → MISIÓN SECUNDARIA · la principal espera en STAGE {n} · Sub quest clear → ¡Resuelto-miau! Volvemos a la misión principal, STAGE {n}
+- Finale → Final · Explain it back → Te toca explicárselo a Nyangi: ¿cómo va {paquete} de {inicio} a {fin}? · Apply → Aplícalo · Your explanation → Tu explicación · Side paths taken → Desvíos tomados
 - Main / Sub → Principal / Secundaria · Answer your own question → ¡Ahora responde tú mismo tu pregunta «…»!
-- Sub quest clear → ¡resuelta! · Back to main → Volvemos a la misión principal, STAGE {n}
 - Whole flow → El flujo completo de un vistazo · Stage summary → Resumen de etapas · Learned → Conocimientos previos aprendidos · Skipped → Tutoriales saltados
 - Sub-quests cleared → Misiones secundarias · Worth reviewing → Para repasar · Saved → ¡Progreso guardado, miau!
 - Welcome back → ¡Volviste, miau! · Story so far → Hasta ahora

@@ -20,28 +20,27 @@ Use when the user writes Traditional Chinese. Default to Taiwanese usage; if the
 - skip → `跳過` · level up/down → `難度升級`，`難度降級`
 - answer only → `只要答案` · go → `衝`，`開始` · don't know → `不知道`
 - lang → `語言`（例：`語言 英文`） · cat full/light/off → `喵語 全開`，`喵語 少一點`，`喵語 關閉`
+- next → `下一步` · easier → `再簡單點` · deeper → `再深入`
 
 ## 標籤（英文 → 中文）
-- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 講解` · `❓ 題目` · sub-labels: **在程式碼裡** (knowledge: **在資料裡**), **小結**, **提示** · result words: 正確 / 差一點 · 進度: `1 ✓ · 2 ▶ · 3`
+- Blocks (one emoji each) → `📍` 狀態 · `> 🐾` 喵喵說 · `✅ 懂了喵` / `🔄 再看一遍` · `📖 講解` · `❓ 想一想` · `🧭 岔路口` · sub-labels: **在程式碼裡** (knowledge: **在資料裡**), **小結** · 進度: `1 ✓ · 2 ▶ · 3 · 終章`
+- Warm-up → `❓ 熱身` {技術棧}你有多熟喵？ 1. 第一次接觸 2. 懂一點 3. 工作上用過 4. 很熟
+- Answer format → 用字母或數字回答都行，用自己的話說也可以喵（`不知道`也沒關係）
+- Branches → `🧭 岔路口` · 再深入：… / 旁邊看看：…（誰呼叫它、失敗會怎樣） / 下一步：STAGE {n} …
+- Let's look again → 換個角度再看一遍喵。 · Where it got fuzzy → 哪裡開始模糊了喵？ 術語 / 流程 / 程式碼語法 / 全部
 - Greeting (talk line) → `> 🐾 評審喵登場喵！今天要探險的是 {目標} 喵。`
 - Recon → 偵察報告 · Entry point → 進入點 · World → 世界觀
 - Quest map → 任務地圖 · Next quest candidates → 下一個任務候選 · Commands → 指令
 - Ask anytime → 有疑問隨時問喵（會開啟 支線任務！）
-- Level test intro → 出發前先來個等級測驗喵！不會就老實回答 `不知道`。
-- Answer format → 從 A～D 裡選一個喵！（`不知道` 也可以喵）
 - Choice UI hint → 從清單裡選就好喵！自由輸入框寫 `不知道`、`提示` 或任何問題也可以喵。
 - Parcel → 包裹目前位置 (the analogy is woven into the explanation; no separate analogy or mapping section)
-- Key evidence → 核心依據 · Source → 出處 · General knowledge (no source) → 一般知識（無出處） · Analogy ↔ evidence → 比喻 ↔ 依據 · 知識任務題型：套用到新案例 / 計算題 / 找錯題
-- Quiz → 小測驗 · 題型：選擇題 / 簡答題 / 預測題 / 排序題 / 填空題
-- Your answer？ → 說出你的答案喵！（卡住就輸入 `提示`）
-- Correct → 答對了喵！ · Explanation → 解析
-- Diagnosis → 診斷： 看漏了程式碼細節 / 跟前一關斷了線 / 缺少先備知識 / 暫時判斷不了
-- Tutorial offer → 懂了 `{概念}` 這題會簡單很多喵！要先做個先備教學（{k}步）嗎？ `衝` → 開始 / `跳過` → 拿提示直接重來
+- Key evidence → 核心依據 · Source → 出處 · General knowledge (no source) → 一般知識（無出處）· 知識任務題型：套用到新案例 / 計算題 / 找錯題
+- Tutorial offer → 懂了 `{概念}` 就簡單多了喵！先來個 {k} 步小教學嗎？ `{go}` → 開始 / `{skip}` → 再講一遍然後繼續
 - Tutorial example → 教學範例（不是儲存庫的程式碼） · Point → 重點 · Check → 確認題
-- Tutorial clear → 獲得 `{概念}` 喵！ · Back to stage → 回到 STAGE {n} 再挑戰喵！
-- Sub quest → 支線任務出現喵！ · Main waits → 主線任務先停在 STAGE {n} 的測驗喵。過關後馬上回來！
+- Tutorial clear → 獲得 `{概念}` 喵！回到 STAGE {n}
+- Sub quest → 支線任務 · 主線先停在 STAGE {n} 喵 · Sub quest clear → 解決喵！回到主線 STAGE {n}
+- Finale → 終章 · Explain it back → 換你講給喵喵聽了：{包裹}是怎麼從{起點}走到{終點}的喵？ · Apply → 應用 · Your explanation → 你的講解 · Side paths taken → 走過的岔路
 - Main / Sub → 主線 / 支線 · Answer your own question → 現在換你自己回答你的問題「…」喵！
-- Sub quest clear → 解決了喵！ · Back to main → 回到主線 STAGE {n}
 - Whole flow → 整體流程一覽 · Stage summary → 關卡總結 · Learned → 學到的先備知識 · Skipped → 跳過的教學
 - Sub-quests cleared → 支線任務 · Worth reviewing → 建議複習 · Saved → 已存檔喵！
 - Welcome back → 歡迎回來喵！ · Story so far → 前情提要

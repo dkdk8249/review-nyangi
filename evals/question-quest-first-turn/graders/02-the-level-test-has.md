@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response asks only the first of at most 2 level-test questions (marked 1/2 or 1/1), with any code it is about shown inside the question.
+The response ends with exactly one warm-up question asking how familiar the user is with the stack (Python/FastAPI), with a few options (for example first time / a little / used it / know it well) or a free answer, and does not yet ask a level-test question or any code question.

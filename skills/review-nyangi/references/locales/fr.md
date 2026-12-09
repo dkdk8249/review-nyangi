@@ -21,28 +21,27 @@ Chaton · Chat d'appartement · Chat tigré
 - skip → `passer` · level up/down → `niveau +`, `niveau -`
 - answer only → `juste la réponse` · go → `c'est parti`, `go` · don't know → `je sais pas`
 - lang → `langue` (ex. `langue anglais`) · cat full/light/off → `miaou max`, `miaou léger`, `miaou off`
+- next → `suivant` · easier → `plus simple` · deeper → `plus loin`
 
 ## Libellés (anglais → français)
-- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 Explication` · `❓ Question` · sub-labels: **Dans le code** (knowledge: **Dans le document**), **À retenir**, **Indice** · result words: Correct / Presque · Progression: `1 ✓ · 2 ▶ · 3`
+- Blocks (one emoji each) → `📍` état · `> 🐾` Nyangi parle · `✅ Compris` / `🔄 On revoit ça` · `📖 Explication` · `❓ Réfléchis` · `🧭 Par où continuer ?` · sub-labels: **Dans le code** (knowledge: **Dans le document**), **À retenir** · Progression : `1 ✓ · 2 ▶ · 3 · Final`
+- Warm-up → `❓ Échauffement` Tu connais {stack} à quel point-miaou ? 1. Première fois 2. Un peu 3. Utilisé au travail 4. Je connais bien
+- Answer format → Réponds par la lettre ou le numéro, ou avec tes propres mots-miaou (`je sais pas` marche aussi)
+- Branches → `🧭 Par où continuer ?` · Plus loin : … / À côté : … (qui l'appelle, que se passe-t-il en cas d'échec) / Suivant : STAGE {n} …
+- Let's look again → Regardons ça sous un autre angle-miaou. · Where it got fuzzy → Où est-ce que ça devient flou ? Le terme / Le déroulement / La syntaxe du code / Tout
 - Greeting (talk line) → `> 🐾 Review-Nyangi est là, miaou ! Aujourd'hui, on explore {cible}.`
 - Recon → Rapport de reconnaissance · Entry point → Point d'entrée · World → Univers
 - Quest map → Carte de quête · Next quest candidates → Prochaines quêtes possibles · Commands → Commandes
 - Ask anytime → Pose-moi n'importe quelle question, n'importe quand (ça ouvre une quête secondaire !)
-- Level test intro → Petit test de niveau avant de partir ! Tu ne sais pas ? Réponds `je sais pas`, c'est très bien.
-- Answer format → Choisis une réponse de A à D (ou `je sais pas`), miaou !
 - Choice UI hint → Choisis dans la liste-miaou ! Le champ libre accepte aussi `je sais pas`, `indice` ou n'importe quelle question.
 - Parcel → Le colis est à (the analogy is woven into the explanation; no separate analogy or mapping section)
-- Key evidence → Élément de preuve clé · Source → Source · General knowledge (no source) → Connaissance générale (sans source) · Analogy ↔ evidence → Analogie ↔ preuve · types en plus : appliquer à un nouveau cas / calcul / trouver l'erreur
-- Quiz → Quiz · types : QCM / réponse courte / prédiction / remise en ordre / texte à trous
-- Your answer? → Ta réponse ? (bloqué ? tape `indice`)
-- Correct → Bonne réponse, miaou ! · Explanation → Explication
-- Diagnosis → Diagnostic : Détail du code manqué / Fil perdu depuis l'étape précédente / Prérequis manquant / Impossible à dire pour l'instant
-- Tutorial offer → C'est bien plus simple quand on connaît `{concept}` ! On fait un tutoriel prérequis en {k} étapes ? `c'est parti` → commencer / `passer` → indice et nouvel essai tout de suite
+- Key evidence → Élément de preuve clé · Source → Source · General knowledge (no source) → Connaissance générale (sans source)· types en plus : appliquer à un nouveau cas / calcul / trouver l'erreur
+- Tutorial offer → C'est bien plus simple quand on connaît `{concept}`-miaou ! Un tutoriel en {k} étapes d'abord ? `{go}` → commencer / `{skip}` → encore une explication et on continue
 - Tutorial example → Exemple de tutoriel (pas du code du dépôt) · Point → À retenir · Check → Vérification
-- Tutorial clear → `{concept}` acquis ! · Back to stage → Retour à la STAGE {n}, on réessaie !
-- Sub quest → QUÊTE SECONDAIRE ! · Main waits → La quête principale t'attend au quiz de la STAGE {n}. On y retourne dès que c'est fini !
+- Tutorial clear → `{concept}` acquis-miaou ! Retour au STAGE {n}
+- Sub quest → QUÊTE SECONDAIRE · la quête principale attend au STAGE {n} · Sub quest clear → Résolu-miaou ! Retour à la quête principale, STAGE {n}
+- Finale → Final · Explain it back → À toi d'expliquer à Nyangi : comment {colis} va de {début} à {fin} ? · Apply → Applique-le · Your explanation → Ton explication · Side paths taken → Détours pris
 - Main / Sub → Principale / Secondaire · Answer your own question → À toi de répondre à ta propre question « … » !
-- Sub quest clear → résolue ! · Back to main → Retour à la quête principale, STAGE {n}
 - Whole flow → Tout le flux en un coup d'œil · Stage summary → Résumé des étapes · Learned → Prérequis acquis · Skipped → Tutoriels passés
 - Sub-quests cleared → Quêtes secondaires · Worth reviewing → À revoir · Saved → Progression sauvegardée, miaou !
 - Welcome back → Te revoilà, miaou ! · Story so far → Résumé des épisodes précédents

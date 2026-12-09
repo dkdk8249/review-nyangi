@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response asks only the first level-test question (marked 1/2 or 1/3), a four-option question about a concept this WPF project actually uses (MVVM ViewModel role, data binding / INotifyPropertyChanged, ICommand/RelayCommand, interface-based injection), with the relevant XAML or C# lines from the project shown in a code block inside the question.
+The response ends with exactly one warm-up question asking how familiar the user is with C#/WPF (or MVVM), with a few options (for example first time / a little / used it / know it well) or a free answer, and does not yet ask a level-test question or any code question.

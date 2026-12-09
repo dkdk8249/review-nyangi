@@ -23,7 +23,7 @@ For non-code topics (knowledge quests), build tutorials on the fly in the same s
 11. HTTP request/response and REST
 12. Serialization and DTOs
 13. Front-end state management
-14. Win32 / MFC message loop
+14. Win32 / MFC message loop and command routing
 15. Threads, locks, concurrency
 16. Queues, workers, pub/sub
 17. Generics, lambdas, closures
@@ -135,13 +135,35 @@ For non-code topics (knowledge quests), build tutorials on the fly in the same s
 - **Common misconception**: setState applies immediately.
 - **Bridge**: the repo's store/context and the components subscribed to it.
 
-## 14. Win32 / MFC message loop
-- **One line**: a window takes messages from its queue and sends each to its handler.
-- **Analogy**: a sorting cat at the post office takes letters from the mailbox (queue) and sends each to the department matching its address (message ID). The address book is the message map.
-- **Minimal example**: one `ON_COMMAND` line inside `BEGIN_MESSAGE_MAP` and its handler.
-- **Check**: which one queues the message and returns immediately, `PostMessage` or `SendMessage`?
-- **Common misconception**: messages missing from the map disappear (they go to default handling or the base class) / the two functions are the same.
-- **Bridge**: the repo's message map and command routing (View → Doc → Frame → App).
+## 14. Win32 / MFC message loop and command routing
+- **One line**: a window takes messages from its queue and sends each to a handler. A menu item or button sends `WM_COMMAND` with the command's **ID**, and MFC looks for a handler for that ID along a fixed route.
+- **Analogy**: a sorting cat at the post office takes letters from the mailbox (queue) and sends each to the department matching its address (the command ID). Each department keeps an address book (its message map). A command letter visits the view's desk first, then the document's, the frame's and the app's; the first desk whose book lists the address handles it, and the letter goes no further.
+- **Step 1, the message map**: say first what an ID is (a number in `resource.h` that names one command), then show it.
+```cpp
+#define ID_FILE_SAVE 2001        // resource.h: the Save menu/button's command ID
+
+BEGIN_MESSAGE_MAP(CMyView, CView)
+    ON_COMMAND(ID_FILE_SAVE, &CMyView::OnFileSave)   // when ID_FILE_SAVE arrives, call OnFileSave
+END_MESSAGE_MAP()
+```
+  Check: which line connects the Save command to the function that runs?
+- **Step 2, the route**: explain the order (SDI: active view → its document → frame → application) and the stop rule (the first handler found runs; the rest are not called) **before** asking.
+```cpp
+#define ID_FILE_SAVE 2001        // the Save command's ID
+
+BEGIN_MESSAGE_MAP(CMyView, CView)
+    ON_COMMAND(ID_FILE_SAVE, &CMyView::OnViewSave)      // the view handles ID_FILE_SAVE
+END_MESSAGE_MAP()
+
+BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
+    ON_COMMAND(ID_FILE_SAVE, &CMainFrame::OnFrameSave)  // the frame handles it too
+END_MESSAGE_MAP()
+// WM_COMMAND route: view → document → frame → app; the first handler found runs
+```
+  Check: when Save (ID_FILE_SAVE) is pressed while this view is active, which runs? (`CMyView::OnViewSave` only)
+- **Other check**: which one queues the message and returns immediately, `PostMessage` or `SendMessage`?
+- **Common misconceptions**: both handlers run in turn / the frame is asked first because it owns the menu / messages missing from the map disappear (they go to default handling or the base class) / `PostMessage` and `SendMessage` are the same.
+- **Bridge**: the repo's own message maps and where the same command ID is handled.
 
 ## 15. Threads, locks, concurrency
 - **One line**: when several flows touch the same data at once, order can tangle, so lock it.

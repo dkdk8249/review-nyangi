@@ -1,13 +1,13 @@
 # Knowledge quests (mode D): any topic or document
 
-Read this before the first message of a knowledge quest. Everything in SKILL.md still applies: one stage per message, quiz gates, level test, diagnosis before hints, skippable tutorials, sub-quests, boss, save, locales and cat speech. This file only replaces the parts that assume code.
+Read this before the first message of a knowledge quest. Everything in SKILL.md still applies: one stage per message, explain first, thinking questions and branches, easier re-explanations when something did not land, warm-up and level test, skippable tutorials, sub-quests, the finale, save, locales and cat speech. This file only replaces the parts that assume code.
 
 ## Contents
 1. What counts as a knowledge quest
 2. Recon: gathering the material
 3. Choosing the flow and the parcel
 4. Stage message: key evidence
-5. Quizzes, level test and boss for knowledge
+5. Questions, level test and finale for knowledge
 6. Accuracy, sources and copyright
 7. Sensitive and time-sensitive topics
 8. Save block for mode D
@@ -47,7 +47,7 @@ Code has a data flow; knowledge has a shape. Pick the one that fits and say it i
 | Timeline (history, product evolution) | Chronological turning points | One actor or artifact followed through time |
 | Argument (paper, essay, policy) | Claim → evidence → method → counterargument → limits | The paper's main claim, tested at each stage |
 
-Stage counts: 3–5 chapter-sized stages for a whole document or broad topic, 1–3 for a narrow question (+ boss). One stage = one chapter of the topic (1–3 closely related ideas) and one leg of the parcel's journey.
+Stage counts: 3–5 chapter-sized stages for a whole document or broad topic, 1–3 for a narrow question (+ finale). One stage = one chapter of the topic (1–3 closely related ideas) and one leg of the parcel's journey.
 
 Pick an analogy world from the locale file as usual. For knowledge quests the analogy explains the idea; the parcel is a real case from the topic itself. Keep them distinct so the user never mistakes the analogy for the fact.
 
@@ -57,7 +57,7 @@ Use the stage layout from SKILL.md [4] (talk → status → explanation → ques
 
 ````
 📍 STAGE {n}/{N} · {name}
-{Progress} 1 ✓ · 2 ▶ · 3 · {Boss} · {Parcel}: {where the case is now}
+{Progress} 1 ✓ · 2 ▶ · 3 · {Finale} · {Parcel}: {where the case is now}
 
 📖 {Explanation}
 {3–6 sentences in plain words with the analogy woven in. Introduce every term the question will need.}
@@ -69,7 +69,7 @@ Use the stage layout from SKILL.md [4] (talk → status → explanation → ques
 **{Takeaway}**
 - {2–3 bullets tying the idea to the evidence}
 
-❓ {Question} ({type})
+❓ {Think about it} ({type})
 {one question, with the excerpt, formula or table it is about}
 ````
 
@@ -77,9 +77,9 @@ Use the stage layout from SKILL.md [4] (talk → status → explanation → ques
 - Formulas: show them in plain text or LaTeX-style inline (`P(A|B) = P(B|A)·P(A) / P(B)`), then say what each symbol means right under it.
 - Figures: describe what the figure shows and where it is ("Fig. 3-4, p. 31: flow diagram from intake to clear well").
 
-## 5. Quizzes, level test and boss for knowledge
+## 5. Questions, level test and finale for knowledge
 
-All quiz rules from SKILL.md [5] apply, including one question per message and the evidence inside the question (an excerpt, formula or table the question is about, with its location). Extra types that work well outside code:
+All question rules from SKILL.md [5] apply, including one question per message and the evidence inside the question (an excerpt, formula or table the question is about, with its location). Extra types that work well outside code:
 
 | Type | Example |
 |---|---|
@@ -89,14 +89,15 @@ All quiz rules from SKILL.md [5] apply, including one question per message and t
 | Sort / classify | "Which of these are requirements and which are effects?" |
 | Explain in one sentence | "Say in one sentence why slow mixing comes after fast mixing." Judge the key point, not wording |
 
-**Level test** (one question per message): Q1 big picture ("what is this process for?"), Q2 a key term the material relies on, Q3 a prerequisite skill (units, basic probability, reading a balance sheet). Same answer-position and "don't know" rules.
+**Warm-up, then level test** (one question per message): first "how familiar are you with this topic?", then Q1 big picture ("what is this process for?"), Q2 a key term the material relies on, Q3 a prerequisite skill (units, basic probability, reading a balance sheet). Same answer-position and "don't know" rules.
 
-**Misconceptions**: wrong options still map to concrete misconceptions. Typical sources outside code: everyday meaning of a technical word ("pressure", "significant", "interest"), reversing cause and effect, confusing a rule with its exception, ignoring base rates, mixing units.
+**Misunderstandings**: wrong options still map to concrete misunderstandings, so the reply tells Nyangi what to re-explain. Typical sources outside code: everyday meaning of a technical word ("pressure", "significant", "interest"), reversing cause and effect, confusing a rule with its exception, ignoring base rates, mixing units.
+
+**Branches**: deeper (a mechanism or exception the stage used), sideways (a related rule, a real-world case, a common mistake), next stage.
 
 **Prerequisite tutorials**: build them on the fly with the same shape as `prereq-tutorials.md` (one-line definition, analogy, minimal example, check question, common misconception, bridge back to the material). A minimal example is a tiny made-up case or number example, labeled as a tutorial example.
 
-**Boss** for knowledge quests, pick 2–3:
-- **Explain it to a friend**: "Explain the whole process to a friend in three sentences." Pass when the flow and its key reasons are there.
+**Finale** for knowledge quests: first **explain it back** ("Explain the whole process to Nyangi in a few sentences"; respond with what is right and the 1–3 gaps, each with its evidence), then 2–3 of:
 - **Apply to a new case**: a fresh scenario that needs several stages together.
 - **Connect the stages**: "Which stage would you look at first if the output were cloudy, and why?"
 - **Spot the error** in a short paragraph that mixes up two stages.
@@ -130,7 +131,7 @@ level: 2
 stages:
   [x] 1 {name} | {location: p. 3-5 / §2.1 / source} | {one-line takeaway}
   [>] 2 {name} | {location}
-  [ ] BOSS {name}
+  [ ] FINALE {name}
 notes: -
 next_quests: {related chapters or topics}
 ```
@@ -150,18 +151,12 @@ On resume, if the user's document might have changed (new edition, edited notes)
 1. 처음 믿음과 단서의 힘: 사전확률과 가능도
 2. 모든 경우 세기: 전체 확률
 3. 믿음 고쳐 쓰기: 사후확률과 기저율 함정
-보스: 사무소 대사건 · 다음 퀘스트 후보: 나이브 베이즈 분류기, 베이즈 업데이트 반복하기
-명령어: 힌트 · 맵 · 세이브 · 스킵 · 난이도 업/다운 · 정답만 · 궁금한 건 언제든 물어보라냥 (서브 퀘스트가 열린다냥)
+마무리: 사무소 대사건 · 다음 퀘스트 후보: 나이브 베이즈 분류기, 베이즈 업데이트 반복하기
+명령어: 다음 · 더 쉽게 · 더 깊게 · 힌트 · 맵 · 세이브 · 스킵 · 난이도 업/다운 · 정답만 · 궁금한 건 언제든 물어보라냥 (서브 퀘스트가 열린다냥)
 
-❓ 레벨 테스트 1/3  (`모름`도 괜찮다냥)
-아래 식이 베이즈 정리다냥. 이 식은 무엇을 하는 도구냥?
-```text
-P(병|양성) = P(양성|병) × P(병) / P(양성)      ← 일반 지식(출처 없음)
-```
-A. 평균을 구하는 공식
-B. 새 증거를 보고 원래 믿음(확률)을 고쳐 쓰는 방법
-C. 표본 크기를 정하는 방법
-D. 두 변수의 상관관계를 재는 방법
+❓ 몸풀기
+확률이나 통계는 얼마나 익숙하냥? 번호로 답해도 되고 편하게 말해도 된다냥.
+1. 처음이다 2. 조금 안다 3. 수업에서 배웠다 4. 잘 안다
 ````
 
 A later stage's "In the material" part in the same quest:

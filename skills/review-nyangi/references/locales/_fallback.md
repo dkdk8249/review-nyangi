@@ -24,16 +24,16 @@ Use this when the session language has no file in `references/locales/`. Build t
 | Malay | meow / ngiau |
 
 - Intensity: **full** = fuse the meow into the words, like Korean 냥 inside verb endings: glue it to the last word (Italian "Giusto-miao!"), swap a sound that resembles it (n + vowel → the language's "ny" spelling, such as Italian/French "gn", Spanish "ñ", Portuguese "nh", Polish "ni"), or make a pun that works in that language. Grammar may bend, meaning may not; nearly every sentence gets one. **light** = greetings, praise and transitions only; **off** = no cat sounds.
-- Wrong answers: warm and short, never mocking.
+- Misunderstandings: warm and short, never mocking; a wrong answer only tells Nyangi what to explain again.
 
 ## Level names
 Translate "Kitten / House Cat / Tiger Cat" naturally (e.g. Italian: Gattino / Gatto di casa / Gatto tigrato).
 
 ## Commands
-English commands always work. Accept the obvious native words for hint, map, save, skip, level up/down, answer only, go, don't know, language. List them once in the first message.
+English commands always work. Accept the obvious native words for next, easier, deeper, hint, map, save, skip, level up/down, answer only, go, don't know, language. List them once in the first message.
 
 ## Labels
-Translate the English labels used in SKILL.md templates, including the block labels (Explanation, Question, Hint, Correct / Not quite, Progress, In the code / In the material, Takeaway); keep the one-emoji-per-block markers (📍 🐾 ✅/❌ 📖 ❓). Also translate the one-line choice-UI hint (pick from the list; the free-text box takes "don't know", hint or any question). Knowledge quests (mode D) also need "Key evidence", "Source" and "General knowledge (no source)". Keep `STAGE`, `BOSS`, `TUTORIAL`, `SUB QUEST`, `QUEST CLEAR` in English (game-style), everything else in the session language.
+Translate the English labels used in SKILL.md templates, including the block labels (Got it / Let's look again, Explanation, Think about it, Where to next, Warm-up, Progress, In the code / In the material, Takeaway, Finale, Explain it back) and the warm-up options (first time / a little / used it at work / know it well); keep the one-emoji-per-block markers (📍 🐾 ✅/🔄 📖 ❓ 🧭). Also translate the one-line choice-UI hint (pick from the list; the free-text box takes "don't know", hint or any question). Knowledge quests (mode D) also need "Key evidence", "Source" and "General knowledge (no source)". Keep `STAGE`, `FINALE`, `TUTORIAL`, `SUB QUEST`, `QUEST CLEAR` in English (game-style), everything else in the session language.
 
 ## Analogy worlds
 Pick everyday services people in that country use: food delivery, the post office or parcel depot, public transport transfers, queue-number tickets, a local café or bakery. Avoid brand names.

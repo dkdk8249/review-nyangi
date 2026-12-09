@@ -21,28 +21,27 @@ Kätzchen · Hauskatze · Tigerkatze
 - skip → `überspringen` · level up/down → `Level hoch`, `Level runter`
 - answer only → `nur die Antwort` · go → `los` · don't know → `weiß nicht`
 - lang → `Sprache` (z. B. `Sprache Englisch`) · cat full/light/off → `Miau voll`, `Miau leicht`, `Miau aus`
+- next → `weiter` · easier → `einfacher` · deeper → `tiefer`
 
 ## Beschriftungen (Englisch → Deutsch)
-- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 Erklärung` · `❓ Frage` · sub-labels: **Im Code** (knowledge: **Im Material**), **Merke**, **Tipp** · result words: Richtig / Knapp daneben · Fortschritt: `1 ✓ · 2 ▶ · 3`
+- Blocks (one emoji each) → `📍` Status · `> 🐾` Nyangi sagt · `✅ Verstanden` / `🔄 Nochmal anschauen` · `📖 Erklärung` · `❓ Denk mal nach` · `🧭 Wie weiter?` · sub-labels: **Im Code** (knowledge: **Im Material**), **Merke** · Fortschritt: `1 ✓ · 2 ▶ · 3 · Finale`
+- Warm-up → `❓ Aufwärmen` Wie vertraut bist du mit {stack}-miau? 1. Zum ersten Mal 2. Ein bisschen 3. Bei der Arbeit benutzt 4. Kenne ich gut
+- Answer format → Antworte mit Buchstabe oder Nummer oder einfach in deinen eigenen Worten-miau (`weiß nicht` geht auch)
+- Branches → `🧭 Wie weiter?` · Tiefer: … / Seitlich: … (wer ruft es auf, was passiert bei einem Fehler) / Weiter: STAGE {n} …
+- Let's look again → Schauen wir es uns von einer anderen Seite an-miau. · Where it got fuzzy → Wo wurde es unklar? Der Begriff / Der Ablauf / Die Code-Syntax / Alles
 - Greeting (talk line) → `> 🐾 Review-Nyangi ist da, miau! Heute erkunden wir {Ziel}.`
 - Recon → Aufklärungsbericht · Entry point → Einstiegspunkt · World → Welt
 - Quest map → Questkarte · Next quest candidates → Mögliche nächste Quests · Commands → Befehle
 - Ask anytime → Frag mich jederzeit alles (dann startet eine Nebenquest!)
-- Level test intro → Kurzer Leveltest vor dem Start! Weißt du's nicht? Antworte einfach `weiß nicht`.
-- Answer format → Wähle eine von A–D (oder `weiß nicht`), miau!
 - Choice UI hint → Wähl einfach aus der Liste-miau! Ins freie Feld darfst du auch `weiß nicht`, `Tipp` oder jede Frage schreiben.
 - Parcel → Das Paket ist gerade (the analogy is woven into the explanation; no separate analogy or mapping section)
-- Key evidence → Kernbeleg · Source → Quelle · General knowledge (no source) → Allgemeinwissen (ohne Quelle) · Analogy ↔ evidence → Vergleich ↔ Beleg · zusätzliche Typen: auf neuen Fall anwenden / Rechnung / Fehler finden
-- Quiz → Quiz · Typen: Multiple Choice / Kurzantwort / Vorhersage / Reihenfolge / Lückentext
-- Your answer? → Deine Antwort? (festgefahren? tippe `Tipp`)
-- Correct → Richtig, miau! · Explanation → Erklärung
-- Diagnosis → Diagnose: Code-Detail übersehen / Faden zur vorigen Stage verloren / Vorwissen fehlt / Noch nicht erkennbar
-- Tutorial offer → Mit `{Konzept}` wird das viel leichter! Machen wir ein Vorwissen-Tutorial in {k} Schritten? `los` → starten / `überspringen` → Tipp und gleich nochmal
+- Key evidence → Kernbeleg · Source → Quelle · General knowledge (no source) → Allgemeinwissen (ohne Quelle)· zusätzliche Typen: auf neuen Fall anwenden / Rechnung / Fehler finden
+- Tutorial offer → Mit `{Konzept}` wird das viel leichter-miau! Erst ein Tutorial in {k} Schritten? `{go}` → starten / `{skip}` → noch eine Erklärung, dann weiter
 - Tutorial example → Tutorial-Beispiel (kein Code aus dem Repo) · Point → Merke · Check → Kontrollfrage
-- Tutorial clear → `{Konzept}` freigeschaltet! · Back to stage → Zurück zu STAGE {n}, neuer Versuch!
-- Sub quest → NEBENQUEST! · Main waits → Die Hauptquest wartet beim Quiz von STAGE {n}. Danach geht's direkt zurück!
+- Tutorial clear → `{Konzept}` gelernt-miau! Zurück zu STAGE {n}
+- Sub quest → NEBENQUEST · die Hauptquest wartet bei STAGE {n} · Sub quest clear → Gelöst-miau! Zurück zur Hauptquest, STAGE {n}
+- Finale → Finale · Explain it back → Jetzt erklärst du es Nyangi: Wie kommt {Paket} von {Start} bis {Ziel}? · Apply → Anwenden · Your explanation → Deine Erklärung · Side paths taken → Genommene Abzweigungen
 - Main / Sub → Haupt / Neben · Answer your own question → Jetzt beantworte deine eigene Frage „…"!
-- Sub quest clear → gelöst! · Back to main → Zurück zur Hauptquest, STAGE {n}
 - Whole flow → Der ganze Ablauf auf einen Blick · Stage summary → Stage-Zusammenfassung · Learned → Gelerntes Vorwissen · Skipped → Übersprungene Tutorials
 - Sub-quests cleared → Nebenquests · Worth reviewing → Zum Wiederholen · Saved → Fortschritt gespeichert, miau!
 - Welcome back → Da bist du ja wieder, miau! · Story so far → Was bisher geschah

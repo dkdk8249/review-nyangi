@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 — 2026-12-09
+- **Talk it through, not a quiz**: the goal is understanding the code with Nyangi. Each stage explains, walks the real code and ends with one *thinking question*; the reply is read for understanding, never scored.
+- **Explained again, more simply**: when a reply shows something did not land, there is no hint ladder and no retrying the same question. Nyangi names the mix-up, explains again in smaller steps from another side, and checks with a new, easier case. If that still does not land, it looks for the cause (missing prerequisite → tutorial, lost thread → recap).
+- **Branches**: once a stage lands, the user picks where to go: deeper, sideways (caller, failure path) or the next stage. New commands `next`, `easier`, `deeper` in every locale.
+- **Warm-up + level test**: the first message is the map and a short "how familiar are you with this stack?" question; the code level test follows one question at a time.
+- **Finale** replaces the boss: explain the whole flow back to Nyangi (it fills the gaps), apply it to 2–3 new situations, then the clear report.
+- **Delivery**: hosts that collapse text written before a tool call hid the explanation and code above the pick list. Teaching messages are now the turn's final reply; the pick list is used only after a verbatim message tool (`SendUserMessage`) or for prompts that need nothing else on screen. The pick-list question must be answerable on its own, and option descriptions stay empty.
+- **Nothing to look up**: every name, number, ID and constant in a question is defined on screen (`#define ID_FILE_SAVE 2001 // the Save command's ID`), and the user is never asked to open, search or run anything. MFC command-routing tutorial added.
+- Quest file format and writer prompts updated (re-explanation, easier check, branches, side paths); locales gained the new labels; examples, demos, READMEs and evals rewritten; new eval `ko-not-understood-reexplain`. README update steps corrected: `/reload-plugins` reloads the copy on disk, **Update now** or `claude plugin update` downloads the new version.
+
 ## 1.5.0 — 2026-12-09
 - **Clear message layout**: every message is made of blocks, each marked by one emoji: `📍` status, `> 🐾` Nyangi's talk, `✅`/`❌` result, `📖` explanation, `❓` question (plus `🏆` clear report and `💾` save). No other emoji anywhere, so status, chatter, the lesson and the question are easy to tell apart.
 - **Explain first, then ask**: a stage explains the idea in plain words with the analogy woven in, walks through the real code (or material) where it lives, sums it up, and only then asks one question that the explanation alone lets you answer. The separate "cat analogy" and "analogy ↔ code" sections are gone.

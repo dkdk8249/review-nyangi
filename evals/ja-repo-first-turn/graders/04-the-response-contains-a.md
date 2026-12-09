@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response asks only the first level-test question (marked 1/2 or 1/3), a four-option multiple-choice question about a concept order-api actually uses, with the relevant order-api code shown in a code block inside the question, and ends by asking the user to answer.
+The response ends with exactly one warm-up question asking how familiar the user is with the stack (Python/FastAPI), with a few options (for example 初めて / 少し / 仕事で使った / よく知ってる) or a free answer, and does not yet ask a level-test question or any code question.

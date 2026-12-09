@@ -20,28 +20,27 @@ Anak kucing · Kucing rumahan · Kucing belang
 - skip → `lewati` · level up/down → `naik level`, `turun level`
 - answer only → `jawabannya saja` · go → `gas`, `ayo` · don't know → `nggak tahu`
 - lang → `bahasa` (mis. `bahasa Inggris`) · cat full/light/off → `meong full`, `meong dikit`, `meong off`
+- next → `lanjut` · easier → `lebih mudah` · deeper → `lebih dalam`
 
 ## Label (Inggris → Indonesia)
-- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 Penjelasan` · `❓ Soal` · sub-labels: **Di kode** (knowledge: **Di materi**), **Intinya**, **Petunjuk** · result words: Benar / Hampir · Progres: `1 ✓ · 2 ▶ · 3`
+- Blocks (one emoji each) → `📍` status · `> 🐾` kata Nyangi · `✅ Paham` / `🔄 Kita lihat lagi` · `📖 Penjelasan` · `❓ Coba pikirkan` · `🧭 Lanjut ke mana?` · sub-labels: **Di kode** (knowledge: **Di materi**), **Intinya** · Progres: `1 ✓ · 2 ▶ · 3 · Final`
+- Warm-up → `❓ Pemanasan` Seberapa kenal kamu dengan {stack}-meong? 1. Baru pertama 2. Sedikit 3. Pernah pakai di kerjaan 4. Sudah paham
+- Answer format → Jawab pakai huruf atau nomor, atau pakai kata-katamu sendiri-meong (`nggak tahu` juga boleh)
+- Branches → `🧭 Lanjut ke mana?` · Lebih dalam: … / Ke samping: … (siapa yang memanggil, kalau gagal bagaimana) / Berikutnya: STAGE {n} …
+- Let's look again → Kita lihat dari sisi lain ya-meong. · Where it got fuzzy → Mulai kabur di mana? Istilahnya / Alurnya / Sintaks kodenya / Semuanya
 - Greeting (talk line) → `> 🐾 Review-Nyangi datang, meong! Hari ini kita jelajahi {target}.`
 - Recon → Laporan pengintaian · Entry point → Titik masuk · World → Dunia
 - Quest map → Peta misi · Next quest candidates → Kandidat misi berikutnya · Commands → Perintah
 - Ask anytime → Tanya apa saja kapan saja ya (akan membuka misi sampingan!)
-- Level test intro → Tes level singkat sebelum berangkat! Kalau nggak tahu, jawab `nggak tahu` saja.
-- Answer format → Pilih satu dari A–D-meong! (`nggak tahu` juga boleh)
 - Choice UI hint → Pilih saja dari daftar-meong! Kolom isian bebas juga boleh diisi `nggak tahu`, `petunjuk`, atau pertanyaan apa pun.
 - Parcel → Paketnya sekarang di (the analogy is woven into the explanation; no separate analogy or mapping section)
-- Key evidence → Bukti inti · Source → Sumber · General knowledge (no source) → Pengetahuan umum (tanpa sumber) · Analogy ↔ evidence → Analogi ↔ bukti · jenis tambahan: terapkan ke kasus baru / hitungan / cari kesalahan
-- Quiz → Kuis · jenis: pilihan ganda / jawaban singkat / prediksi / urutan / isian
-- Your answer? → Jawabanmu? (buntu? ketik `petunjuk`)
-- Correct → Benar, meong! · Explanation → Penjelasan
-- Diagnosis → Diagnosis: Detail kode terlewat / Kehilangan benang merah dari stage sebelumnya / Kurang pengetahuan dasar / Belum bisa dipastikan
-- Tutorial offer → Ini jauh lebih gampang kalau tahu `{konsep}`! Mau tutorial dasar dulu ({k} langkah)? `gas` → mulai / `lewati` → dapat petunjuk dan coba lagi sekarang
+- Key evidence → Bukti inti · Source → Sumber · General knowledge (no source) → Pengetahuan umum (tanpa sumber)· jenis tambahan: terapkan ke kasus baru / hitungan / cari kesalahan
+- Tutorial offer → Ini jauh lebih gampang kalau kamu tahu `{konsep}`-meong! Tutorial {k} langkah dulu? `{go}` → mulai / `{skip}` → satu penjelasan lagi lalu lanjut
 - Tutorial example → Contoh tutorial (bukan kode repo) · Point → Inti · Check → Cek pemahaman
-- Tutorial clear → `{konsep}` didapat! · Back to stage → Kembali ke STAGE {n}, coba lagi!
-- Sub quest → MISI SAMPINGAN! · Main waits → Misi utama menunggu di kuis STAGE {n}. Selesai ini langsung balik!
+- Tutorial clear → `{konsep}` didapat-meong! Kembali ke STAGE {n}
+- Sub quest → MISI SAMPINGAN · misi utama menunggu di STAGE {n} · Sub quest clear → Beres-meong! Kembali ke misi utama STAGE {n}
+- Finale → Final · Explain it back → Sekarang giliranmu menjelaskan ke Nyangi: bagaimana {paket} berjalan dari {awal} sampai {akhir}? · Apply → Terapkan · Your explanation → Penjelasanmu · Side paths taken → Belokan yang diambil
 - Main / Sub → Utama / Sampingan · Answer your own question → Sekarang jawab sendiri pertanyaanmu "…"!
-- Sub quest clear → beres! · Back to main → Kembali ke misi utama, STAGE {n}
 - Whole flow → Seluruh alur sekilas · Stage summary → Ringkasan stage · Learned → Pengetahuan dasar yang dipelajari · Skipped → Tutorial yang dilewati
 - Sub-quests cleared → Misi sampingan · Worth reviewing → Layak diulang · Saved → Progres tersimpan, meong!
 - Welcome back → Kamu kembali, meong! · Story so far → Sejauh ini

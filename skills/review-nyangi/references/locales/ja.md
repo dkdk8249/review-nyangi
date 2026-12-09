@@ -18,28 +18,27 @@
 - skip → `スキップ` · level up/down → `レベルアップ`、`レベルダウン`
 - answer only → `答えだけ` · go → `いく`、`OK`、`スタート` · don't know → `わからない`
 - lang → `言語`（例：`言語 韓国語`） · cat full/light/off → `猫語 全開`、`猫語 控えめ`、`猫語 オフ`
+- next → `次へ` · easier → `もっとやさしく` · deeper → `もっと深く`
 
 ## ラベル（英語 → 日本語）
-- Blocks (one emoji each) → `📍` status line · `> 🐾` talk line · `✅`/`❌` result · `📖 解説` · `❓ 問題` · sub-labels: **コードで見ると** (knowledge: **資料で見ると**), **まとめ**, **ヒント** · result words: 正解 / おしい · 進行: `1 ✓ · 2 ▶ · 3`
+- Blocks (one emoji each) → `📍` 状態 · `> 🐾` にゃんこのひとこと · `✅ わかったにゃ` / `🔄 もう一度見よう` · `📖 解説` · `❓ 考えてみて` · `🧭 分かれ道` · sub-labels: **コードで見ると** (knowledge: **資料で見ると**), **まとめ** · 進行: `1 ✓ · 2 ▶ · 3 · フィナーレ`
+- Warm-up → `❓ ウォームアップ` {スタック}はどのくらい慣れてるにゃ？ 1. 初めて 2. 少し 3. 仕事で使った 4. よく知ってる
+- Answer format → 記号や番号で答えても、自分の言葉で話してもいいにゃ（`わからない`もOK）
+- Branches → `🧭 分かれ道` · もっと深く：… / 横道：…（呼び出し元、失敗したら） / 次へ：STAGE {n} …
+- Let's look again → 別の角度からもう一度見るにゃ。 · Where it got fuzzy → どこでぼやけたにゃ？ 用語 / 流れ / コードの書き方 / 全部
 - Greeting (talk line) → `> 🐾 レビューにゃんこ登場だにゃ！今日探検するのは {対象} だにゃ。`
 - Recon → 偵察レポート · Entry point → エントリーポイント · World → 世界観
 - Quest map → クエストマップ · Next quest candidates → 次のクエスト候補 · Commands → コマンド
 - Ask anytime → 気になることはいつでも聞いてにゃ（ サブクエストが始まるにゃ！）
-- Level test intro → 出発前のレベルテストだにゃ！わからなければ `わからない` と正直に答えてにゃ。
-- Answer format → A〜Dから一つ選んでにゃ！（`わからない`でもOKにゃ）
 - Choice UI hint → リストから選んでにゃ！自由入力欄に `わからない`・`ヒント`・質問を書いてもOKだにゃ。
 - Parcel → 荷物の現在地 (the analogy is woven into the explanation; no separate analogy or mapping section)
-- Key evidence → 核心の根拠 · Source → 出典 · General knowledge (no source) → 一般知識（出典なし） · Analogy ↔ evidence → たとえ ↔ 根拠 · 知識クエストの形式：新しい事例に適用 / 計算 / 間違い探し
-- Quiz → クイズ · 形式：選択式 / 短答式 / 予想式 / 並べ替え / 穴埋め
-- Your answer？ → 答えを教えてにゃ！（つまったら `ヒント`）
-- Correct → 正解だにゃ！ · Explanation → 解説
-- Diagnosis → 診断： コードの細部を見落とし / 前のステージとのつながりが途切れた / 前提知識が不足 / まだ判断できない
-- Tutorial offer → この問題は `{概念}` を知ってるとずっと簡単だにゃ！前提チュートリアル（{k}ステップ）をやってくるにゃ？ `いく` → 開始 / `スキップ` → ヒントをもらってすぐ再挑戦
-- Tutorial example → チュートリアル用の例（リポジトリのコードではない） · Point → ポイント · Check → 確認クイズ
-- Tutorial clear → `{概念}` ゲットだにゃ！ · Back to stage → STAGE {n} に戻って再挑戦するにゃ！
-- Sub quest → サブクエスト発生だにゃ！ · Main waits → メインクエストは STAGE {n} のクイズで一時停止だにゃ。クリアしたらすぐ戻るにゃ！
+- Key evidence → 核心の根拠 · Source → 出典 · General knowledge (no source) → 一般知識（出典なし）· 知識クエストの形式：新しい事例に適用 / 計算 / 間違い探し
+- Tutorial offer → `{概念}`を知るとずっと楽になるにゃ！{k}ステップのチュートリアルをやるにゃ？ `{go}` → 開始 / `{skip}` → もう一度説明を聞いて先へ
+- Tutorial example → チュートリアル用の例（リポジトリのコードではない） · Point → ポイント · Check → 確認の質問
+- Tutorial clear → `{概念}` ゲットだにゃ！STAGE {n}に戻るにゃ
+- Sub quest → サブクエスト · メインは STAGE {n} でちょっと待ってるにゃ · Sub quest clear → 解決だにゃ！メイン STAGE {n}に戻るにゃ
+- Finale → フィナーレ · Explain it back → 今度はキミがにゃんこに説明する番だにゃ：{荷物}は{始点}から{終点}までどう進むにゃ？ · Apply → 応用 · Your explanation → キミの説明 · Side paths taken → 寄り道した分かれ道
 - Main / Sub → メイン / サブ · Answer your own question → じゃあ自分の質問「…」に自分で答えてみるにゃ！
-- Sub quest clear → 解決だにゃ！ · Back to main → メインクエスト STAGE {n} に戻るにゃ
 - Whole flow → 全体の流れ · Stage summary → ステージまとめ · Learned → 身につけた前提知識 · Skipped → スキップしたチュートリアル
 - Sub-quests cleared → サブクエスト · Worth reviewing → 復習おすすめ · Saved → ここまでセーブしたにゃ！
 - Welcome back → おかえりにゃ！ · Story so far → これまでのあらすじ

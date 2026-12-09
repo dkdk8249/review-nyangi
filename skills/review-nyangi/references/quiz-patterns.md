@@ -1,39 +1,41 @@
-# Quiz patterns and wrong-answer diagnosis
+# Thinking questions, re-explanations and branches
 
-Use this when writing quizzes. A good quiz has one property: **answering it right means the stage's key point landed, and answering it wrong reveals which misconception is in the way.**
+Use this when writing a stage's thinking question. The questions are not a test: they make the user think, and the reply tells Nyangi what landed. A good question has one property: **a right answer means the stage's key point landed, and each wrong answer shows which misunderstanding to explain.** Everything the user needs is on screen; never ask them to open, search or run anything.
 
-Write quizzes in the session language (see the locale file). Examples below are in English; translate them, never the code inside them.
+Write questions in the session language (see the locale file). Examples below are in English; translate them, never the code inside them.
 
-Knowledge quests (mode D) use everything here plus the extra quiz types, level-test pattern and boss templates in `knowledge-quests.md` §5.
+Knowledge quests (mode D) use everything here plus the extra question types, level-test pattern and finale templates in `knowledge-quests.md` §5.
 
 ## Contents
 1. Private notes before asking
-2. Quiz types
+2. Question types
 2b. Self-contained questions: bad vs good
 3. Designing wrong options
 4. Judging short answers
-5. Wrong answer → diagnosis example
-6. Sample level tests per stack
-7. Boss question templates
+5. Not understood → re-explanation example
+6. Branches
+7. Sample level tests per stack
+8. Finale templates
 
 ---
 
 ## 1. Private notes before asking
 
-Decide this before printing the quiz (never shown to the user):
+Decide this before printing the question (never shown to the user):
 
 ```
 key point: the one thing this stage must leave behind
 answer: C
-option A → misconception: "validation happens in the service layer" (lost the thread)
-option B → misconception: "await blocks the thread" (missing async prerequisite)
-option D → misconception: "the return value goes straight out as the response" (missed detail)
-hint 1: direction — "watch what happens just before the parcel leaves the counter"
-hint 2: location — "look at order_service.py line 42"
-variant quiz (after 3 misses): same concept, two-option easier version
+option A → misunderstanding: "validation happens in the service layer" (lost the thread)
+option B → misunderstanding: "await blocks the thread" (missing async prerequisite)
+option D → misunderstanding: "the return value goes straight out as the response" (missed detail)
+re-explain: the same point from another side, in smaller steps, with the code commented line by line,
+            aimed at the most likely misunderstanding
+easier check: a new small case on the same point (not the same question), two or four options
+branches: deeper "…" · sideways "…" · next STAGE n+1
 ```
 
-## 2. Quiz types
+## 2. Question types
 
 | Type | When | Template |
 |---|---|---|
@@ -41,19 +43,20 @@ variant quiz (after 3 misses): same concept, two-option easier version
 | Short answer | Recall one name or value | "Which function actually subtracts the discount?" |
 | Prediction | Run the flow in your head (Level 3 favorite) | "What response comes back for `quantity=0`?" |
 | Ordering | Stages with several steps | "Put these in execution order: ㉠ save ㉡ validate ㉢ discount" |
-| Fill-in | The role of one line | "`____ repo.save(order)`: which keyword goes in the blank?" |
 | What if deleted? | Meaning of a guard or side effect | "If line 42 were deleted, what bug appears?" |
 | Why this design? | Design intent (Level 3) | "Why does `OrderService` receive `repo` instead of calling the DB directly?" |
 
 **Always**
 - Put the code the question is about inside the question (3–12 lines, `path:lines`), even if it was shown above.
-- One question per message.
+- One question per message, and nothing else to do in that message (branches come after the reply).
+- The explanation above it already stated the rule the answer depends on.
 
 **Avoid**
 - Memorizing line numbers or variable names ("What is the variable on line 42 called?")
 - Questions answerable by common sense without reading the code
 - Options where two can be read as correct
 - Double negatives ("Which is not untrue?")
+- Tasks outside the conversation: "find where X is called", "open file Y", "run the tests and tell me". Show it instead and ask about it.
 
 ## 2b. Self-contained questions: bad vs good
 
@@ -82,19 +85,21 @@ m_pView = new CPipeWnd;                      // ← the object on screen is a CP
 > When `CBaseWnd::OnPaint()` runs for this window, which `RenderDirect` is executed?
 > A. `CBaseWnd::RenderDirect` · B. `CPipeWnd::RenderDirect` · C. both, base first · D. compile error
 
-Choice-UI `question` (in case the text above is hidden while the list is open):
+Choice-UI `question` (only after the blocks were delivered verbatim, see SKILL.md "Delivery"; it must still be answerable if everything above it is hidden):
 `CPipeWnd : public CBaseWnd · RenderDirect is virtual in CBaseWnd, overridden in CPipeWnd · CBaseWnd::OnPaint() calls RenderDirect() on a CPipeWnd object. Which RenderDirect runs?`
 Option descriptions stay empty.
 
 Checklist before sending any question:
 - Every class, function, field or file the question names appears in the shown code (or was defined in the same message).
+- Every number, ID or constant is named and explained (`ID_FILE_SAVE = 2001`, the Save command's ID), never a bare `2001`.
+- The rule the answer depends on (an order, a stop condition, a default) was stated in the explanation before the question.
 - The keywords that decide the answer are visible (`virtual`, `override`, `await`, `static`, `const`, `Field(gt=0)`, the `prefix=`…).
 - The object's real type, the input value or the state the question assumes is stated.
 - Nothing irrelevant: bodies are trimmed with `...`.
 
 ## 3. Designing wrong options
 
-Each wrong option should stand for **one concrete misconception**, so the chosen option tells you the cause.
+Each wrong option should stand for **one concrete misunderstanding**, so the chosen option tells Nyangi what to explain.
 
 Common misconceptions to draw from:
 
@@ -107,7 +112,7 @@ Common misconceptions to draw from:
 | ORM | `save` writes to the DB immediately (before commit) / a lazy-loaded property is already in memory |
 | Validation | type hints alone validate at runtime / the handler still runs after validation fails |
 | Events / callbacks | the handler runs at registration time / only one handler can receive an event |
-| MFC messages | messages missing from the map vanish (they fall through to default handling) / `SendMessage` and `PostMessage` are the same |
+| MFC messages | messages missing from the map vanish (they fall through to default handling) / when the view and the frame both map a command, both run / `SendMessage` and `PostMessage` are the same |
 | WPF MVVM | the ViewModel touches View controls directly / the screen updates without `INotifyPropertyChanged` |
 | React state | the value changes right after `setState` / children never re-render when the parent's state changes |
 | Exceptions | any exception kills the program / `finally` runs only when nothing was thrown |
@@ -117,25 +122,37 @@ Common misconceptions to draw from:
 - Accept synonyms and other phrasings ("validation" = "input check" = the locale's word for it).
 - Ignore case and underscore differences in function names. If the user names a similar but different function, ask what that function does before judging.
 - If the user describes the concept without the exact name, that is correct when the key point is there; give the exact name in the explanation.
-- Half the answer → partly correct → ask about the missing piece.
+- Half the answer → partly understood → fill in the missing piece (SKILL.md [6]).
 - Answers in a different language from the session (e.g. English terms in a Korean session) are fine.
 
-## 5. Wrong answer → diagnosis example
+## 5. Not understood → re-explanation example
 
 **Stage**: a FastAPI route receives `OrderService` and processes the order
-**Quiz**: "In `service: OrderService = Depends(get_order_service)`, who creates the `OrderService` object?"
+**Question**: "In `service: OrderService = Depends(get_order_service)`, who creates the `OrderService` object?"
 - A. The route function calls `OrderService()` itself
 - B. FastAPI calls `get_order_service` and passes in what it returns ← answer
 - C. Python creates it automatically from the type hint
 - D. It is created once at startup and stored in a global
 
-| User's answer | Diagnosis | Remedy |
+| Reply | What it shows | Response |
 |---|---|---|
-| A | Missing DI concept (thinks dependencies are created directly) | Offer the DI tutorial |
-| C | Misreads Python type hints (thinks hints create runtime behavior) | One diagnostic question → a short type-hint explanation if needed |
-| D | Missed detail (did not see that `get_order_service` runs per request) | Hint 1 → retry |
+| B with a sound reason | Understood | `✅` why + branches |
+| B, "just guessed" | Not understood yet | `🔄` re-explain the `Depends` request slip, easier check |
+| A | Thinks dependencies are created by hand | `🔄` re-explain: nobody in `create_order` calls `OrderService()`; the request slip; easier check. Still lost → DI tutorial |
+| C | Thinks type hints do something at runtime | `🔄` re-explain: the hint is a label, `= Depends(...)` is what acts; easier check on "which part of this line makes the object" |
+| D | Missed that it runs per request | `✅`/`🔄` one line on when `get_order_service` runs, then branches |
 
-## 6. Sample level tests per stack
+The re-explanation names the misunderstanding kindly ("it looks like the type hint seemed to create it"), explains from another side, and the easier check uses a new small case, never the same question again.
+
+## 6. Branches
+
+After an understood reply, offer 2–4 places to go. Good branch candidates come from recon:
+- **Deeper**: a mechanism the stage used but did not open ("how `lru_cache` keeps one repository", "what `Field(gt=0)` turns into").
+- **Sideways**: who calls this, where a value comes from, what happens on failure, a related setting.
+- **Next**: the next stage, always present.
+Name them concretely ("what happens when the coupon is missing"), not generically ("more details").
+
+## 7. Sample level tests per stack
 
 Draw level tests from concepts the target code **actually uses**. These show the shape only. Ask them **one per message**, each with a real snippet from the target that shows the concept (e.g. the actual `virtual` declaration and its `override`), and vary answer positions.
 
@@ -164,10 +181,11 @@ Draw level tests from concepts the target code **actually uses**. These show the
 - Q2 What does a coroutine `suspend` function do at a suspension point?
 - Q3 Where does a request DTO get validated with `@Valid`?
 
-## 7. Boss question templates
+## 8. Finale templates
 
-- **Rebuild the flow**: "List the functions the parcel passes from entry to exit, in order (file names are a bonus)."
+- **Explain it back**: "Explain to Nyangi how the order slip gets from the request to the receipt." Show the stage names as anchors. Respond with what they got right and the 1–3 gaps, each with its code line.
+- **Rebuild the flow**: "List the functions the parcel passes from entry to exit, in order." (show the candidate function names on screen)
 - **Change scenario**: "To add a `memo` field to orders, which files must change? (choose all)"
 - **Failure trace**: "If the coupon store is down, what response does the user get, and where is that decided?"
-- **Be the reviewer** (mode B): "If you left only one comment on this PR, which line and what would you say?" Passing needs a reason (which input causes which problem). A different but sound point than yours also passes.
+- **Be the reviewer** (mode B): "If you left only one comment on this PR, which line and what would you say?" A good answer gives a reason (which input causes which problem); a different but sound point than yours counts too.
 - **Answer your own question** (mode C and the sub-quest goal): "Now answer your original question 「…」 yourself!"
