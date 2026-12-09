@@ -490,7 +490,7 @@ notes: lru_cache 서브 퀘스트 클리어 — 메모리 저장소를 앱 전�
 next_quests: GET /orders/{id} 조회 흐름, 쿠폰 조회 흐름
 ```
 
-📁 작업 폴더에 `review-nyangi-save.md`로도 저장했다냥. 레포 안이라 커밋에 섞이지 않게 `.gitignore`에 넣어둘까냥? 푹 쉬어라냥 🐾
+📁 퀘스트 파일 `.review-nyangi/quests/order-api.md`에 진행 상황이 다 들어 있다냥(정답지도 들어 있으니 미리 열어보면 스포일러다냥). 레포 안이라 커밋에 섞이지 않게 `.review-nyangi/`를 `.gitignore`에 넣어둘까냥? 푹 쉬어라냥 🐾
 ````
 
 ## 8. 이어하기

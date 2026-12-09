@@ -73,13 +73,14 @@ The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for 
 |---|---|---|
 | 🗺️ | **Data-flow stages** | The code is split along the path the data travels (entry → validation → logic → storage → response), not file by file. A 📦 "parcel" shows where the data is at every stage. |
 | 🧶 | **Real code + everyday analogy** | Each stage shows a real excerpt with `path:lines`, an analogy from one consistent "world", and a line-by-line mapping between the two. For non-code topics, the excerpt is **key evidence** with its page, section or source. |
-| ❓ | **Quiz gate** | One question at a time, always with the code (or evidence) it is about shown right in the question. Multiple choice, short answer, prediction, ordering, fill-in; in Claude Code you pick A–D from a selection list. The answer is never in the same message, and meaning is judged, not wording. |
+| ❓ | **Quiz gate** | One question at a time, and each one is self-contained: the minimal structure needed to answer (class lines, signatures, the call) is right in the question, so you never answer about code you cannot see. Concepts the question needs are taught first. Multiple choice, short answer, prediction, ordering, fill-in; in Claude Code you pick A–D from a selection list. The answer is never in the same message, and meaning is judged, not wording. |
 | 🎯 | **Level test** | 2–3 questions drawn from concepts the code actually uses set the level (🐣 / 🐱 / 🐯), which adapts as you go. |
 | 🔎 | **Diagnosis before hints** | A wrong answer is classified: missed detail, lost the thread, missing prerequisite, or can't tell yet. Each gets a different remedy. |
 | 🎓 | **Prerequisite tutorials** | 1–3 steps with a minimal example, then a bridge back to the repo. Always skippable. |
 | 🔀 | **Sub-quests** | Ask a question instead of answering, and it becomes a mini quest. The main quest waits and resumes afterwards. |
 | 🪜 | **No dead ends** | Hint ladder → after three misses, the answer plus an easier variant quiz you must pass. |
 | 👑 | **Boss + clear report** | A final quiz that ties the whole flow together, then a flow diagram, summary and review list. |
+| ⚙️ | **Written ahead, updated in the background** | The whole quest is written into a quest file up front, so a correct answer moves on instantly. Tutorials, sub-quests and re-leveling are written by a background subagent (in Claude Code) while the conversation keeps going. |
 | 💾 | **Save & resume** | A copy-pasteable save block (and a file when possible). Paste it later to continue, even in a new chat. |
 | 🌏 | **12 languages** | Country-specific cat speech, labels, commands, analogy worlds and technical-term conventions. |
 
@@ -249,6 +250,7 @@ review-nyangi/
 │   ├── SKILL.md               # core rules (language-neutral)
 │   └── references/
 │       ├── locales/           # ko en ja zh-CN zh-TW es fr de pt-BR vi id th + _fallback
+│       ├── quest-engine.md    # quest file, background quest writer, concurrency
 │       ├── knowledge-quests.md# mode D: any topic or document, evidence and sources
 │       ├── quiz-patterns.md   # quiz types, distractor design, sample level tests
 │       ├── prereq-tutorials.md# 18 prerequisite concepts with analogies and examples

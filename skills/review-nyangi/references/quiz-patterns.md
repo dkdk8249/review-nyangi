@@ -9,6 +9,7 @@ Knowledge quests (mode D) use everything here plus the extra quiz types, level-t
 ## Contents
 1. Private notes before asking
 2. Quiz types
+2b. Self-contained questions: bad vs good
 3. Designing wrong options
 4. Judging short answers
 5. Wrong answer → diagnosis example
@@ -53,6 +54,43 @@ variant quiz (after 3 misses): same concept, two-option easier version
 - Questions answerable by common sense without reading the code
 - Options where two can be read as correct
 - Double negatives ("Which is not untrue?")
+
+## 2b. Self-contained questions: bad vs good
+
+**Bad** (names things the user cannot see):
+> In the base class, `OnPaint` calls `RenderDirect`. If the object is a `CPipeWnd`, which one runs?
+
+Nothing on screen says what `CPipeWnd` is, that it derives from the base, or that `RenderDirect` is `virtual`.
+
+**Good** (the minimal structure, not whole functions):
+```cpp
+// BaseWnd.h:12-18 (trimmed)
+class CBaseWnd {
+public:
+    void OnPaint();                          // paint event handler
+    virtual bool RenderDirect(CDC* pDC);     // ← virtual in the base
+};
+// BaseWnd.cpp:40-44 (trimmed)
+void CBaseWnd::OnPaint() { ... RenderDirect(&dc); ... }   // ← called from base-class code
+// PipeWnd.h:8-11 (trimmed)
+class CPipeWnd : public CBaseWnd {
+    bool RenderDirect(CDC* pDC) override;    // ← overridden in the derived class
+};
+// MainFrm.cpp:77
+m_pView = new CPipeWnd;                      // ← the object on screen is a CPipeWnd
+```
+> When `CBaseWnd::OnPaint()` runs for this window, which `RenderDirect` is executed?
+> A. `CBaseWnd::RenderDirect` · B. `CPipeWnd::RenderDirect` · C. both, base first · D. compile error
+
+Choice-UI `question` (in case the text above is hidden while the list is open):
+`CPipeWnd : public CBaseWnd · RenderDirect is virtual in CBaseWnd, overridden in CPipeWnd · CBaseWnd::OnPaint() calls RenderDirect() on a CPipeWnd object. Which RenderDirect runs?`
+Option descriptions stay empty.
+
+Checklist before sending any question:
+- Every class, function, field or file the question names appears in the shown code (or was defined in the same message).
+- The keywords that decide the answer are visible (`virtual`, `override`, `await`, `static`, `const`, `Field(gt=0)`, the `prefix=`…).
+- The object's real type, the input value or the state the question assumes is stated.
+- Nothing irrelevant: bodies are trimmed with `...`.
 
 ## 3. Designing wrong options
 

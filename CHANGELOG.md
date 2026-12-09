@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — 2026-12-09
+- **Quest engine**: the quest is written ahead into `.review-nyangi/quests/<slug>.md` (stages, self-contained quizzes, answer keys, misconceptions, hints, variants, boss). Correct answers move on instantly. A background **quest writer** subagent writes tutorials, extends keys, finishes sub-quests and re-levels upcoming stages while the guide keeps talking. See `references/quest-engine.md`.
+- **Self-contained questions**: every question shows the minimal structure needed to answer (class and inheritance lines, signatures, the call line); names in the question must be defined on screen. The choice-UI `question` repeats the essential structure in one or two lines, and option descriptions stay empty.
+- **Teach first, then test**: a quiz that needs a weak or unknown prerequisite is preceded by a short, skippable tutorial; level-test weak spots are taught just before the stage that needs them.
+- New "bad vs good" self-contained question example in `quiz-patterns.md`; eval graders check that question names are defined on screen.
+
 ## 1.3.0 — 2026-12-09
 - **One question per message**: level test, stage quizzes, boss, tutorial checks and diagnostic questions all come one at a time (`Q1/3`, `BOSS 2/3`).
 - **The code is in the question**: every question about code shows the exact lines it asks about (`path:lines`) inside the question; knowledge quests do the same with the evidence excerpt.
