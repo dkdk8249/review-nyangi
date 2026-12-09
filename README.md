@@ -16,14 +16,13 @@ It explains, shows the real code, asks you to think, and reads your answer to de
 </div>
 
 ```text
-> 🐾 Review-Nyangi has arrived-nya! Nyow let's explore `order-api`, meow~
+> 🐾 Review-Nyangi has arrived-nya! Let's tour `order-api` the way a team onboards a new colleague, meow~
 
-📍 Quest map 「The Journey of One Order Slip」
-1. The way in: routing and checking the slip
-2. Who does the work: dependency injection and the service
-3. Where the price is decided: subtotal and coupon
-4. Store and answer: repository and response
-Finale: The Great Slip Chase
+📍 Course map 「Onboarding: the Pizza Place order server」
+CH 1. Overview and structure map: what it does, how the layers connect
+CH 2+. Flows × 2–3: Nyangi recommends, you pick
+CH R. Common rules and your first task
+Finale: explain it back, apply it · You keep: structure map, glossary, first-task checklist
 
 ❓ Warm-up
 How familiar are you with Python and FastAPI-nya?
@@ -82,14 +81,16 @@ The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for 
 | 🎓 | **Prerequisite tutorials** | 1–3 steps with a minimal example, then a bridge back to the repo. Always skippable. |
 | 🔀 | **Sub-quests** | Ask your own question at any point and it becomes a mini quest. The main quest waits and resumes afterwards. |
 | 👑 | **Finale + clear report** | You explain the whole flow to Nyangi in your own words and it fills the gaps; then 2–3 new situations (the same pattern elsewhere, a failure, a change request) to apply it; then a flow diagram, summary and review list. |
+| 🏫 | **Onboarding course for a whole repo** | Overview and structure map → main flows you pick from Nyangi's recommendations → house rules and your first task → finale. Chapter recaps with automatic saves, and an onboarding pack to keep or share with the team: structure map, glossary, first-task checklist. |
 | 📍 | **Easy-to-read messages** | Every message is made of labeled blocks, each with one emoji: 📍 status, 🐾 Nyangi's talk, ✅/🔄 response, 📖 explanation, ❓ thinking question, 🧭 where to next. Everything you need is in the message; you never have to open files or search. |
 | ⚙️ | **Written ahead, updated in the background** | The whole quest is written into a quest file up front, so the conversation never waits. Side paths, tutorials, sub-quests and re-leveling are written by a background subagent (in Claude Code) while you keep talking. |
 | 💾 | **Save & resume** | A copy-pasteable save block (and a file when possible). Paste it later to continue, even in a new chat. |
 | 🌏 | **12 languages** | Country-specific cat speech, labels, commands, analogy worlds and technical-term conventions. |
 
-Four modes:
+Modes:
 
-- **Repo quest**: "How does this project work?"
+- **Onboarding course** (a whole repo): "How does this project work?" Like a team onboarding a new colleague: overview and structure map first, then the main flows one by one (Nyangi recommends, you pick), then the house rules and your first task. Each chapter ends with a recap and an automatic save, and you keep an onboarding pack: structure map, glossary and first-task checklist
+- **Flow quest**: one feature of a repo ("how does the calculate button work?"), traced in data-flow order
 - **Change quest**: a PR, diff, branch or commit, starting with a "why was this changed?" briefing
 - **Question quest**: "Where is the discount calculated?", where your question is the finale and you answer it yourself at the end
 - **Knowledge quest**: any topic or document (a textbook chapter, standard, paper, manual, lecture notes). Stages follow how the idea flows, one real case travels through them (a water droplet through a treatment plant), and every claim points to your material or a cited source, or is labeled as general knowledge
@@ -159,6 +160,10 @@ Or both at once from inside a session (Claude Code v2.1.275 or later):
 
 **Update now, by hand**: `/plugin` → **Installed** → review-nyangi → **Update now** (or **Marketplaces** → review-nyangi → **Update marketplace**), or `claude plugin update review-nyangi@review-nyangi` in the shell, then `/reload-plugins`. Note that `/reload-plugins` on its own only reloads the copy already on disk; it does not download anything. `claude plugin list` shows the installed version (the commit it came from). If your machine has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` so installs and updates from inside a session use HTTPS.
 
+**Which version am I running?** The first message ends its recon line with the version (`v1.7.0`). If you still see the old layout (`🔍 Key code`, `💡 Analogy ↔ code`, `Quiz`), you are on an old copy:
+- run `claude plugin list` and update as above;
+- check for an old manual copy in `~/.claude/skills/review-nyangi` or your project's `.claude/skills/review-nyangi`. A manual copy does not update with the plugin and can be picked instead of it; delete it (or replace it with the new folder) and start a new session.
+
 ### 3. Claude Code, manual copy
 
 ```bash
@@ -177,7 +182,8 @@ Start `claude`, then describe what you want to understand, or type `/review-nyan
 
 | Mode | Say something like |
 |---|---|
-| Repo quest | "리뷰냥이 ㄱㄱ, 이 프로젝트 어떻게 돌아가는지 알려줘" · "Review-Nyangi, how does this repo work?" · "レビューにゃんこ、このプロジェクトの流れを教えて" |
+| Onboarding course | "리뷰냥이 ㄱㄱ, 이 프로젝트 온보딩해 줘" · "Review-Nyangi, onboard me onto this repo" · "レビューにゃんこ、このプロジェクトの流れを教えて" |
+| Flow quest | "계산 버튼 누르면 결과 나오기까지 흐름 파악하고 싶어" · "walk me through how checkout works" |
 | Change quest | "이 PR 뭐가 바뀐 건지 리뷰냥이로 파악하고 싶어 (#123)" · "walk me through this diff step by step" |
 | Question quest | "주문 할인은 어디서 계산돼? 같이 따라가 보자" · "where is auth checked? walk me to it instead of just telling me" |
 | Knowledge quest | "리뷰냥이, 이 정수처리 노트로 퀘스트 하자" (attach the file) · "Review-Nyangi, teach me Bayes' theorem as a quest" · "レビューにゃんこ、この論文をクエストで教えて" |
@@ -255,6 +261,7 @@ review-nyangi/
 │   ├── SKILL.md               # core rules (language-neutral)
 │   └── references/
 │       ├── locales/           # ko en ja zh-CN zh-TW es fr de pt-BR vi id th + _fallback
+│       ├── onboarding.md      # mode A: onboarding course for a whole repo, onboarding pack
 │       ├── quest-engine.md    # quest file, background quest writer, concurrency
 │       ├── knowledge-quests.md# mode D: any topic or document, evidence and sources
 │       ├── quiz-patterns.md   # thinking questions, re-explanations, branches, level tests

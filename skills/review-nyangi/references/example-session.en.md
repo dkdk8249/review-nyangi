@@ -1,6 +1,6 @@
 # Example session (English, `en`): key moments
 
-The same `order-api` exploration as `example-session.ko.md`, showing the moments where the conversation matters most, plus a language switch. Labels and cat speech follow `locales/en.md`. `🧑` is the user, `🐱` one Review-Nyangi message.
+The same `order-api` onboarding course as `example-session.ko.md` (a whole repo, so: overview and structure map → flows the user picks → common rules and the first task → finale), showing the moments where the conversation matters most, plus a language switch. Labels and cat speech follow `locales/en.md`. `🧑` is the user, `🐱` one Review-Nyangi message.
 
 What to notice:
 - The goal is understanding, not a score. Nyangi explains, asks one thinking question, and reads the reply: understood → branches; not yet → an easier, more detailed explanation and a new small check.
@@ -9,8 +9,8 @@ What to notice:
 - Each 🐱 message is the turn's final reply, so nothing can be collapsed away. Only with a verbatim message tool (`SendUserMessage`) are the blocks sent first and the prompt then shown as a pick list (`AskUserQuestion`).
 
 ## Contents
-1. First message: map + warm-up
-2. A stage: explanation first, thinking question last
+1. First message: course map + warm-up
+2. A flow chapter stage: explanation first, thinking question last
 3. Not landed yet → easier explanation → new check
 4. Understood → branches
 5. The user's own question → sub-quest
@@ -20,7 +20,7 @@ What to notice:
 
 ---
 
-## 1. First message: map + warm-up
+## 1. First message: course map + warm-up
 
 🧑 hey review-nyangi, help me understand how order-api works
 
@@ -28,13 +28,12 @@ What to notice:
 ````
 > 🐾 Review-Nyangi has arrived-nya! Nyow let's explore `order-api`, meow~
 
-📍 Quest map 「The Journey of One Order Slip」
-Recon: Python · FastAPI · Pydantic v2 · entry point `app/main.py` · World: the Pizza Place (an order slip comes in at the counter, gets checked, priced and stored, and leaves as a receipt)
-1. The way in: routing and checking the slip
-2. Who does the work: dependency injection and the service
-3. Where the price is decided: subtotal and coupon
-4. Store and answer: repository and response
-Finale: The Great Slip Chase · Next quest candidates: order lookup, coupon lookup
+📍 Course map 「Onboarding: the Pizza Place order server」
+Recon: Python · FastAPI · Pydantic v2 · 6 parts (routers, services, repositories, schemas, models, deps) · an API that takes orders from café apps, prices them and stores them · World: the Pizza Place · v1.7.0
+CH 1. Overview and structure map: what the server does, how its layers split and connect
+CH 2+. Flows × 2–3: Nyangi recommends candidates after CH 1, you pick
+CH R. Common rules and your first task: the house rules, where to start a change
+Finale: explain it back, apply it · You keep: structure map, glossary, first-task checklist
 Commands: `next` · `easier` · `deeper` · `hint` · `map` · `save` · `level up/down` · `lang <code>` · `cat full/light/off` · ask me anything anytime-nya
 
 ❓ Warm-up
@@ -44,17 +43,26 @@ How familiar are you with Python and FastAPI-nya? A number or your own words bot
 
 Then the level test, one question at a time with its code (`Q1/3` about router → service → repository, `Q2/3` about `await`, `Q3/3` about Pydantic models), each answered in one line.
 
-## 2. A stage: explanation first, thinking question last
+**Chapter 1** has two stages: *What this server does* (the three jobs, the words subtotal / discount / total, the two routers in `app/main.py`) and *The structure map* (a mermaid diagram routers → services → repositories, a "where things live" table, the import lines that prove the arrows point one way, and a question like "a new loyalty discount: which layer should compute it?"). The chapter clear recaps it in three lines, saves automatically, updates the onboarding pack, and offers the flows:
 
-(Warm-up: "a little"; level test Q1 ✓, Q2 ✓, Q3 `?` → House Cat.)
+````
+🧭 Pick the next flow
+1. Place an order · `POST /orders` → routers → deps → services → repositories · recommended: the server's core job, and it crosses every layer
+2. Look up an order · `GET /orders/{order_id}` → routers → repositories · short and light
+3. Look up a coupon · `GET /coupons/{code}` → routers → repositories · calls the repository directly, without `Depends`
+4. Common rules and your first task
+````
+
+## 2. A flow chapter stage: explanation first, thinking question last
+
+(The user picked 1. Warm-up was "a little"; level test Q1 ✓, Q2 ✓, Q3 `?` → House Cat.)
 
 🐱
 ````
-📍 Level test · Q1 ✓ · Q2 ✓ · Q3 ? → level: House Cat
-> 🐾 Q3 (request checks) is exactly what STAGE 1 covers, so off we go-meow~
+> 🐾 Placing an order it is-nya! On the structure map this flow starts at the routers and walks through deps, services and repositories, meow~
 
-📍 STAGE 1/4 · The way in
-Progress 1 ▶ · 2 · 3 · 4 · Finale · Parcel: the customer's `POST /orders` JSON slip
+📍 CH 2 · Flow: Place an order · STAGE 1/4 · The way in
+Progress CH 1 ✓ · CH 2 [1 ▶ · 2 · 3 · 4] · CH R · Finale · Parcel: the customer's `POST /orders` JSON slip
 
 📖 Explanation
 Two things happen before anyone touches the order-nya. First, the request is sent to the right counter: FastAPI looks at the path (`/orders`) and the method (`POST`) and picks the function that handles it. That is routing. Second, the slip is checked **before** that function runs. When a parameter is typed as a Pydantic model, like `req: OrderCreate`, FastAPI first tries to build that model from the incoming JSON. If a rule fails, it answers 422 right away and never calls the function. At the Pizza Place, a sign at the door points to the counter, and an inspector cat checks the slip against a checklist before the counter cat ever sees it-nya.
@@ -155,7 +163,7 @@ B. No, it is sent back with 422 at the door
 3. Next: STAGE 2 · Who does the work
 ````
 
-Picking 1 or 2 opens a short side path (`📍 STAGE 1 · side path: …`, an explanation with its code, then the branches again). Side paths do not change the stage count.
+Picking 1 or 2 opens a short side path (`📍 CH 2 · STAGE 1 · side path: …`, an explanation with its code, then the branches again). Side paths do not change the stage count.
 
 ## 5. The user's own question → sub-quest
 
@@ -235,39 +243,45 @@ D. サーバーが落ちる
 lang: en
 cat: full
 mode: A
+course: onboarding
 target: order-api (local repo)
 base: 3ca606b
 world: The Pizza Place
-parcel: POST /orders slip (JSON → OrderCreate → Order → OrderOut)
 level: 2
 weak: pydantic-validation(stage 1)
+chapters:
+  [x] CH1 Overview and structure map | routers → services → repositories; pricing rules live in services
+  [>] CH2 Flow: Place an order | stage 2/4
+  [ ] CH? flow candidates: Look up an order, Look up a coupon
+  [ ] CHR Common rules and your first task
+  [ ] FINALE
+pack: .review-nyangi/onboarding/order-api/ (map, glossary, first-task)
+parcel: POST /orders slip (JSON → OrderCreate → Order → OrderOut)
 stages:
   [x] 1 The way in | app/main.py, app/routers/orders.py, app/schemas.py | the check runs at the door; bad body → 422
   [>] 2 Who does the work | app/deps.py | question asked
   [ ] 3 Where the price is decided | app/services/order_service.py
   [ ] 4 Store and answer | app/repositories/order_repo.py, app/routers/orders.py
-  [ ] FINALE The Great Slip Chase
 revisited: 1
 sub: "Why is lru_cache there?" | paused_at: 2 | [>] S1 | [ ] GOAL
 notes: -
-next_quests: order lookup flow, coupon lookup flow
+next_quests: -
 ```
 ````
 
 ## 8. Finale: explain it back
 
-(After STAGE 4, the user picks the finale from the branches.)
+(After CH 2 and the rules chapter, the user picks the finale from the chapter-clear branches.)
 
 🐱
 ````
-> 🐾 All four stages done-nya! Your turn to be the guide-meow.
+> 🐾 Course done-nya! Your turn to be the guide-meow.
 
 📍 FINALE 1/3 · Explain it back
-Progress 1 ✓ · 2 ✓ · 3 ✓ · 4 ✓ · Finale ▶
+Progress CH 1 ✓ · CH 2 ✓ · CH R ✓ · Finale ▶
 
 ❓ Think about it
-Explain to Nyangi how one order slip gets from `POST /orders` to the 201 receipt, in your own words. These can be your stepping stones:
-The way in → Who does the work → Where the price is decided → Store and answer
+Explain to Nyangi how this server is split into layers, and how one order slip travels through them from `POST /orders` to the 201 receipt, in your own words. Stepping stones: routers · deps · services · repositories · schemas · models
 ````
 
-The reply gets `✅` for what is right (tied to stages) and `📖` for the 1–3 missing pieces, each with its line of code. Then two apply questions (`FINALE 2/3`, `3/3`) with no explanation up front, and the clear report.
+The reply gets `✅` for what is right (tied to stages) and `📖` for the 1–3 missing pieces, each with its line of code. Then two apply questions (`FINALE 2/3`, `3/3`) with no explanation up front, the clear report, and the onboarding pack (`map.md`, `glossary.md`, `first-task.md`), with a one-line offer to copy it into the repo's `docs/onboarding/` for the team.

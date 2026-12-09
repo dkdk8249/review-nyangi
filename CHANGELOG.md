@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0 — 2026-12-09
+- **Whole repo = onboarding course**: a request to understand a whole repository now runs like a team onboarding a new colleague: CH 1 overview and structure map (what it does, domain terms, modules and dependency arrows, where things live) → flow chapters the user picks from Nyangi's recommendations (trigger, modules, reason; recommended first) → CH R common rules and the first task → finale (explain the whole system back, apply it). A single feature, snippet or a few files stays a flow quest. New reference `onboarding.md`.
+- **Chapter clear**: every chapter ends with a three-line recap, an automatic save and the next choices.
+- **Onboarding pack**: structure map (`map.md`), glossary (`glossary.md`) and first-task checklist (`first-task.md`), filled in as the course goes (in `.review-nyangi/onboarding/<repo>/` with file tools, printed in the clear report otherwise), with an offer to copy them to `docs/onboarding/` for the team.
+- **Explanation leads, code follows**: 2–3 short excerpts per stage (4–8 lines at levels 1–2), each introduced and explained in words; no walls of marked-up code, no separate analogy ↔ code list.
+- **Meaning, not mechanical tracing**: thinking questions ask why, which part is responsible, and what would happen; never computing values by following indices through sample data (`quiz-patterns.md` §2c).
+- **Version tag**: the first message shows `v1.7.0` at the end of the recon line, so a stale install is easy to spot. README explains how to check the installed version and that an old manual copy in `~/.claude/skills/` does not update and can be picked instead of the plugin.
+- Locales gained course labels; quest engine gained chapters and writer tasks W7 (flow chapter) and W8 (pack); examples, demos, READMEs updated; new evals `ko-onboarding-first-turn` and `ko-onboarding-pick-flow`; the Japanese repo eval is now an onboarding first turn.
+
 ## 1.6.0 — 2026-12-09
 - **Talk it through, not a quiz**: the goal is understanding the code with Nyangi. Each stage explains, walks the real code and ends with one *thinking question*; the reply is read for understanding, never scored.
 - **Explained again, more simply**: when a reply shows something did not land, there is no hint ladder and no retrying the same question. Nyangi names the mix-up, explains again in smaller steps from another side, and checks with a new, easier case. If that still does not land, it looks for the cause (missing prerequisite → tutorial, lost thread → recap).

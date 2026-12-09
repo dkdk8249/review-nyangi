@@ -10,6 +10,7 @@ Knowledge quests (mode D) use everything here plus the extra question types, lev
 1. Private notes before asking
 2. Question types
 2b. Self-contained questions: bad vs good
+2c. Meaning, not mechanical tracing: bad vs good
 3. Designing wrong options
 4. Judging short answers
 5. Not understood → re-explanation example
@@ -96,6 +97,28 @@ Checklist before sending any question:
 - The keywords that decide the answer are visible (`virtual`, `override`, `await`, `static`, `const`, `Field(gt=0)`, the `prefix=`…).
 - The object's real type, the input value or the state the question assumes is stated.
 - Nothing irrelevant: bodies are trimmed with `...`.
+
+## 2c. Meaning, not mechanical tracing: bad vs good
+
+A question that can be answered by following numbers through sample data (indices into arrays, offsets, loop counters) checks whether the user can do bookkeeping, not whether they understand the code. Someone can get it right and still not know why the code exists, or get it wrong from one misread digit while understanding everything. Ask about what the code means instead.
+
+**Bad**: a stage dumps four marked-up excerpts about generating a surface through an external program, then asks:
+```cpp
+// what Z values go into p[0], p[1], p[2] for triangle 0?
+TRIANGLE t = geo->m_tris[i];
+long idx[] = {t.v1, t.v2, t.v3};
+POINT3 v = geo->m_pts[idx[j]];
+m_pts  [0] (0,0,5.0) [1] (10,0,6.0) [2] (10,10,7.0) [3] (0,10,8.0)
+m_tris [0] v1=3, v2=0, v3=2
+```
+Getting `8.0, 5.0, 7.0` takes three lookups and no understanding of triangulation, the external process or why triangles hold indices.
+
+**Good** (after an explanation that a triangle stores three point **numbers**, not three coordinates, and why):
+- "Triangles keep `v1, v2, v3` as numbers that point into `m_pts` instead of copying the coordinates. What does that buy when the user drags one survey point to a new height?" (A. every triangle using that point follows automatically ← answer; B. nothing, the triangles must be rebuilt by hand; C. only the first triangle changes; D. the file must be reloaded)
+- "The app waits for the external program to finish before reading its output files. What would the user see if it did not wait?"
+- "Why does the app hand the work to a separate program instead of calling a function?" (short answer, judged for the idea: the algorithm lives in a separate tool, isolation, reuse)
+
+A prediction question is fine when the prediction is about behavior the explanation taught ("if this check fails, does the function run?"), not about arithmetic on sample data.
 
 ## 3. Designing wrong options
 

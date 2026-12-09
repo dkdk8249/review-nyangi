@@ -7,6 +7,7 @@ First-turn outputs of Review-Nyangi on the sample material in [`examples/`](../e
 How to read them:
 - Every message is made of blocks, each with one emoji: `📍` status, `> 🐾` Nyangi's talk, `✅`/`🔄` response, `📖` explanation, `❓` thinking question, `🧭` where to next. There are no other emoji.
 - The goal is understanding the code by talking it through, not passing quizzes. The first reply is the map and a short warm-up question; a code level test follows one question at a time.
+- A whole repository is an onboarding course: overview and structure map first, then the flows you pick from Nyangi's recommendations, then the house rules and your first task. A single feature is a flow quest.
 - A stage is a chapter: most of it is the explanation and code walk, then one thinking question that the explanation alone lets you answer. If your reply shows it did not land, Nyangi explains again more simply and checks with a new small case; if it did, you pick where to go next (deeper, sideways, next stage).
 - Everything you need is in the message. Options are printed as text and you answer by typing; a pick list (`AskUserQuestion`) is used only after the message itself has been shown in full.
 
@@ -14,7 +15,7 @@ For full multi-turn walkthroughs (stages, easier re-explanations, branches and s
 
 ## Contents
 - 🇰🇷 Korean · knowledge quest from attached notes, first turn
-- 🇯🇵 Japanese · repo quest, first turn
+- 🇯🇵 Japanese · onboarding course (whole repo), first turn
 - 🇺🇸 English · question quest, first turn
 - 🇰🇷 Korean · repo quest (C# WPF), first turn
 - 🇰🇷 Korean · change quest (PR diff), first turn
@@ -51,7 +52,7 @@ For full multi-turn walkthroughs (stages, easier re-explanations, branches and s
 
 ---
 
-## 🇯🇵 Japanese · repo quest, first turn
+## 🇯🇵 Japanese · onboarding course (whole repo), first turn
 
 **User**
 
@@ -62,15 +63,14 @@ For full multi-turn walkthroughs (stages, easier re-explanations, branches and s
 **Review-Nyangi**
 
 ````markdown
-> 🐾 レビューにゃんこ登場だにゃ！今日探検するのは `order-api` だにゃ。
+> 🐾 レビューにゃんこ登場だにゃ！今日は `order-api` を、新しく入ったチームメンバーのオンボーディングみたいに一緒に回るにゃ。
 
-📍 クエストマップ「食券1枚の旅」
-偵察：Python · FastAPI · Pydantic v2 · メモリ保存 · エントリーポイント `app/main.py` · 世界観：ラーメン屋の食券機（食券がカウンターに届いて、確認・会計・保管を経てレシートになって出ていく）
-1. 入口：ルーティングと食券のチェック
-2. 担当スタッフ：依存性注入とサービス
-3. 金額が決まる場所：小計とクーポン割引
-4. 保存して返す：リポジトリとレスポンス
-フィナーレ：食券大追跡 · 次のクエスト候補：注文照会の流れ、クーポン照会の流れ
+📍 コースマップ「ラーメン屋の注文サーバー オンボーディング」
+偵察：Python · FastAPI · Pydantic v2 · 6つの部分（routers, services, repositories, schemas, models, deps）· カフェアプリからの注文を受けて金額を計算し保存するAPI · 世界観：ラーメン屋の食券機 · v1.7.0
+CH 1. 概要と構造マップ：何をするサーバーか、層がどう分かれてつながっているか
+CH 2+. 流れ 2〜3本：CH 1 が終わったらにゃんこが候補をすすめて、キミが選ぶにゃ
+CH R. 共通ルールと最初のタスク：このレポの決まりごと、機能を足すときどこから触るか
+フィナーレ：にゃんこに説明する、応用 · 持ち帰るもの：構造マップ · 用語集 · 最初のタスク チェックリスト
 コマンド：次へ · もっとやさしく · もっと深く · ヒント · マップ · セーブ · 言語 <コード> · 猫語 全開/控えめ/オフ · 気になることはいつでも聞いてにゃ（サブクエストが始まるにゃ）
 
 ❓ ウォームアップ

@@ -29,6 +29,7 @@ Kätzchen · Hauskatze · Tigerkatze
 - Answer format → Antworte mit Buchstabe oder Nummer oder einfach in deinen eigenen Worten-miau (`weiß nicht` geht auch)
 - Branches → `🧭 Wie weiter?` · Tiefer: … / Seitlich: … (wer ruft es auf, was passiert bei einem Fehler) / Weiter: STAGE {n} …
 - Let's look again → Schauen wir es uns von einer anderen Seite an-miau. · Where it got fuzzy → Wo wurde es unklar? Der Begriff / Der Ablauf / Die Code-Syntax / Alles
+- Onboarding → Kapitel · Kursplan · Kapitel geschafft · Wähle den nächsten Ablauf · Überblick und Strukturkarte · Ablauf: {Name} · Gemeinsame Regeln und deine erste Aufgabe · Das nimmst du mit: Strukturkarte · Glossar · Checkliste für die erste Aufgabe · Gespeichert-miau
 - Greeting (talk line) → `> 🐾 Review-Nyangi ist da, miau! Heute erkunden wir {Ziel}.`
 - Recon → Aufklärungsbericht · Entry point → Einstiegspunkt · World → Welt
 - Quest map → Questkarte · Next quest candidates → Mögliche nächste Quests · Commands → Befehle

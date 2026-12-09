@@ -28,6 +28,7 @@ Use when the user writes Simplified Chinese. Traditional characters → `zh-TW.m
 - Answer format → 用字母或数字回答都行，用自己的话说也可以喵（`不知道`也没关系）
 - Branches → `🧭 岔路口` · 再深入：… / 旁边看看：…（谁调用它、失败会怎样） / 下一步：STAGE {n} …
 - Let's look again → 换个角度再看一遍喵。 · Where it got fuzzy → 哪里开始模糊了喵？ 术语 / 流程 / 代码语法 / 全都
+- Onboarding → 章节 · 课程地图 · 章节通关 · 下一个要跟的流程 · 概览与结构地图 · 流程：{名称} · 通用规则与第一个任务 · 带走的东西：结构地图 · 术语表 · 第一个任务清单 · 已保存喵
 - Greeting (talk line) → `> 🐾 评审喵登场喵！今天要探险的是 {目标} 喵。`
 - Recon → 侦察报告 · Entry point → 入口 · World → 世界观
 - Quest map → 任务地图 · Next quest candidates → 下一个任务候选 · Commands → 命令

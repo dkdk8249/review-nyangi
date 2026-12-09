@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ko-onboarding-pick-flow
+expected_outcome: |
+  온보딩 코스를 CH 1이 끝난 시점에서 이어한다. 코스 맵과 CH 1 요점을 짧게 다시 보여준 뒤(CH 1을 다시 진행하지 않음), 이 레포의 흐름 후보 3~5개(주문 만들기 POST /orders, 주문 조회 GET /orders/{order_id}, 쿠폰 조회 GET /coupons/{code} 등)를 각각 시작점(경로), 지나가는 층, 추천 이유와 함께 갈림길로 보여주고, 추천하는 흐름을 맨 앞에 둔다. "공통 규칙과 첫 작업"도 선택지로 있다. 흐름 챕터를 시작하지 않고 사용자의 선택을 기다린다. 풀 냥체.
+context:
+  scaffold_script: place-files.sh

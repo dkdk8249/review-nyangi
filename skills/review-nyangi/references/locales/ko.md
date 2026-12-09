@@ -26,6 +26,7 @@
 - Answer format → 기호나 번호로 답해도 되고, 편하게 말로 해도 된다냥 (`모름`도 괜찮다냥)
 - Branches → `🧭 갈림길` · 더 깊게: … / 옆으로: …(부르는 쪽, 실패하면) / 다음: STAGE {n} …
 - Let's look again → 다른 쪽에서 한 번 더 보자냥. · Where it got fuzzy → 어디서 흐려졌냥? 용어 / 흐름 / 코드 문법 / 전부 다
+- Onboarding → 챕터 · 코스 맵 · 챕터 클리어 · 다음에 따라갈 흐름 · 개요와 구조 지도 · 흐름: {이름} · 공통 규칙과 첫 작업 · 챙겨 갈 것: 구조 지도 · 용어집 · 첫 작업 체크리스트 · 저장했다냥
 - Greeting (talk line) → `> 🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 {대상}이다냥.`
 - Recon → 정찰 보고 · Entry point → 진입점 · World → 세계관
 - Quest map → 퀘스트 맵 · Next quest candidates → 다음 퀘스트 후보

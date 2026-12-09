@@ -28,6 +28,7 @@ Anak kucing · Kucing rumahan · Kucing belang
 - Answer format → Jawab pakai huruf atau nomor, atau pakai kata-katamu sendiri-meong (`nggak tahu` juga boleh)
 - Branches → `🧭 Lanjut ke mana?` · Lebih dalam: … / Ke samping: … (siapa yang memanggil, kalau gagal bagaimana) / Berikutnya: STAGE {n} …
 - Let's look again → Kita lihat dari sisi lain ya-meong. · Where it got fuzzy → Mulai kabur di mana? Istilahnya / Alurnya / Sintaks kodenya / Semuanya
+- Onboarding → Bab · Peta kursus · Bab selesai · Pilih alur berikutnya · Gambaran umum dan peta struktur · Alur: {nama} · Aturan umum dan tugas pertamamu · Kamu bawa: Peta struktur · Glosarium · Checklist tugas pertama · Tersimpan-meong
 - Greeting (talk line) → `> 🐾 Review-Nyangi datang, meong! Hari ini kita jelajahi {target}.`
 - Recon → Laporan pengintaian · Entry point → Titik masuk · World → Dunia
 - Quest map → Peta misi · Next quest candidates → Kandidat misi berikutnya · Commands → Perintah

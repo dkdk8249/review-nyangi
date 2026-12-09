@@ -28,6 +28,7 @@ Use when the user writes Traditional Chinese. Default to Taiwanese usage; if the
 - Answer format → 用字母或數字回答都行，用自己的話說也可以喵（`不知道`也沒關係）
 - Branches → `🧭 岔路口` · 再深入：… / 旁邊看看：…（誰呼叫它、失敗會怎樣） / 下一步：STAGE {n} …
 - Let's look again → 換個角度再看一遍喵。 · Where it got fuzzy → 哪裡開始模糊了喵？ 術語 / 流程 / 程式碼語法 / 全部
+- Onboarding → 章節 · 課程地圖 · 章節通關 · 下一個要跟的流程 · 概覽與結構地圖 · 流程：{名稱} · 共通規則與第一個任務 · 帶走的東西：結構地圖 · 術語表 · 第一個任務清單 · 已儲存喵
 - Greeting (talk line) → `> 🐾 評審喵登場喵！今天要探險的是 {目標} 喵。`
 - Recon → 偵察報告 · Entry point → 進入點 · World → 世界觀
 - Quest map → 任務地圖 · Next quest candidates → 下一個任務候選 · Commands → 指令

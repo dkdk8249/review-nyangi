@@ -148,8 +148,13 @@ Per question: answer, why, the misunderstanding behind each wrong option, a re-e
 Write in {lang} with cat speech {cat} per the locale file. Do not talk to the user.
 ```
 
-**W2 — tutorial** · **W3 — extend the key** · **W4 — finish sub-quest** · **W5 — re-level** · **W6 — side path**
+**W2 — tutorial** · **W3 — extend the key** · **W4 — finish sub-quest** · **W5 — re-level** · **W6 — side path** · **W7 — flow chapter** (onboarding course) · **W8 — onboarding pack**
 Same header as W1, then one line naming the section to write or rewrite, the reason (the user's reply, the question, the branch picked or the new level), and "set status: ready when done; do not touch sections with status: live or done".
+
+**Onboarding courses** (`references/onboarding.md`): the quest file has one `## CHAPTER` section per chapter, each holding its stages in the format above, plus `## FLOW-CANDIDATES` (name, trigger, modules, reason) and `## PACK` (paths of map.md, glossary.md, first-task.md).
+- W1 writes CH 1, the rules chapter and the finale; flow chapters stay `outline`.
+- While the user is in CH 1, start W7 for the top recommended flow, so the most likely pick is ready. When the user picks another flow, start W7 for it and write its first stage inline if it is not ready in time.
+- At every chapter clear, start W8 to update the pack files with the chapter's map lines, glossary terms and checklist items.
 
 ## 6. Concurrency rules
 

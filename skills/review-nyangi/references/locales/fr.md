@@ -29,6 +29,7 @@ Chaton · Chat d'appartement · Chat tigré
 - Answer format → Réponds par la lettre ou le numéro, ou avec tes propres mots-miaou (`je sais pas` marche aussi)
 - Branches → `🧭 Par où continuer ?` · Plus loin : … / À côté : … (qui l'appelle, que se passe-t-il en cas d'échec) / Suivant : STAGE {n} …
 - Let's look again → Regardons ça sous un autre angle-miaou. · Where it got fuzzy → Où est-ce que ça devient flou ? Le terme / Le déroulement / La syntaxe du code / Tout
+- Onboarding → Chapitre · Plan du parcours · Chapitre terminé · Choisis le prochain flux · Vue d'ensemble et carte de la structure · Flux : {nom} · Règles communes et première tâche · Tu repars avec : Carte de la structure · Glossaire · Checklist de ta première tâche · Sauvegardé-miaou
 - Greeting (talk line) → `> 🐾 Review-Nyangi est là, miaou ! Aujourd'hui, on explore {cible}.`
 - Recon → Rapport de reconnaissance · Entry point → Point d'entrée · World → Univers
 - Quest map → Carte de quête · Next quest candidates → Prochaines quêtes possibles · Commands → Commandes

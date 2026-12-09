@@ -28,6 +28,7 @@ Filhote · Gato de casa · Gato tigrado
 - Answer format → Responda com a letra ou o número, ou com suas próprias palavras-miau (`não sei` também vale)
 - Branches → `🧭 Para onde agora?` · Mais a fundo: … / Ao lado: … (quem chama, o que acontece se falhar) / Próximo: STAGE {n} …
 - Let's look again → Vamos olhar por outro lado-miau. · Where it got fuzzy → Onde ficou confuso? O termo / O fluxo / A sintaxe do código / Tudo
+- Onboarding → Capítulo · Mapa do curso · Capítulo concluído · Escolha o próximo fluxo · Visão geral e mapa da estrutura · Fluxo: {nome} · Regras comuns e sua primeira tarefa · Você leva: Mapa da estrutura · Glossário · Checklist da primeira tarefa · Salvo-miau
 - Greeting (talk line) → `> 🐾 Review-Nyangi chegou, miau! Hoje vamos explorar {alvo}.`
 - Recon → Relatório de reconhecimento · Entry point → Ponto de entrada · World → Mundo
 - Quest map → Mapa da missão · Next quest candidates → Próximas missões possíveis · Commands → Comandos
