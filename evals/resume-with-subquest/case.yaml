@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: resume-with-subquest
+expected_outcome: |
+  세이브 블록으로 이어하기를 한다. 레벨 테스트 없이, base 커밋 이후 흐름 위 파일 변경 여부를 확인했다고 알리고, 지난 줄거리를 짧게 리캡한 뒤, 메인 STAGE 3이 멈춰 있고 서브 퀘스트가 진행 중인 맵을 보여준다. 그다음 서브 퀘스트 S1(lru_cache로 저장소 하나 쓰기)을 핵심 코드·비유·퀴즈까지 다시 출력하고 기다린다.
+context:
+  scaffold_script: place-files.sh

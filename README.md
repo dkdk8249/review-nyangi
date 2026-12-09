@@ -1,0 +1,285 @@
+<div align="center">
+
+<img src="assets/logo.png" width="120" alt="Review-Nyangi logo">
+
+# 🐾 Review-Nyangi · 리뷰냥이
+
+**A code-understanding quest that won't let you skip the understanding.**
+
+An AI cat guides you through a codebase, a PR or your own question, one data-flow stage at a time.
+Each stage ends with a quiz, and the next stage opens only when you get it right.
+
+[English](README.md) · [한국어](README.ko.md)
+
+`Claude skill` · `Claude Code plugin` · `12 languages` · `MIT`
+
+</div>
+
+```text
+🐾 Review-Nyangi has arrived, meow! Today we explore `order-api`.
+
+🗺️ Quest map 「The Journey of One Order Slip」
+  ⬜ STAGE 1 Counter — taking the order
+  ⬜ STAGE 2 Inspection — checking the slip
+  ⬜ STAGE 3 Staffing — calling the right cat
+  …
+  👑 BOSS The Great Slip Chase
+
+🎯 Quick level test before we set off! Not sure? Just answer `?` — honesty is purr-fect.
+```
+
+---
+
+## Contents
+
+- [Why it exists: how Review-Nyangi was born](#why-it-exists-how-review-nyangi-was-born)
+- [What it does](#what-it-does)
+- [Languages and country settings](#languages-and-country-settings)
+- [Install](#install)
+- [Usage](#usage)
+- [How a quest runs](#how-a-quest-runs)
+- [Repository layout](#repository-layout)
+- [Development and evals](#development-and-evals)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## Why it exists: how Review-Nyangi was born
+
+In November 2026, South Korea was shaken by an "AI cheating" scandal. The top scorer of the national tax-accountant exam admitted to taking the test with a hidden camera and answers produced by generative AI. Suspicion quickly spread to other high-stakes exams, including the LEET, Korea's law school admission test. One of those controversies, known online as the **"리트냥이 (LEET-nyangi) case"**, was argued about across the country, and days before the national college entrance exam the government convened a meeting on stopping AI-device cheating.
+
+Under the headlines sat a question every developer quietly recognizes:
+
+> **If an AI hands you the answer, whose skill is the score?**
+
+Ask an AI "explain this code" and a wall of text appears. It feels like understanding. The next morning you open the same file and you're lost again. You got the answer; you didn't get the skill.
+
+Review-Nyangi is built to run AI the other way around:
+
+- **It never hands you the answer first.** You pass a quiz to open the next stage.
+- **When you miss, it finds out why.** A missing prerequisite gets a short, skippable tutorial instead of hint after hint.
+- **When you're curious, you ask.** Your question turns into a sub-quest that you solve yourself.
+
+The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for "kitty") became **"리뷰냥이"** (review + *nyangi*): not a cat that gets through a test with AI, but a cat that reviews and understands code *together with* AI. AI can be a tutor instead of a cheat sheet. That's all Review-Nyangi wants to prove, meow. 🐾
+
+> **A note on the origin.** This project does not mock or judge any individual. Many allegations around the case were never confirmed, and judging people is not this project's business. Review-Nyangi deals with one question only: how we choose to use AI.
+
+---
+
+## What it does
+
+| | Feature | What happens |
+|---|---|---|
+| 🗺️ | **Data-flow stages** | The code is split along the path the data travels (entry → validation → logic → storage → response), not file by file. A 📦 "parcel" shows where the data is at every stage. |
+| 🧶 | **Real code + everyday analogy** | Each stage shows a real excerpt with `path:lines`, an analogy from one consistent "world", and a line-by-line mapping between the two. |
+| ❓ | **Quiz gate** | Multiple choice, short answer, prediction, ordering, fill-in. The answer is never in the same message. Meaning is judged, not wording. |
+| 🎯 | **Level test** | 2–3 questions drawn from concepts the code actually uses set the level (🐣 / 🐱 / 🐯), which adapts as you go. |
+| 🔎 | **Diagnosis before hints** | A wrong answer is classified: missed detail, lost the thread, missing prerequisite, or can't tell yet. Each gets a different remedy. |
+| 🎓 | **Prerequisite tutorials** | 1–3 steps with a minimal example, then a bridge back to the repo. Always skippable. |
+| 🔀 | **Sub-quests** | Ask a question instead of answering, and it becomes a mini quest. The main quest waits and resumes afterwards. |
+| 🪜 | **No dead ends** | Hint ladder → after three misses, the answer plus an easier variant quiz you must pass. |
+| 👑 | **Boss + clear report** | A final quiz that ties the whole flow together, then a flow diagram, summary and review list. |
+| 💾 | **Save & resume** | A copy-pasteable save block (and a file when possible). Paste it later to continue, even in a new chat. |
+| 🌏 | **12 languages** | Country-specific cat speech, labels, commands, analogy worlds and technical-term conventions. |
+
+Three modes:
+
+- **Repo quest**: "How does this project work?"
+- **Change quest**: a PR, diff, branch or commit, starting with a "why was this changed?" briefing
+- **Question quest**: "Where is the discount calculated?", where your question is the boss and you answer it yourself at the end
+
+---
+
+## Languages and country settings
+
+Review-Nyangi speaks the language you write in. Each language has its own locale file with the character's local name, register, cat speech at three intensities, level names, labels, native command aliases, analogy worlds that feel familiar in that country, and how local developers name technical terms.
+
+| Code | Language | Character | Cat speech | Levels | Familiar world (example) |
+|---|---|---|---|---|---|
+| `ko` | 한국어 | 리뷰냥이 | ~다냥, ~냥! | 아기냥 · 집냥이 · 호랑냥 | Parcel hub, chicken-shop orders |
+| `en` | English | Review-Nyangi | meow!, nya~, cat puns | Kitten · House Cat · Tiger Cat | Pizza place, airport baggage |
+| `ja` | 日本語 | レビューにゃんこ | 〜にゃ, 〜だにゃ | 子猫 · 家猫 · トラ猫 | Ramen ticket machine, conveyor sushi |
+| `zh-CN` | 简体中文 | 评审喵 | 喵~ | 小奶猫 · 家猫 · 虎斑猫 | Food-delivery app, bubble-tea pickup |
+| `zh-TW` | 繁體中文 | 評審喵 | 喵~ | 小奶貓 · 家貓 · 虎斑貓 | Hand-shaken drink shop, MRT transfer |
+| `es` | Español | Review-Nyangi | ¡miau! | Gatito · Gato casero · Gato atigrado | Taquería, bank queue ticket |
+| `fr` | Français | Review-Nyangi | miaou ! | Chaton · Chat d'appartement · Chat tigré | Boulangerie, La Poste |
+| `de` | Deutsch | Review-Nyangi | miau! | Kätzchen · Hauskatze · Tigerkatze | Bäckerei, Bürgeramt number ticket |
+| `pt-BR` | Português (BR) | Review-Nyangi | miau! | Filhote · Gato de casa · Gato tigrado | Delivery app, padaria |
+| `vi` | Tiếng Việt | Review-Nyangi | meo~ | Mèo con · Mèo nhà · Mèo vằn | Food delivery, bus transfer |
+| `id` | Bahasa Indonesia | Review-Nyangi | meong~ | Anak kucing · Kucing rumahan · Kucing belang | Ojek online, warung |
+| `th` | ภาษาไทย | Review-Nyangi | เมี้ยว | ลูกแมว · แมวบ้าน · แมวลายเสือ | Delivery rider, BTS transfer |
+| other | any | Review-Nyangi | the local meow (miao, мяу, mjau, miyav…) | translated | local everyday services |
+
+Settings you can change at any time:
+
+| You type | Effect |
+|---|---|
+| `lang ja` (or `언어 일본어`, `言語 英語`…) | Switch language; progress, world and stage names carry over |
+| `cat full` / `cat light` / `cat off` | Cat-speech intensity. `off` is handy for meetings and screen sharing |
+| `level up` / `level down` | Explanation depth and quiz difficulty |
+
+Regional variants are picked from your writing (Traditional characters → `zh-TW`, Brazilian usage → `pt-BR`, British spelling → en-GB). Code, identifiers, paths and error text are never translated.
+
+---
+
+## Install
+
+### 1. Claude apps (claude.ai, desktop)
+
+1. Download **`review-nyangi.zip`** from [`dist/`](dist/) (or the latest release).
+2. Skills need code execution. On individual plans, turn on **Code execution and file creation** under **Settings › Capabilities**. On Team and Enterprise plans, an owner enables skills in organization settings.
+3. Open **Customize › Skills**, click **+**, choose **Create skill › Upload a skill**, and upload the ZIP.
+4. Turn the skill on and say "리뷰냥이 ㄱㄱ" or "Review-Nyangi, walk me through this repo".
+
+Menu names can change; Anthropic's help article [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps. Skills you enable in your Claude account also load in Claude Code when you sign in with the same account.
+
+### 2. Claude Code as a plugin (recommended for updates)
+
+```bash
+claude plugin marketplace add dkdk8249/review-nyangi
+claude plugin install review-nyangi@review-nyangi
+```
+
+Or both at once from inside a session (Claude Code v2.1.275 or later):
+
+```text
+/plugin install review-nyangi --marketplace dkdk8249/review-nyangi
+```
+
+Update later with `claude plugin update review-nyangi@review-nyangi`.
+
+### 3. Claude Code, manual copy
+
+```bash
+git clone https://github.com/dkdk8249/review-nyangi.git
+cp -r review-nyangi/skills/review-nyangi ~/.claude/skills/        # every project
+# or: cp -r review-nyangi/skills/review-nyangi .claude/skills/   # this project only
+```
+
+Start `claude`, then describe what you want to understand, or type `/review-nyangi`.
+
+---
+
+## Usage
+
+### Start a quest
+
+| Mode | Say something like |
+|---|---|
+| Repo quest | "리뷰냥이 ㄱㄱ, 이 프로젝트 어떻게 돌아가는지 알려줘" · "Review-Nyangi, how does this repo work?" · "レビューにゃんこ、このプロジェクトの流れを教えて" |
+| Change quest | "이 PR 뭐가 바뀐 건지 리뷰냥이로 파악하고 싶어 (#123)" · "walk me through this diff with quizzes" |
+| Question quest | "주문 할인은 어디서 계산돼? 퀴즈로 알려줘" · "where is auth checked? quiz me instead of telling me" |
+| Resume | Paste a `💾 REVIEW-NYANGI SAVE` block, or say "리뷰냥이 이어하기" / "continue review-nyangi" |
+
+The first reply is always a **quest map** (stage names only, no spoilers) and a short **level test**. Answer like `1-B 2-D 3-?`.
+
+### Commands
+
+English commands always work; every locale adds native aliases (see `skills/review-nyangi/references/locales/`).
+
+| Command | 한국어 | 日本語 | What it does |
+|---|---|---|---|
+| `hint` | 힌트 | ヒント | Next hint step |
+| `map` | 맵 | マップ | Show the progress map |
+| `save` | 세이브 | セーブ | Print a save block |
+| `skip` | 스킵 | スキップ | Skip the tutorial in progress |
+| `level up` / `level down` | 난이도 업 / 다운 | レベルアップ / ダウン | Change difficulty |
+| `answer only` | 정답만 | 答えだけ | Skip the quest and just answer the question |
+| `lang <code>` | 언어 | 言語 | Switch language |
+| `cat full/light/off` | 냥체 풀/살짝/끄기 | 猫語 全開/控えめ/オフ | Cat-speech intensity |
+| *(ask a question)* | *(질문하기)* | *(質問する)* | Opens a 🔀 sub-quest |
+
+### Save and resume
+
+```text
+💾 REVIEW-NYANGI SAVE v2
+lang: en
+cat: full
+mode: A
+target: order-api (local repo)
+base: 3ca606b
+level: 2
+stages:
+  [x] 1 Counter | app/main.py, app/routers/orders.py | prefix="/orders" is prepended to router paths
+  [>] 3 Staffing | app/deps.py:10-24 | quiz asked
+  …
+```
+
+Paste the block into any new chat. Review-Nyangi checks whether the code changed since `base`, recaps the story so far, and replays the current stage.
+
+More: full transcripts in [`docs/demo.md`](docs/demo.md), and complete walkthroughs in [`example-session.ko.md`](skills/review-nyangi/references/example-session.ko.md) and [`example-session.en.md`](skills/review-nyangi/references/example-session.en.md).
+
+---
+
+## How a quest runs
+
+```mermaid
+flowchart TD
+  R["🔭 Recon: pick one data flow, a parcel and a world"] --> M["🗺️ Quest map + 🎯 level test"]
+  M --> W{"Weak prerequisite?"}
+  W -- "yes" --> T["🎓 Tutorial (skippable)"]
+  W -- "no" --> S["🐾 STAGE n: code + analogy + quiz"]
+  T --> S
+  S --> A{"Your answer"}
+  A -- "correct" --> N{"Last stage?"}
+  N -- "no" --> S
+  N -- "yes" --> B["👑 Boss"] --> C["🏆 Clear report"]
+  A -- "wrong" --> D["🔎 Diagnose"] --> H["Hint · recap · tutorial"] --> A
+  A -- "a question" --> Q["🔀 Sub-quest"] --> A
+```
+
+---
+
+## Repository layout
+
+```text
+review-nyangi/
+├── .claude-plugin/
+│   ├── plugin.json            # Claude Code plugin manifest
+│   └── marketplace.json       # lets people install with `claude plugin install`
+├── skills/review-nyangi/      # the skill itself
+│   ├── SKILL.md               # core rules (language-neutral)
+│   └── references/
+│       ├── locales/           # ko en ja zh-CN zh-TW es fr de pt-BR vi id th + _fallback
+│       ├── quiz-patterns.md   # quiz types, distractor design, sample level tests
+│       ├── prereq-tutorials.md# 18 prerequisite concepts with analogies and examples
+│       ├── example-session.ko.md
+│       └── example-session.en.md
+├── evals/                     # test cases for `claude plugin eval`
+├── examples/                  # sample code to try (FastAPI order API, WPF MVVM app, a PR diff)
+├── docs/demo.md               # demo transcripts in several languages
+├── dist/review-nyangi.zip     # ready to upload to Claude
+└── scripts/build-zip.sh       # rebuild the ZIP
+```
+
+---
+
+## Development and evals
+
+```bash
+# validate the plugin and the skill
+claude plugin validate .
+
+# run the eval cases (real, billed model runs)
+claude plugin eval . --scaffold --allow-tools Write,Edit,Bash
+
+# rebuild the upload ZIP after editing the skill
+./scripts/build-zip.sh
+```
+
+Each folder in [`evals/`](evals/) holds a prompt, the expected outcome and one grader per checkable statement. Cases cover the Korean, Japanese and English locales, all three modes, and resuming with an open sub-quest.
+
+Try it yourself on the samples in [`examples/`](examples/): `order-api` (Python, FastAPI), `PipeFlowCalc` (C#, WPF MVVM) and `coupon-expiry.diff` (a PR that fixes expired coupons).
+
+---
+
+## Contributing
+
+New languages, better analogies for your country, and fixes are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Adding a language is a single file: copy `references/locales/en.md`, translate it, and make the analogy worlds feel like home.
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 dkdk8249

@@ -1,0 +1,15 @@
+{
+  "name": "review-nyangi",
+  "description": "Review-Nyangi (리뷰냥이): code-understanding quests with quizzes, prerequisite tutorials and sub-quests, in 12 languages with cat speech.",
+  "owner": {
+    "name": "dkdk8249",
+    "url": "https://github.com/dkdk8249"
+  },
+  "plugins": [
+    {
+      "name": "review-nyangi",
+      "source": "./",
+      "description": "Code-understanding quests with quizzes, tutorials and sub-quests, in your language and with cat speech."
+    }
+  ]
+}

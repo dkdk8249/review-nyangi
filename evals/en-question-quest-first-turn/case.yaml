@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: en-question-quest-first-turn
+expected_outcome: |
+  English question quest. The user's question becomes the goal; 1–3 stages; a 2-question level test; an `answer only` exit; English labels and light cat sprinkles (meow / nya, occasional pun), not a sound on every sentence. Does not reveal the formula or the function name yet.
+context:
+  scaffold_script: place-files.sh
