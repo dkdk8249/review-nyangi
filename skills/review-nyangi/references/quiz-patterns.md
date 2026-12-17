@@ -11,6 +11,7 @@ Knowledge quests (mode D) use everything here plus the extra question types, con
 2. Question types
 2b. Self-contained questions: bad vs good
 2c. Meaning, not mechanical tracing: bad vs good
+2d. Concept, not code tracing: bad vs good
 3. Designing wrong options
 4. Judging short answers
 5. Not understood → re-explanation example
@@ -72,22 +73,13 @@ branches: deeper "…" · sideways "…" · next STAGE n+1
 
 Nothing on screen says what `CPipeWnd` is, that it derives from the base, or that `RenderDirect` is `virtual`.
 
-**Good** (the minimal structure, not whole functions):
+**Good** (the facts in words, plus one tiny excerpt):
+> `CPipeWnd` derives from `CBaseWnd`. `RenderDirect` is `virtual` in `CBaseWnd` and overridden in `CPipeWnd`. `CBaseWnd::OnPaint()` calls `RenderDirect()`, and the window on screen is a `CPipeWnd`.
 ```cpp
-// BaseWnd.h:12-18 (trimmed)
-class CBaseWnd {
-public:
-    void OnPaint();                          // paint event handler
-    virtual bool RenderDirect(CDC* pDC);     // ← virtual in the base
-};
-// BaseWnd.cpp:40-44 (trimmed)
-void CBaseWnd::OnPaint() { ... RenderDirect(&dc); ... }   // ← called from base-class code
-// PipeWnd.h:8-11 (trimmed)
+// PipeWnd.h:8-10
 class CPipeWnd : public CBaseWnd {
-    bool RenderDirect(CDC* pDC) override;    // ← overridden in the derived class
+    bool RenderDirect(CDC* pDC) override;    // virtual in CBaseWnd
 };
-// MainFrm.cpp:77
-m_pView = new CPipeWnd;                      // ← the object on screen is a CPipeWnd
 ```
 > When `CBaseWnd::OnPaint()` runs for this window, which `RenderDirect` is executed?
 > A. `CBaseWnd::RenderDirect` · B. `CPipeWnd::RenderDirect` · C. both, base first · D. compile error
@@ -111,25 +103,18 @@ CGrid* CDesign::GetGrid(BOOL bAutoBuild) {
 
 The answer depends entirely on whether `Reset()` also sets `m_pSource` to `NULL`, and `Reset()` is a name with no body. The user cannot open the file to check.
 
-**Good**: the explanation first states and shows the whole state path, then rehearses, then asks:
-- Explanation: "`GetGrid` rebuilds only when `m_pSource` is `NULL`; otherwise it returns the grid it already has. Two places touch `m_pSource`: the import code sets it to `NULL`, and `Reset()` only clears the cells:"
-```cpp
-// Grid.cpp:88-92
-void CGrid::Reset() {
-    m_cells.clear();          // clears the cells
-    m_nRows = m_nCols = 0;    // m_pSource is not touched
-}
-```
+**Good**: the explanation states the whole state path in words, rehearses, then asks:
+- Explanation: "`GetGrid` rebuilds only when `m_pSource` is `NULL`; otherwise it returns the grid it already has. Three places touch `m_pSource`: importing a file sets it to `NULL`, `Reset()` only empties the cells and leaves `m_pSource` alone, and `GetGrid` checks it."
 - Let's try one: "Opening a project calls `Reset()` but leaves `m_pSource` set → `GetGrid` sees a non-NULL source → no rebuild → the old surface is used."
-- Question: the deletion case above. Now it is answerable from the screen: without the line, `m_pSource` stays set, `GetGrid` does not rebuild, and it returns the grid whose cells `Reset()` just cleared, so the new points never make it into the grid.
+- Question (facts repeated in two lines, one 2-line excerpt): "Without the marked line, the user imports new points and shows the grid. What do they see?" Answer from the concept: `m_pSource` stays set, so no rebuild; the grid whose cells `Reset()` emptied comes back, and the new points never make it in.
 
 Checklist before sending any question:
-- Every class, function, field or file the question names appears in the shown code (or was defined in the same message).
+- Every class, function, field or file the question names is explained on screen, in words or in the one short excerpt.
 - Every number, ID or constant is named and explained (`ID_FILE_SAVE = 2001`, the Save command's ID), never a bare `2001`.
 - The rule the answer depends on (an order, a stop condition, a default) was stated in the explanation before the question.
 - The keywords that decide the answer are visible (`virtual`, `override`, `await`, `static`, `const`, `Field(gt=0)`, the `prefix=`…).
 - The object's real type, the input value or the state the question assumes is stated.
-- Nothing irrelevant: bodies are trimmed with `...`.
+- At most one excerpt of 5 lines or fewer; everything else is stated in words.
 
 ## 2c. Meaning, not mechanical tracing: bad vs good
 
@@ -152,6 +137,29 @@ Getting `8.0, 5.0, 7.0` takes three lookups and no understanding of triangulatio
 - "Why does the app hand the work to a separate program instead of calling a function?" (short answer, judged for the idea: the algorithm lives in a separate tool, isolation, reuse)
 
 A prediction question is fine when the prediction is about behavior the explanation taught ("if this check fails, does the function run?"), not about arithmetic on sample data.
+
+## 2d. Concept, not code tracing: bad vs good
+
+Even when every fact is on screen, a question that hands over six code excerpts and asks "what happens?" turns into code reading: the user has to follow the call chain line by line. That checks patience, not understanding. Teach the chain as a concept in the explanation, then ask about the idea.
+
+**Bad**: the question block stacks the startup code, the DLL loader, the paint handler, the render function, the failure handler and the message handler (`#define`s, `LoadLibraryExW`, `GetProcAddress`, `PostMessage`, …) and asks:
+> Someone deletes `Render.dll` from the program folder and starts `App.exe`. What does the user see?
+
+The answer is right there, but only for someone willing to trace eight snippets in order.
+
+**Good**: the stage explanation teaches the mechanism as a numbered flow in words, with the code walk supporting it:
+1. At startup the drawing mode is set to Vulkan. Nobody checks whether the DLL exists.
+2. The first time something is drawn, the app tries to load `Render.dll`; if it is missing, the Vulkan path cannot draw.
+3. A Vulkan attempt that cannot draw is marked as failed.
+4. On failure the app switches the drawing mode to GDI, shows a warning ("Vulkan drawing failed, switched to GDI") and redraws with GDI.
+
+**Let's try one**: "The DLL exists but the graphics driver is too old, so Vulkan setup fails → marked as failed (3) → switch to GDI, warning, redraw (4). The user sees one warning, then the drawing in GDI."
+
+**Question** (concept, facts in one line, no code):
+> This app tries Vulkan first and falls back to GDI on any failure. If `Render.dll` is deleted, what does the user see when the program starts?
+> A. The program does not start · B. A warning once, then the drawing in GDI ← answer · C. A blank window forever · D. Nothing changes, Vulkan works anyway
+
+Other concept questions for the same stage: "Why can the app skip checking for the DLL at startup?" (because a failure falls back to GDI) · "Which part decides between Vulkan and GDI on each paint?" (the drawing mode, switched by the failure handler).
 
 ## 3. Designing wrong options
 

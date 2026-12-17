@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.2 — 2026-12-17
+- **Concept, not code reading**: questions ask about the idea a stage taught (why, what the user sees, which part decides, what would break). The facts a question needs are stated in 1–4 plain lines; the question block has at most one code excerpt of 5 lines or fewer (plus the input it is about). A stack of excerpts that must be traced line by line is now a listed pitfall.
+- When an answer depends on a chain of calls, the stage explanation teaches the chain as a numbered flow in words, and "what if this line is deleted?" questions name every writer and reader of the state in words instead of showing all their code.
+- `quiz-patterns.md`: self-contained examples rewritten in words; new §2d *Concept, not code tracing* (a renderer DLL fallback example). Examples and evals updated (new concept-not-code-tracing graders). Version tag `v1.8.2`.
+
 ## 1.8.1 — 2026-12-17
 - **The user cannot read the code**: every call, member and state a question's answer depends on is shown or stated with what it does. A call shown without its effect (e.g. `Reset()` with no body, when the answer depends on whether it clears a pointer) is a hidden step and is not allowed.
 - **"What if this line is deleted?" questions** show every line on the path that writes, clears or checks the same state: the line itself, other setters/resetters, and the reader. A closure check before sending lists every call and member in the question and confirms its relevant behavior is on screen. Bad-vs-good example added to `quiz-patterns.md`.

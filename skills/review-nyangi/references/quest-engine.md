@@ -147,8 +147,9 @@ explanation in the code's own terms (an analogy only as an optional one-line asi
 path:lines and what to notice, a takeaway, then one thinking question. Every question has a self-contained
 context block (class/inheritance lines, signatures, the call line, "..." for the rest) so someone who has never
 seen this repo can answer from it alone; every name, number, ID or constant in it is defined on screen
-(#define ID_FILE_SAVE 2001 // the Save command's ID). Every call the answer depends on has its relevant
-behavior shown (body lines or a stated sentence); a "what if this line is deleted" question shows every other line
+(#define ID_FILE_SAVE 2001 // the Save command's ID). Questions are about concepts, not code reading: the
+facts a question needs are stated in 1-4 plain lines, with at most one excerpt of 5 lines or fewer. Every call the
+answer depends on has its relevant behavior stated; a "what if this line is deleted" question shows every other line
 that writes, clears or checks the same state. The user cannot read the code: never ask them to open, search or run
 anything.
 Never ask about anything the user was not taught in this session: per question list its relies-on steps and where each was taught. Per question: answer, why, the misunderstanding behind each wrong option, a re-explanation from another angle
