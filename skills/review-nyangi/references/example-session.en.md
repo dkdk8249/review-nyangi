@@ -32,7 +32,7 @@ What to notice:
 > 🐾 Review-Nyangi has arrived-nya! Let's tour `order-api` the way a team onboards a new colleague, meow~
 
 📍 Course map 「Onboarding: order-api」
-Recon: Python · FastAPI · Pydantic v2 · 6 parts (routers, services, repositories, schemas, models, deps) · an HTTP API that takes orders from café apps, prices them and stores them · v1.8.0
+Recon: Python · FastAPI · Pydantic v2 · 6 parts (routers, services, repositories, schemas, models, deps) · an HTTP API that takes orders from café apps, prices them and stores them · v1.8.1
 CH 1. Overview and structure map: what the server does, how its layers split and connect
 CH 2+. Flows × 2–3: Nyangi recommends candidates after CH 1, you pick
 CH R. Common rules and your first task: the house rules, where to start a change

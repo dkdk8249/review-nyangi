@@ -161,9 +161,18 @@ claude plugin install review-nyangi@review-nyangi
 
 **지금 바로 업데이트**: `/plugin` → **Installed** → review-nyangi → **Update now** (또는 **Marketplaces** → review-nyangi → **Update marketplace**), 셸에서는 `claude plugin update review-nyangi@review-nyangi`. 그다음 `/reload-plugins`. `/reload-plugins`만 실행하면 이미 내려받은 사본을 다시 불러올 뿐 새 버전을 받아 오지는 않습니다. 설치된 버전(어느 커밋인지)은 `claude plugin list`로 확인할 수 있습니다. GitHub SSH 키가 없는 PC라면 `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` 환경 변수를 설정해야 세션 안에서 설치·업데이트가 HTTPS로 진행됩니다.
 
-**지금 어느 버전이 돌고 있나요?** 첫 메시지의 정찰 줄 끝에 버전(`v1.8.0`)이 나옵니다. 예전 화면(`🔍 핵심 코드`, `💡 비유 ↔ 코드 연결`, `퀴즈`)이 보이면 예전 사본이 돌고 있는 겁니다.
-- `claude plugin list`로 확인하고 위 방법으로 업데이트하세요.
-- `~/.claude/skills/review-nyangi`나 프로젝트의 `.claude/skills/review-nyangi`에 예전에 수동으로 복사한 폴더가 있는지 보세요. 수동 사본은 플러그인과 함께 업데이트되지 않고, 플러그인 대신 선택될 수 있습니다. 지우거나 새 폴더로 바꾼 뒤 새 세션을 여세요.
+**지금 어느 버전이 돌고 있나요?** 첫 메시지의 정찰 줄 끝에 버전(`v1.8.1`)이 나옵니다. 예전 화면(`🔍 핵심 코드`, `💡 비유 ↔ 코드 연결`, `퀴즈`, `👉 답을 말해달라냥`)이 보이면 예전 사본이 돌고 있는 겁니다. 예전 사본이 올 수 있는 곳은 세 군데입니다.
+- **플러그인이 업데이트되지 않음.** `claude plugin list`로 확인하세요. 업데이트가 실패하면(Windows에서는 SSH 오류가 흔합니다) HTTPS로 마켓플레이스를 다시 추가하고 재설치하세요.
+  ```bash
+  claude plugin uninstall review-nyangi@review-nyangi
+  claude plugin marketplace remove review-nyangi
+  claude plugin marketplace add https://github.com/dkdk8249/review-nyangi.git
+  claude plugin install review-nyangi@review-nyangi
+  ```
+- **예전에 손으로 복사한 폴더.** `~/.claude/skills/review-nyangi`(Windows: `%USERPROFILE%\.claude\skills\review-nyangi`)나 프로젝트의 `.claude/skills/review-nyangi`. 플러그인과 함께 업데이트되지 않고 플러그인 대신 선택될 수 있으니 지우세요.
+- **claude.ai에 올린 예전 ZIP.** claude.ai 계정에 켜 둔 스킬은 같은 계정으로 로그인한 Claude Code에서도 쓰일 수 있습니다. 새 ZIP으로 다시 올리거나 claude.ai 스킬 설정에서 예전 것을 끄세요.
+
+그다음 새 세션을 열고 첫 메시지에 `v1.8.1`이 보이는지 확인하세요.
 
 ### 3. Claude Code 수동 설치
 

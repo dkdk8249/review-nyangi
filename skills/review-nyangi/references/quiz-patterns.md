@@ -96,6 +96,33 @@ Choice-UI `question` (only after the blocks were delivered verbatim, see SKILL.m
 `CPipeWnd : public CBaseWnd · RenderDirect is virtual in CBaseWnd, overridden in CPipeWnd · CBaseWnd::OnPaint() calls RenderDirect() on a CPipeWnd object. Which RenderDirect runs?`
 Option descriptions stay empty.
 
+**Bad** (a call whose effect decides the answer is not shown):
+```cpp
+// View.cpp:376-377
+design->m_grid.m_pSource = NULL;   // ← what if this line is deleted?
+design->m_grid.Reset();
+// Design.cpp:195-210 (trimmed)
+CGrid* CDesign::GetGrid(BOOL bAutoBuild) {
+    if (bAutoBuild && m_grid.m_pSource == NULL) { /* rebuild from the current points */ }
+    return &m_grid;
+}
+```
+> After importing a new point file, the user shows the grid. What happens without the marked line?
+
+The answer depends entirely on whether `Reset()` also sets `m_pSource` to `NULL`, and `Reset()` is a name with no body. The user cannot open the file to check.
+
+**Good**: the explanation first states and shows the whole state path, then rehearses, then asks:
+- Explanation: "`GetGrid` rebuilds only when `m_pSource` is `NULL`; otherwise it returns the grid it already has. Two places touch `m_pSource`: the import code sets it to `NULL`, and `Reset()` only clears the cells:"
+```cpp
+// Grid.cpp:88-92
+void CGrid::Reset() {
+    m_cells.clear();          // clears the cells
+    m_nRows = m_nCols = 0;    // m_pSource is not touched
+}
+```
+- Let's try one: "Opening a project calls `Reset()` but leaves `m_pSource` set → `GetGrid` sees a non-NULL source → no rebuild → the old surface is used."
+- Question: the deletion case above. Now it is answerable from the screen: without the line, `m_pSource` stays set, `GetGrid` does not rebuild, and it returns the grid whose cells `Reset()` just cleared, so the new points never make it into the grid.
+
 Checklist before sending any question:
 - Every class, function, field or file the question names appears in the shown code (or was defined in the same message).
 - Every number, ID or constant is named and explained (`ID_FILE_SAVE = 2001`, the Save command's ID), never a bare `2001`.

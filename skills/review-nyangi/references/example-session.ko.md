@@ -37,7 +37,7 @@
 > 🐾 리뷰냥이 등장이다냥! 오늘은 `order-api`를 새로 온 팀원 온보딩하듯이 같이 둘러볼 거다냥.
 
 📍 코스 맵 「order-api 온보딩」
-정찰: Python · FastAPI · Pydantic v2 · 폴더 6개(routers, services, repositories, schemas, models, deps) · 카페 앱이 보내는 주문을 받아 금액을 계산하고 저장하는 API · v1.8.0
+정찰: Python · FastAPI · Pydantic v2 · 폴더 6개(routers, services, repositories, schemas, models, deps) · 카페 앱이 보내는 주문을 받아 금액을 계산하고 저장하는 API · v1.8.1
 CH 1. 개요와 구조 지도: 무엇을 하는 서버인지, 층이 어떻게 나뉘고 이어지는지
 CH 2+. 흐름 2~3개: CH 1이 끝나면 냥이가 후보를 추천하고 네가 고른다냥
 CH R. 공통 규칙과 첫 작업: 이 레포의 관례, 기능을 추가할 때 어디부터 손대는지

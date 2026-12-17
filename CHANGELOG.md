@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1 — 2026-12-17
+- **The user cannot read the code**: every call, member and state a question's answer depends on is shown or stated with what it does. A call shown without its effect (e.g. `Reset()` with no body, when the answer depends on whether it clears a pointer) is a hidden step and is not allowed.
+- **"What if this line is deleted?" questions** show every line on the path that writes, clears or checks the same state: the line itself, other setters/resetters, and the reader. A closure check before sending lists every call and member in the question and confirms its relevant behavior is on screen. Bad-vs-good example added to `quiz-patterns.md`.
+- README troubleshooting for a stale install: reinstall over HTTPS, remove old manual copies, and replace an old ZIP on claude.ai. Version tag `v1.8.1`.
+
 ## 1.8.0 — 2026-12-17
 - **Never ask what was not taught**: the rule above all others. Before any question (stage, side path, sub-quest, tutorial check, easier check, finale), its answer is written privately as 1–4 reasoning steps, and each step must already be in an explanation the user saw in this session. Facts visible only in code, in unseen files or in assumed general knowledge do not count. The finale may use new situations, but only reasoning taught in this run (e.g. the coupon-repository question only after the `lru_cache` sub-quest).
 - **Rehearse before asking (Let's try one / 같이 해 보기)**: every stage walks the exact reasoning the question needs once on a sibling case, step by step, to its result; the question then asks a new case. The quest file tracks a `taught` ledger and each question's `relies-on` and `rehearsal`.
