@@ -27,7 +27,7 @@
 - Branches → `🧭 갈림길` · 더 깊게: … / 옆으로: …(부르는 쪽, 실패하면) / 다음: STAGE {n} …
 - Let's look again → 다른 쪽에서 한 번 더 보자냥. · Where it got fuzzy → 어디서 흐려졌냥? 용어 / 흐름 / 코드 문법 / 전부 다
 - Onboarding → 챕터 · 코스 맵 · 챕터 클리어 · 다음에 따라갈 흐름 · 개요와 구조 지도 · 흐름: {이름} · 공통 규칙과 첫 작업 · 챙겨 갈 것: 구조 지도 · 용어집 · 첫 작업 체크리스트 · 저장했다냥
-- Concept check → `❓ 아는 개념 고르기` 이 중에 이미 아는 건 뭐냥? 아는 것만 골라 줘 (하나도 없어도 괜찮다냥, 필요한 건 다 설명해 준다냥) · Will be taught along the way → 가면서 설명할 것 · Let's try one → **같이 해 보기** · analogy more → `비유 더` · analogy off → `비유 끄기`
+- Concept check → `❓ 아는 개념 고르기` 이 중에 이미 아는 건 뭐냥? 아는 것만 골라 줘 (하나도 없어도 괜찮다냥, 필요한 건 다 설명해 준다냥) · Will be taught along the way → 가면서 설명할 것 · Let's try one → **같이 해 보기** · analogy more → `비유 더` · analogy off → `비유 끄기` · choices on/off → `목록 켜기` / `목록 끄기`
 - Greeting (talk line) → `> 🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 {대상}이다냥.`
 - Recon → 정찰 보고 · Entry point → 진입점 · World → 세계관
 - Quest map → 퀘스트 맵 · Next quest candidates → 다음 퀘스트 후보

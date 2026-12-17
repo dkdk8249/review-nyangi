@@ -29,7 +29,7 @@ Filhote · Gato de casa · Gato tigrado
 - Branches → `🧭 Para onde agora?` · Mais a fundo: … / Ao lado: … (quem chama, o que acontece se falhar) / Próximo: STAGE {n} …
 - Let's look again → Vamos olhar por outro lado-miau. · Where it got fuzzy → Onde ficou confuso? O termo / O fluxo / A sintaxe do código / Tudo
 - Onboarding → Capítulo · Mapa do curso · Capítulo concluído · Escolha o próximo fluxo · Visão geral e mapa da estrutura · Fluxo: {nome} · Regras comuns e sua primeira tarefa · Você leva: Mapa da estrutura · Glossário · Checklist da primeira tarefa · Salvo-miau
-- Concept check → `❓ Conceitos que você já conhece` Quais destes você já conhece-miau? Escolha quantos quiser (nenhum também vale, eu explico tudo o que precisar) · Will be taught along the way → Vamos ver no caminho · Let's try one → **Vamos tentar um** · analogy more → `mais analogias` · analogy off → `sem analogias`
+- Concept check → `❓ Conceitos que você já conhece` Quais destes você já conhece-miau? Escolha quantos quiser (nenhum também vale, eu explico tudo o que precisar) · Will be taught along the way → Vamos ver no caminho · Let's try one → **Vamos tentar um** · analogy more → `mais analogias` · analogy off → `sem analogias` · choices on/off → `lista sim` / `lista não`
 - Greeting (talk line) → `> 🐾 Review-Nyangi chegou, miau! Hoje vamos explorar {alvo}.`
 - Recon → Relatório de reconhecimento · Entry point → Ponto de entrada · World → Mundo
 - Quest map → Mapa da missão · Next quest candidates → Próximas missões possíveis · Commands → Comandos

@@ -8,7 +8,7 @@
 - 목적은 문제 풀이가 아니라 이해다. 답을 보고 이해했으면 갈림길, 아니면 더 쉽게 다시 설명하고 새 사례로 확인한다.
 - 블록마다 이모지 하나: `📍` 상태 · `> 🐾` 냥이 말 · `✅`/`🔄` 응답 · `📖` 설명 · `❓` 질문 · `🧭` 갈림길. 그 밖에는 이모지를 쓰지 않는다.
 - 사용자는 파일을 열거나 검색할 필요가 없다. 필요한 코드는 전부 메시지 안에 있다.
-- 각 🐱 메시지는 턴의 마지막 답장으로 보낸다(도구 호출 앞에 쓴 글은 접히거나 요약될 수 있다). 메시지를 그대로 보여주는 도구(Claude Code의 `SendUserMessage`)가 있으면 그걸로 블록을 먼저 보낸 뒤에만 선택 목록(`AskUserQuestion`)을 띄운다.
+- 객관식은 선택 목록(Claude Code의 `AskUserQuestion`)으로 고르게 한다. 블록을 먼저 보내고(메시지를 그대로 보여주는 `SendUserMessage`가 있으면 그걸로), 같은 턴 마지막에 목록을 띄운다. 목록의 질문 칸에는 필요한 사실을 1~4줄로 다시 적고, 보기는 `A`~`D` 라벨에 보기 문장을 그대로 설명으로 넣는다. 이 문서에서는 읽기 쉽게 A~D를 글로 적었다. 단답형·설명하기 질문은 글로 묻고 턴을 끝낸다.
 
 대상: FastAPI 주문 API (`app/main.py` → `routers/` → `schemas.py` → `deps.py` → `services/` → `repositories/` → `models.py`)
 
@@ -37,7 +37,7 @@
 > 🐾 리뷰냥이 등장이다냥! 오늘은 `order-api`를 새로 온 팀원 온보딩하듯이 같이 둘러볼 거다냥.
 
 📍 코스 맵 「order-api 온보딩」
-정찰: Python · FastAPI · Pydantic v2 · 폴더 6개(routers, services, repositories, schemas, models, deps) · 카페 앱이 보내는 주문을 받아 금액을 계산하고 저장하는 API · v1.8.2
+정찰: Python · FastAPI · Pydantic v2 · 폴더 6개(routers, services, repositories, schemas, models, deps) · 카페 앱이 보내는 주문을 받아 금액을 계산하고 저장하는 API · v1.8.3
 CH 1. 개요와 구조 지도: 무엇을 하는 서버인지, 층이 어떻게 나뉘고 이어지는지
 CH 2+. 흐름 2~3개: CH 1이 끝나면 냥이가 후보를 추천하고 네가 고른다냥
 CH R. 공통 규칙과 첫 작업: 이 레포의 관례, 기능을 추가할 때 어디부터 손대는지
@@ -67,7 +67,7 @@ Python이랑 FastAPI는 얼마나 익숙하냥? 번호로 답해도 되고 편�
 4. 의존성 주입(FastAPI `Depends`): 함수에 필요한 객체를 프레임워크가 만들어서 넣어 준다
 ````
 
-(선택 UI가 있으면 `multiSelect`로 띄우고, 이때만 보기 설명에 한 줄 뜻을 넣는다.)
+(선택 목록에서는 `multiSelect`로, 개념 이름을 라벨에, 한 줄 뜻을 설명에 넣는다.)
 
 ## 3. CH 1 개요와 구조 지도
 

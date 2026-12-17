@@ -10,7 +10,7 @@ How to read them:
 - Explanations use the code's own names; an analogy appears only as one line for a concept you said you did not know.
 - A whole repository is an onboarding course: overview and structure map first, then the flows you pick from Nyangi's recommendations, then the house rules and your first task. A single feature is a flow quest.
 - A stage is a chapter: the explanation and code walk, then **Let's try one** (the same reasoning the question needs, worked through once on a similar case), then one thinking question on a new case. If your reply shows it did not land, Nyangi explains again more simply and checks with a new small case; if it did, you pick where to go next (deeper, sideways, next stage).
-- Everything you need is in the message. Options are printed as text and you answer by typing; a pick list (`AskUserQuestion`) is used only after the message itself has been shown in full.
+- Everything you need is in the message. Multiple-choice options are written out here for readability; in Claude Code you pick them from a list (`AskUserQuestion`), and `choices off` switches back to typing.
 
 For full multi-turn walkthroughs (stages, easier re-explanations, branches and side paths, tutorials, sub-quests, save, the finale and the clear report) see [`example-session.ko.md`](../skills/review-nyangi/references/example-session.ko.md) and [`example-session.en.md`](../skills/review-nyangi/references/example-session.en.md). Knowledge quests are described in [`knowledge-quests.md`](../skills/review-nyangi/references/knowledge-quests.md).
 
@@ -39,7 +39,7 @@ For full multi-turn walkthroughs (stages, easier re-explanations, branches and s
 > 🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 「정수 처리 공정」이다냥.
 
 📍 퀘스트 맵 「물방울 하나의 여행」
-정찰: 첨부 노트 `water-treatment-notes.md` (7개 절 + 한 줄 요약) · 이 노트를 근거로 진행하고, 노트에 없는 내용은 출처나 "일반 지식"이라고 표시한다냥 · 택배: 강에서 막 들어온 물방울 하나 · v1.8.2
+정찰: 첨부 노트 `water-treatment-notes.md` (7개 절 + 한 줄 요약) · 이 노트를 근거로 진행하고, 노트에 없는 내용은 출처나 "일반 지식"이라고 표시한다냥 · 택배: 강에서 막 들어온 물방울 하나 · v1.8.3
 1. 받아서 섞기: 착수정과 응집제 혼화
 2. 뭉치 키워 가라앉히기: 플록 형성과 침전
 3. 걸러서 지키기: 여과, 소독, 공급
@@ -67,7 +67,7 @@ For full multi-turn walkthroughs (stages, easier re-explanations, branches and s
 > 🐾 レビューにゃんこ登場だにゃ！今日は `order-api` を、新しく入ったチームメンバーのオンボーディングみたいに一緒に回るにゃ。
 
 📍 コースマップ「order-api オンボーディング」
-偵察：Python · FastAPI · Pydantic v2 · 6つの部分（routers, services, repositories, schemas, models, deps）· カフェアプリからの注文を受けて金額を計算し保存するAPI · v1.8.2
+偵察：Python · FastAPI · Pydantic v2 · 6つの部分（routers, services, repositories, schemas, models, deps）· カフェアプリからの注文を受けて金額を計算し保存するAPI · v1.8.3
 CH 1. 概要と構造マップ：何をするサーバーか、層がどう分かれてつながっているか
 CH 2+. 流れ 2〜3本：CH 1 が終わったらにゃんこが候補をすすめて、キミが選ぶにゃ
 CH R. 共通ルールと最初のタスク：このレポの決まりごと、機能を足すときどこから触るか
@@ -95,7 +95,7 @@ Python と FastAPI はどのくらい慣れてるにゃ？ 番号でも、自分
 > 🐾 Review-Nyangi has arrived-nya! You asked a question, so today it's a question quest, meow~ At the end you'll answer it yourself-nya.
 
 📍 Quest map 「Where Did My Coupon Go?」 · Your question: "Where and how is the coupon discount calculated?"
-Recon: Python · FastAPI · 3 files on the path (`app/schemas.py`, `app/services/order_service.py`, `app/repositories/coupon_repo.py`) · v1.8.2
+Recon: Python · FastAPI · 3 files on the path (`app/schemas.py`, `app/services/order_service.py`, `app/repositories/coupon_repo.py`) · v1.8.3
 1. From the request to the coupon lookup: where `coupon_code` travels and how the coupon is found
 2. The discount line: how the discount is computed and what it is subtracted from
 Finale: answer your own question
@@ -122,7 +122,7 @@ How familiar are you with Python and FastAPI-nya? A number or your own words bot
 > 🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 `PipeFlowCalc`다냥.
 
 📍 퀘스트 맵 「계산 버튼 한 번의 여행」
-정찰: C# · .NET 8 · WPF · 직접 만든 MVVM(`ViewModelBase`, `RelayCommand`) · 진입점 `App.xaml.cs`의 `OnStartup` · 계산 버튼을 누르면 관경·유량으로 유속을 계산해 화면에 띄우는 흐름 · v1.8.2
+정찰: C# · .NET 8 · WPF · 직접 만든 MVVM(`ViewModelBase`, `RelayCommand`) · 진입점 `App.xaml.cs`의 `OnStartup` · 계산 버튼을 누르면 관경·유량으로 유속을 계산해 화면에 띄우는 흐름 · v1.8.3
 1. 시작과 화면 연결: `OnStartup`에서 `MainViewModel`을 `DataContext`로
 2. 입력 바인딩과 계산 명령: `DiameterMm` 바인딩, `CalculateCommand`
 3. 유속 계산 서비스: 관경·유량 → 유속
@@ -151,7 +151,7 @@ C#이랑 WPF는 얼마나 익숙하냥? 번호로 답해도 되고 편하게 말
 > 🐾 리뷰냥이 등장이다냥! 이번엔 변경분 퀘스트다냥. 탐험할 곳은 `order-api`의 `fix/coupon-expiry` 브랜치다냥.
 
 📍 퀘스트 맵 「쿠폰 검사 강화 PR」
-정찰: Python · FastAPI · 변경 파일 1개 `app/services/order_service.py` (+10 / −1) · 커밋 "fix: reject expired coupons, add min order and discount cap" · v1.8.2
+정찰: Python · FastAPI · 변경 파일 1개 `app/services/order_service.py` (+10 / −1) · 커밋 "fix: reject expired coupons, add min order and discount cap" · v1.8.3
 1. 브리핑과 만료 검사: 왜 고쳤고, 만료 쿠폰은 `_discount_for`에서 어떻게 막히나
 2. 최소 주문 금액과 할인 상한: 새로 생긴 두 조건
 마무리: 파급효과 추적과 리뷰어 되기 · 다음 퀘스트 후보: 주문 생성 전체 흐름(레포 퀘스트), 쿠폰 조회 API 흐름

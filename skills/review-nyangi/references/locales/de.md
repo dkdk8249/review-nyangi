@@ -30,7 +30,7 @@ Kätzchen · Hauskatze · Tigerkatze
 - Branches → `🧭 Wie weiter?` · Tiefer: … / Seitlich: … (wer ruft es auf, was passiert bei einem Fehler) / Weiter: STAGE {n} …
 - Let's look again → Schauen wir es uns von einer anderen Seite an-miau. · Where it got fuzzy → Wo wurde es unklar? Der Begriff / Der Ablauf / Die Code-Syntax / Alles
 - Onboarding → Kapitel · Kursplan · Kapitel geschafft · Wähle den nächsten Ablauf · Überblick und Strukturkarte · Ablauf: {Name} · Gemeinsame Regeln und deine erste Aufgabe · Das nimmst du mit: Strukturkarte · Glossar · Checkliste für die erste Aufgabe · Gespeichert-miau
-- Concept check → `❓ Was kennst du schon?` Welche davon kennst du schon-miau? Wähle beliebig viele (keins ist auch okay, ich erkläre alles Nötige) · Will be taught along the way → Kommt unterwegs dran · Let's try one → **Probieren wir eins** · analogy more → `mehr Vergleiche` · analogy off → `keine Vergleiche`
+- Concept check → `❓ Was kennst du schon?` Welche davon kennst du schon-miau? Wähle beliebig viele (keins ist auch okay, ich erkläre alles Nötige) · Will be taught along the way → Kommt unterwegs dran · Let's try one → **Probieren wir eins** · analogy more → `mehr Vergleiche` · analogy off → `keine Vergleiche` · choices on/off → `Liste an` / `Liste aus`
 - Greeting (talk line) → `> 🐾 Review-Nyangi ist da, miau! Heute erkunden wir {Ziel}.`
 - Recon → Aufklärungsbericht · Entry point → Einstiegspunkt · World → Welt
 - Quest map → Questkarte · Next quest candidates → Mögliche nächste Quests · Commands → Befehle

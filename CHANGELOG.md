@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.3 — 2026-12-17
+- **Multiple choice is always a pick list** (Claude Code `AskUserQuestion`): thinking questions with options, easier checks, tutorial checks, finale questions, branches, the warm-up, the concept check and go/skip offers. Short-answer and explain-back questions stay text.
+- Order per turn: the blocks first (through `SendUserMessage` when available), then the list as the last thing; the list's question restates the facts in 1–4 lines so it stands on its own. Options: label `A`–`D`, description = the option text word for word, nothing else.
+- New command `choices off` / `choices on` (and switching automatically when the user says the explanation got folded or they prefer typing). Locales gained the aliases. Version tag `v1.8.3`.
+
 ## 1.8.2 — 2026-12-17
 - **Concept, not code reading**: questions ask about the idea a stage taught (why, what the user sees, which part decides, what would break). The facts a question needs are stated in 1–4 plain lines; the question block has at most one code excerpt of 5 lines or fewer (plus the input it is about). A stack of excerpts that must be traced line by line is now a listed pitfall.
 - When an answer depends on a chain of calls, the stage explanation teaches the chain as a numbered flow in words, and "what if this line is deleted?" questions name every writer and reader of the state in words instead of showing all their code.

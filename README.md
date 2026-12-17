@@ -161,7 +161,7 @@ Or both at once from inside a session (Claude Code v2.1.275 or later):
 
 **Update now, by hand**: `/plugin` → **Installed** → review-nyangi → **Update now** (or **Marketplaces** → review-nyangi → **Update marketplace**), or `claude plugin update review-nyangi@review-nyangi` in the shell, then `/reload-plugins`. Note that `/reload-plugins` on its own only reloads the copy already on disk; it does not download anything. `claude plugin list` shows the installed version (the commit it came from). If your machine has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` so installs and updates from inside a session use HTTPS.
 
-**Which version am I running?** The first message ends its recon line with the version (`v1.8.2`). If you still see the old layout (`🔍 Key code`, `💡 Analogy ↔ code`, `Quiz`, `👉 Your answer`), an old copy is running. There are three places one can come from:
+**Which version am I running?** The first message ends its recon line with the version (`v1.8.3`). If you still see the old layout (`🔍 Key code`, `💡 Analogy ↔ code`, `Quiz`, `👉 Your answer`), an old copy is running. There are three places one can come from:
 - **The plugin did not update.** Run `claude plugin list`. If the update fails (often an SSH error on Windows), re-add the marketplace over HTTPS and reinstall:
   ```bash
   claude plugin uninstall review-nyangi@review-nyangi
@@ -172,7 +172,7 @@ Or both at once from inside a session (Claude Code v2.1.275 or later):
 - **An old manual copy** in `~/.claude/skills/review-nyangi` (Windows: `%USERPROFILE%\.claude\skills\review-nyangi`) or your project's `.claude/skills/review-nyangi`. It does not update with the plugin and can be picked instead of it: delete it.
 - **An old ZIP uploaded to claude.ai.** Skills enabled on your claude.ai account can also load in Claude Code when you sign in with the same account. Upload the new ZIP or turn the old one off in claude.ai's skill settings.
 
-Then start a new session and check for `v1.8.2` in the first message.
+Then start a new session and check for `v1.8.3` in the first message.
 
 ### 3. Claude Code, manual copy
 

@@ -7,7 +7,7 @@ What to notice:
 - **The code's own names carry the explanation.** Routers, services, `Depends`; an analogy appears only as one line for a concept the user said they did not know. Stage names say what the code does.
 - The goal is understanding, not a score: understood → branches; not yet → an easier, more detailed explanation and a new small check.
 - One emoji per block: `📍` status · `> 🐾` Nyangi's talk · `✅`/`🔄` response · `📖` explanation · `❓` question · `🧭` branches.
-- Everything is in the message; the user never opens a file. Each 🐱 message is the turn's final reply; only with a verbatim message tool (`SendUserMessage`) are the blocks sent first and the prompt then shown as a pick list (`AskUserQuestion`).
+- Everything is in the message; the user never opens a file. Multiple choice is picked from a list (`AskUserQuestion`): the blocks go first (through `SendUserMessage` when the session has it), then the list as the last thing in the turn, its question restating the facts in 1–4 lines, labels `A`–`D` with the option text as the description. The options are written out here for readability.
 
 ## Contents
 1. First message: course map + warm-up
@@ -32,7 +32,7 @@ What to notice:
 > 🐾 Review-Nyangi has arrived-nya! Let's tour `order-api` the way a team onboards a new colleague, meow~
 
 📍 Course map 「Onboarding: order-api」
-Recon: Python · FastAPI · Pydantic v2 · 6 parts (routers, services, repositories, schemas, models, deps) · an HTTP API that takes orders from café apps, prices them and stores them · v1.8.2
+Recon: Python · FastAPI · Pydantic v2 · 6 parts (routers, services, repositories, schemas, models, deps) · an HTTP API that takes orders from café apps, prices them and stores them · v1.8.3
 CH 1. Overview and structure map: what the server does, how its layers split and connect
 CH 2+. Flows × 2–3: Nyangi recommends candidates after CH 1, you pick
 CH R. Common rules and your first task: the house rules, where to start a change

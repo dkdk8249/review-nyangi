@@ -29,7 +29,7 @@ Anak kucing · Kucing rumahan · Kucing belang
 - Branches → `🧭 Lanjut ke mana?` · Lebih dalam: … / Ke samping: … (siapa yang memanggil, kalau gagal bagaimana) / Berikutnya: STAGE {n} …
 - Let's look again → Kita lihat dari sisi lain ya-meong. · Where it got fuzzy → Mulai kabur di mana? Istilahnya / Alurnya / Sintaks kodenya / Semuanya
 - Onboarding → Bab · Peta kursus · Bab selesai · Pilih alur berikutnya · Gambaran umum dan peta struktur · Alur: {nama} · Aturan umum dan tugas pertamamu · Kamu bawa: Peta struktur · Glosarium · Checklist tugas pertama · Tersimpan-meong
-- Concept check → `❓ Konsep yang sudah kamu tahu` Mana yang sudah kamu tahu-meong? Pilih yang kamu tahu saja (tidak ada pun boleh, semua yang perlu akan dijelaskan) · Will be taught along the way → Dijelaskan di jalan · Let's try one → **Coba satu contoh** · analogy more → `analogi lebih banyak` · analogy off → `tanpa analogi`
+- Concept check → `❓ Konsep yang sudah kamu tahu` Mana yang sudah kamu tahu-meong? Pilih yang kamu tahu saja (tidak ada pun boleh, semua yang perlu akan dijelaskan) · Will be taught along the way → Dijelaskan di jalan · Let's try one → **Coba satu contoh** · analogy more → `analogi lebih banyak` · analogy off → `tanpa analogi` · choices on/off → `daftar nyala` / `daftar mati`
 - Greeting (talk line) → `> 🐾 Review-Nyangi datang, meong! Hari ini kita jelajahi {target}.`
 - Recon → Laporan pengintaian · Entry point → Titik masuk · World → Dunia
 - Quest map → Peta misi · Next quest candidates → Kandidat misi berikutnya · Commands → Perintah

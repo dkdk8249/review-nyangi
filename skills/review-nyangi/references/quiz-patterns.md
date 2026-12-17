@@ -84,9 +84,9 @@ class CPipeWnd : public CBaseWnd {
 > When `CBaseWnd::OnPaint()` runs for this window, which `RenderDirect` is executed?
 > A. `CBaseWnd::RenderDirect` · B. `CPipeWnd::RenderDirect` · C. both, base first · D. compile error
 
-Choice-UI `question` (only after the blocks were delivered verbatim, see SKILL.md "Delivery"; it must still be answerable if everything above it is hidden):
+Pick-list `question` (it must still be answerable if everything above it is folded away):
 `CPipeWnd : public CBaseWnd · RenderDirect is virtual in CBaseWnd, overridden in CPipeWnd · CBaseWnd::OnPaint() calls RenderDirect() on a CPipeWnd object. Which RenderDirect runs?`
-Option descriptions stay empty.
+Options: `label` `A`–`D`, `description` the option text word for word (`CBaseWnd::RenderDirect`, `CPipeWnd::RenderDirect`, …), nothing else.
 
 **Bad** (a call whose effect decides the answer is not shown):
 ```cpp
