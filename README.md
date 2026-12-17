@@ -7,7 +7,7 @@
 **Understand code, or anything else, by talking it through with a cat.**
 
 An AI cat walks you through a codebase, a PR, your own question, or any topic or document, one stage at a time.
-It explains, shows the real code, asks you to think, and reads your answer to decide what comes next: go deeper, move on, or explain again more simply.
+It explains with the code's own names, shows the real code, works one example with you, and only then asks you to think about what it taught. Your answer decides what comes next: go deeper, move on, or explain again more simply.
 
 [English](README.md) · [한국어](README.ko.md)
 
@@ -18,7 +18,7 @@ It explains, shows the real code, asks you to think, and reads your answer to de
 ```text
 > 🐾 Review-Nyangi has arrived-nya! Let's tour `order-api` the way a team onboards a new colleague, meow~
 
-📍 Course map 「Onboarding: the Pizza Place order server」
+📍 Course map 「Onboarding: order-api」
 CH 1. Overview and structure map: what it does, how the layers connect
 CH 2+. Flows × 2–3: Nyangi recommends, you pick
 CH R. Common rules and your first task
@@ -73,11 +73,11 @@ The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for 
 | | Feature | What happens |
 |---|---|---|
 | 🗺️ | **Data-flow stages** | The code is split along the path the data travels (entry → validation → logic → storage → response), not file by file, into 3–5 chapter-sized stages. A "parcel" shows where the data is at every stage. |
-| 📖 | **Explain first, then ask** | Each stage first explains the idea in plain words with an analogy from one consistent "world", then walks through the real code (`path:lines`) where it lives, sums it up, and only then asks. The question can be answered from that explanation alone. For non-code topics the code walk becomes **key evidence** with its page, section or source. |
+| 📖 | **Teach, try one, then ask** | Each stage explains the idea in plain words using the code's own names, walks through the real code (`path:lines`) where it lives, works one example of exactly the reasoning the question needs (**Let's try one**), sums it up, and only then asks about a new case. **Nothing you were not taught is ever asked.** Analogies are seasoning: one line, only for a concept you said you did not know (`analogy more` / `analogy off`). For non-code topics the code walk becomes **key evidence** with its page, section or source. |
 | ❓ | **Thinking questions, not tests** | Each stage ends with one question that makes you think: a prediction, a "what if this line were gone?", a why. It is self-contained (the class lines, signatures and the call it is about are right there, every name and constant defined), and the explanation above it is all you need. Your answer is judged for understanding, not wording, and never scored. |
 | 🔄 | **Explained again, more simply** | If your reply shows it did not land, there is no hint ladder and no "try again": Nyangi names the mix-up kindly, explains from another side in smaller steps with commented code, and checks with a new, easier case. If that still does not land, it finds out why (a missing prerequisite, a lost thread) and helps there. |
 | 🧭 | **You steer** | Once a stage lands, pick where to go: deeper into a detail, sideways (who calls this, what if it fails), or the next stage. `next`, `easier` and `deeper` work anytime. |
-| 🎯 | **Warm-up + level test** | A quick "how familiar are you with this stack?" and then 2–3 questions on concepts the code actually uses set the level (Kitten / House Cat / Tiger Cat), which adapts as you go. |
+| 🎯 | **Warm-up + concept check** | A quick "how familiar are you with this stack?", then a list of the concepts the code actually uses, each with a one-line meaning, to pick the ones you already know. No quiz before teaching. The ones you did not pick are explained right before they are needed; the level (Kitten / House Cat / Tiger Cat) adapts as you go. |
 | 🎓 | **Prerequisite tutorials** | 1–3 steps with a minimal example, then a bridge back to the repo. Always skippable. |
 | 🔀 | **Sub-quests** | Ask your own question at any point and it becomes a mini quest. The main quest waits and resumes afterwards. |
 | 👑 | **Finale + clear report** | You explain the whole flow to Nyangi in your own words and it fills the gaps; then 2–3 new situations (the same pattern elsewhere, a failure, a change request) to apply it; then a flow diagram, summary and review list. |
@@ -85,7 +85,7 @@ The name comes from the same place. "리트냥이" (LEET + *nyangi*, Korean for 
 | 📍 | **Easy-to-read messages** | Every message is made of labeled blocks, each with one emoji: 📍 status, 🐾 Nyangi's talk, ✅/🔄 response, 📖 explanation, ❓ thinking question, 🧭 where to next. Everything you need is in the message; you never have to open files or search. |
 | ⚙️ | **Written ahead, updated in the background** | The whole quest is written into a quest file up front, so the conversation never waits. Side paths, tutorials, sub-quests and re-leveling are written by a background subagent (in Claude Code) while you keep talking. |
 | 💾 | **Save & resume** | A copy-pasteable save block (and a file when possible). Paste it later to continue, even in a new chat. |
-| 🌏 | **12 languages** | Country-specific cat speech, labels, commands, analogy worlds and technical-term conventions. |
+| 🌏 | **12 languages** | Country-specific cat speech, labels, commands, familiar examples and technical-term conventions. |
 
 Modes:
 
@@ -121,9 +121,10 @@ Settings you can change at any time:
 
 | You type | Effect |
 |---|---|
-| `lang ja` (or `언어 일본어`, `言語 英語`…) | Switch language; progress, world and stage names carry over |
+| `lang ja` (or `언어 일본어`, `言語 英語`…) | Switch language; progress and stage names carry over |
 | `cat full` / `cat light` / `cat off` | Cat-speech intensity. `off` is handy for meetings and screen sharing |
 | `level up` / `level down` | Explanation depth and question difficulty |
+| `analogy more` / `analogy off` | More one-line analogies for new concepts / none at all |
 
 Regional variants are picked from your writing (Traditional characters → `zh-TW`, Brazilian usage → `pt-BR`, British spelling → en-GB). Code, identifiers, paths and error text are never translated.
 
@@ -160,7 +161,7 @@ Or both at once from inside a session (Claude Code v2.1.275 or later):
 
 **Update now, by hand**: `/plugin` → **Installed** → review-nyangi → **Update now** (or **Marketplaces** → review-nyangi → **Update marketplace**), or `claude plugin update review-nyangi@review-nyangi` in the shell, then `/reload-plugins`. Note that `/reload-plugins` on its own only reloads the copy already on disk; it does not download anything. `claude plugin list` shows the installed version (the commit it came from). If your machine has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` so installs and updates from inside a session use HTTPS.
 
-**Which version am I running?** The first message ends its recon line with the version (`v1.7.0`). If you still see the old layout (`🔍 Key code`, `💡 Analogy ↔ code`, `Quiz`), you are on an old copy:
+**Which version am I running?** The first message ends its recon line with the version (`v1.8.0`). If you still see the old layout (`🔍 Key code`, `💡 Analogy ↔ code`, `Quiz`), you are on an old copy:
 - run `claude plugin list` and update as above;
 - check for an old manual copy in `~/.claude/skills/review-nyangi` or your project's `.claude/skills/review-nyangi`. A manual copy does not update with the plugin and can be picked instead of it; delete it (or replace it with the new folder) and start a new session.
 
@@ -189,7 +190,7 @@ Start `claude`, then describe what you want to understand, or type `/review-nyan
 | Knowledge quest | "리뷰냥이, 이 정수처리 노트로 퀘스트 하자" (attach the file) · "Review-Nyangi, teach me Bayes' theorem as a quest" · "レビューにゃんこ、この論文をクエストで教えて" |
 | Resume | Paste a `💾 REVIEW-NYANGI SAVE` block, or say "리뷰냥이 이어하기" / "continue review-nyangi" |
 
-The first reply is always a **quest map** (stage names only, no spoilers) and a **warm-up** question (how familiar are you with this stack?). A short code level test follows, one question at a time. Then each stage explains, walks the real code and asks one thinking question; answer with a letter, a number or your own words, or say `easier`, `deeper`, `next`, or ask anything.
+The first reply is always a **quest map** (stage names only, no spoilers) and a **warm-up** question (how familiar are you with this stack?). Then a concept check: pick the concepts you already know (nothing is quizzed before it is taught). Then each stage explains, walks the real code, works one example with you and asks one thinking question about what it taught; answer with a letter, a number or your own words, or say `easier`, `deeper`, `next`, or ask anything.
 
 ### Commands
 
@@ -205,6 +206,7 @@ English commands always work; every locale adds native aliases (see `skills/revi
 | `save` | 세이브 | セーブ | Print a save block |
 | `skip` | 스킵 | スキップ | Skip the tutorial in progress |
 | `level up` / `level down` | 난이도 업 / 다운 | レベルアップ / ダウン | Change difficulty |
+| `analogy more` / `analogy off` | 비유 더 / 비유 끄기 | たとえ多め / たとえなし | More or no analogies |
 | `answer only` | 정답만 | 答えだけ | Skip the quest and just answer the question |
 | `lang <code>` | 언어 | 言語 | Switch language |
 | `cat full/light/off` | 냥체 풀/살짝/끄기 | 猫語 全開/控えめ/オフ | Cat-speech intensity |
@@ -236,8 +238,8 @@ More: full transcripts in [`docs/demo.md`](docs/demo.md), and complete walkthrou
 
 ```mermaid
 flowchart TD
-  R["Recon: one data flow, a parcel, a world, side paths"] --> M["Quest map + warm-up, then level test (one question at a time)"]
-  M --> S["STAGE n: explanation + code walk → one thinking question"]
+  R["Recon: one data flow, a parcel, side paths"] --> M["Quest map + warm-up, then concept check"]
+  M --> S["STAGE n: explanation + code walk + let's try one → one thinking question"]
   S --> A{"Your reply"}
   A -- "it landed" --> B{"Where to next?"}
   B -- "deeper / sideways" --> P["Side path"] --> B
@@ -264,8 +266,8 @@ review-nyangi/
 │       ├── onboarding.md      # mode A: onboarding course for a whole repo, onboarding pack
 │       ├── quest-engine.md    # quest file, background quest writer, concurrency
 │       ├── knowledge-quests.md# mode D: any topic or document, evidence and sources
-│       ├── quiz-patterns.md   # thinking questions, re-explanations, branches, level tests
-│       ├── prereq-tutorials.md# 18 prerequisite concepts with analogies and examples
+│       ├── quiz-patterns.md   # thinking questions, taught-before-asked, re-explanations, branches, concept checklists
+│       ├── prereq-tutorials.md# 18 prerequisite concepts with minimal examples
 │       ├── example-session.ko.md
 │       └── example-session.en.md
 ├── evals/                     # test cases for `claude plugin eval`

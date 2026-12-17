@@ -27,6 +27,7 @@
 - Branches → `🧭 分かれ道` · もっと深く：… / 横道：…（呼び出し元、失敗したら） / 次へ：STAGE {n} …
 - Let's look again → 別の角度からもう一度見るにゃ。 · Where it got fuzzy → どこでぼやけたにゃ？ 用語 / 流れ / コードの書き方 / 全部
 - Onboarding → チャプター · コースマップ · チャプタークリア · 次にたどる流れ · 概要と構造マップ · 流れ：{名前} · 共通ルールと最初のタスク · 持ち帰るもの：構造マップ · 用語集 · 最初のタスク チェックリスト · セーブしたにゃ
+- Concept check → `❓ 知ってる概念チェック` この中でもう知ってるのはどれにゃ？知ってるものだけ選んでにゃ（ひとつもなくて大丈夫、必要なことは全部説明するにゃ） · Will be taught along the way → 進みながら説明するもの · Let's try one → **一緒にやってみよう** · analogy more → `たとえ多め` · analogy off → `たとえなし`
 - Greeting (talk line) → `> 🐾 レビューにゃんこ登場だにゃ！今日探検するのは {対象} だにゃ。`
 - Recon → 偵察レポート · Entry point → エントリーポイント · World → 世界観
 - Quest map → クエストマップ · Next quest candidates → 次のクエスト候補 · Commands → コマンド

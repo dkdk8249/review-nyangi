@@ -19,7 +19,7 @@ A named feature ("how does the calculate button work?"), a snippet or a few file
 ## 1. Course shape
 
 ```
-[warm-up + level test]
+[warm-up + concept check]
 CH 1  Overview and structure map        2–3 stages
       → Nyangi recommends 3–5 flows, the user picks one
 CH 2  Flow: {picked flow}               2–4 stages (a flow quest)
@@ -49,7 +49,7 @@ Wider than a flow quest, still without reading the repo end to end. Gather:
 > 🐾 {Greeting}. Today we tour `{repo}` the way a team onboards a new colleague.
 
 📍 {Course map} 「{course name}」
-{Recon}: {stack} · {projects/modules count} · {one sentence: what the program does and for whom} · {World}: {analogy world}
+{Recon}: {stack} · {projects/modules count} · {one sentence: what the program does and for whom}
 CH 1. {Overview and structure map}: {what it does, the modules and how they connect}
 CH 2+. {Flow} × {2–3}: {Nyangi recommends candidates after CH 1, you pick}
 CH R. {Common rules and your first task}: {house rules, where to start a change}
@@ -61,7 +61,7 @@ CH R. {Common rules and your first task}: {house rules, where to start a change}
 1. … 2. … 3. … 4. …
 ````
 
-Do not list the flow candidates yet: they are offered with reasons after the user has seen the structure map. Then the level test as in SKILL.md [2], then CH 1.
+Do not list the flow candidates yet: they are offered with reasons after the user has seen the structure map. Then the concept check as in SKILL.md [2], then CH 1.
 
 ## 4. Chapter 1: overview and structure map
 
@@ -70,12 +70,14 @@ Two or three stages, each in the normal stage layout (explanation → short code
 **STAGE 1 · What this program does**
 - Explain in plain words: who uses it, for what, the 3–6 main features, and the domain terms that will come up (each once, with its code name). This is a conversation about the product, not about files.
 - Real evidence, short: the menu/command list, the route table or the main window's feature list (`path:lines`), 5–12 lines.
+- Rehearse before asking: walk one feature through the explanation ("saving a file goes to the Doc module") before asking about another.
 - Thinking question about the product, e.g. "A user wants to {task}. Which of these features do they reach for first, and which module do you expect to handle it?" (the explanation has told them which module does what).
 
 **STAGE 2 · The structure map**
-- Show the map as a small diagram (mermaid when the client renders it; otherwise an indented text tree) with 4–8 boxes: modules/projects, their one-line roles and the direction of dependencies. Then explain it like a building tour: which floor does what, who is allowed to call whom, and why it is split that way.
+- Show the map as a small diagram (mermaid when the client renders it; otherwise an indented text tree) with 4–8 boxes: modules/projects, their one-line roles and the direction of dependencies. Then explain it with the real module names: what each one does, who is allowed to call whom, and why it is split that way.
 - Real evidence: project references or imports that prove an arrow (`*.vcxproj`/`*.csproj` references, `#include`/`using`/`import` lines), 3–8 lines.
 - A "where things live" table: folder or project → role → 1–2 key files.
+- Rehearse before asking: place one existing feature on the map step by step ("the coupon discount is computed in services because…") before asking where a new one goes.
 - Thinking question about the map, e.g. "A new {domain} calculation is needed. In which module would it live, and why there and not in {other}?" or "Can {low-level module} call into {UI module}? What would that break?"
 
 **STAGE 3 (optional) · How one action crosses the layers**
@@ -101,7 +103,7 @@ After CH 1 (and after every flow chapter), recommend flows and let the user choo
 
 ## 6. Flow chapters
 
-A flow chapter is a flow quest (SKILL.md [1]–[6]) for the picked flow, in 2–4 stages, with the course's world and level. Additions:
+A flow chapter is a flow quest (SKILL.md [1]–[6]) for the picked flow, in 2–4 stages, at the course's level. Additions:
 - The first stage opens by placing the flow on the structure map from CH 1 ("this flow starts in the UI module, calls into Calc, comes back through Doc").
 - Explanations lead and code follows: a stage has 2–3 short excerpts (Level 1–2: 4–8 lines each; Level 3: up to 15), each introduced by one sentence saying what to look at and followed by what it means. Prefer one clear excerpt over four marked-up ones.
 - New domain terms go into the glossary as they appear.

@@ -17,7 +17,7 @@ The guide (the agent talking to the user) should never make the user wait while 
 
 | Role | Does | Never does |
 |---|---|---|
-| **Guide** (main agent) | Recon outline, first message, warm-up and level test, reads `ready` sections and presents them, judges understanding against the stored key, answers from the stored re-explanation and easier check, starts writer tasks | Waits on a long authoring job when a `ready` section or a quick inline step can keep the user moving |
+| **Guide** (main agent) | Recon outline, first message, warm-up and concept check, reads `ready` sections and presents them, judges understanding against the stored key, answers from the stored re-explanation and easier check, starts writer tasks | Waits on a long authoring job when a `ready` section or a quick inline step can keep the user moving |
 | **Quest writer** (subagent, run in the background) | Authors all stages after the outline; writes deeper branches, tutorials, new re-explanations and sub-quests on demand; rewrites upcoming stages after a level change | Talks to the user; edits sections the guide is presenting (status `live`) |
 
 Use subagents where the environment offers them (Claude Code's Agent/Task tool with background runs, Cowork). Where it does not, see §7.
@@ -34,13 +34,16 @@ Markdown, one section per unit, each with a status line so the guide and the wri
 ```markdown
 # QUEST: {quest name}
 lang: ko · cat: full · mode: A · level: 2 · target: {target} · base: {commit/doc version}
-world: {analogy world} · parcel: {parcel}
+world: {analogy world, if any} · parcel: {parcel}
 user-state: familiarity=a-little knows=[layered-arch] weak=[pydantic-validation] unknown=[] revisited=[2]
 current: STAGE 2 · branches shown
+taught: 422-before-handler (STAGE 1) | depends-runs-provider (STAGE 2) | lru-cache-one-instance (SUB 1)   # what the user has been told; questions may rely only on these
 
-## LEVEL-TEST
+## CONCEPT-CHECK
 status: ready
-### Q1 (measures: layered-arch)
+concepts: layered-arch (one-line meaning) | async-await (…) | pydantic-validation (…) | dependency-injection (…)
+### (old LEVEL-TEST sections in existing quest files are ignored)
+### Q1 (example of an old entry)
 context: |
   ```python
   # app/routers/orders.py:15
@@ -54,7 +57,7 @@ answer: B
 status: ready            # outline | draft | ready | live | done
 prereqs: [http-routing]  # concepts the question needs
 parcel: …
-explanation: |           # plain words with the analogy woven in; states every rule the question needs
+explanation: |           # plain words with real names; states every rule the question needs; optional one-line analogy
   …
 code-walk: |             # 2–4 excerpts with path:lines and what to notice
   …
@@ -69,6 +72,8 @@ question:
   question: …
   options: A. … | B. … | C. … | D. …
   answer: B
+  relies-on: [422-before-handler]      # every step must be in `taught` before this question is shown
+  rehearsal: quantity 25 → le=20 fails → 422, handler never runs   # the worked example in the explanation
   why: …                 # shown after an understood reply
   misconceptions: A → … (prereq: pydantic) | C → … (detail: when the check runs) | D → … (thread)
   re-explain: |          # the easier, more detailed explanation from another angle
@@ -103,9 +108,9 @@ explain-back: {prompt + stage anchors + the points a full explanation covers}
 ## 4. Flow
 
 **Start**
-1. Guide: light recon → stage outline (names, files, prerequisites, branch candidates per stage) → writes the quest file with `status: outline` sections and the level-test questions.
+1. Guide: light recon → stage outline (names, files, prerequisites, branch candidates per stage) → writes the quest file with `status: outline` sections and the concept-check list.
 2. Guide starts the writer in the background: "author every stage and the finale in full" (task W1, §5).
-3. Guide sends the first message (map + warm-up) without waiting. By the end of the level test, early stages are usually `ready`.
+3. Guide sends the first message (map + warm-up) without waiting. By the end of the concept check, early stages are usually `ready`.
 
 **Understood**
 - Mark the question answered, show `why`, then the stage's branches. Start W6 in the background for the branch candidates most likely to be picked (deeper first), so a pick is answered at once.
@@ -138,12 +143,12 @@ prereq-tutorials.md, the locale file for {lang}, and knowledge-quests.md if mode
 Quest file: {path}. Fill every section with status: outline, in order, setting each to ready as you finish it.
 Target: {target}. Level: {level}. User state: {user-state}.
 Rules: the goal is understanding through conversation, not testing. Each stage is a chapter: a plain-words
-explanation with the analogy woven in that states every rule its question needs, 2-4 real excerpts with
+explanation in the code's own terms (an analogy only as an optional one-line aside) that states every rule its question needs, a worked example that rehearses the question's reasoning on a sibling case, 2-4 real excerpts with
 path:lines and what to notice, a takeaway, then one thinking question. Every question has a self-contained
 context block (class/inheritance lines, signatures, the call line, "..." for the rest) so someone who has never
 seen this repo can answer from it alone; every name, number, ID or constant in it is defined on screen
 (#define ID_FILE_SAVE 2001 // the Save command's ID). Never ask the user to open, search or run anything.
-Per question: answer, why, the misunderstanding behind each wrong option, a re-explanation from another angle
+Never ask about anything the user was not taught in this session: per question list its relies-on steps and where each was taught. Per question: answer, why, the misunderstanding behind each wrong option, a re-explanation from another angle
 (smaller steps, commented code), and an easier check on a new small case. 2-3 branch candidates per stage.
 Write in {lang} with cat speech {cat} per the locale file. Do not talk to the user.
 ```

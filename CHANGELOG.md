@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0 — 2026-12-17
+- **Never ask what was not taught**: the rule above all others. Before any question (stage, side path, sub-quest, tutorial check, easier check, finale), its answer is written privately as 1–4 reasoning steps, and each step must already be in an explanation the user saw in this session. Facts visible only in code, in unseen files or in assumed general knowledge do not count. The finale may use new situations, but only reasoning taught in this run (e.g. the coupon-repository question only after the `lru_cache` sub-quest).
+- **Rehearse before asking (Let's try one / 같이 해 보기)**: every stage walks the exact reasoning the question needs once on a sibling case, step by step, to its result; the question then asks a new case. The quest file tracks a `taught` ledger and each question's `relies-on` and `rehearsal`.
+- **Concept check replaces the level test**: instead of quizzing before teaching, the user picks the prerequisite concepts they already know from a list with one-line meanings. Unpicked concepts are taught right before the stage that needs them; the level comes from the warm-up and the picks.
+- **Code first, analogies as seasoning**: explanations, stage names, the map and the parcel use the code's real names. An analogy is optional, one sentence after the technical point, only for a concept new to the user; none at level 3. No more analogy worlds that stand in for the code. New commands `analogy more` / `analogy off`.
+- Examples rewritten code-first with rehearsals (and a sub-quest that now shows the `404` lookup it asks about); demos, READMEs, locales (concept check, Let's try one, analogy commands) and evals updated; new graders for taught-before-asked and technical stage names. Version tag `v1.8.0`.
+
 ## 1.7.0 — 2026-12-09
 - **Whole repo = onboarding course**: a request to understand a whole repository now runs like a team onboarding a new colleague: CH 1 overview and structure map (what it does, domain terms, modules and dependency arrows, where things live) → flow chapters the user picks from Nyangi's recommendations (trigger, modules, reason; recommended first) → CH R common rules and the first task → finale (explain the whole system back, apply it). A single feature, snippet or a few files stays a flow quest. New reference `onboarding.md`.
 - **Chapter clear**: every chapter ends with a three-line recap, an automatic save and the next choices.

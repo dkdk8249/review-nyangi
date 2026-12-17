@@ -6,9 +6,10 @@ First-turn outputs of Review-Nyangi on the sample material in [`examples/`](../e
 
 How to read them:
 - Every message is made of blocks, each with one emoji: `📍` status, `> 🐾` Nyangi's talk, `✅`/`🔄` response, `📖` explanation, `❓` thinking question, `🧭` where to next. There are no other emoji.
-- The goal is understanding the code by talking it through, not passing quizzes. The first reply is the map and a short warm-up question; a code level test follows one question at a time.
+- The goal is understanding the code by talking it through, not passing quizzes. The first reply is the map and a short warm-up question; then a concept check (pick the concepts you already know). Nothing you have not been taught is ever asked.
+- Explanations use the code's own names; an analogy appears only as one line for a concept you said you did not know.
 - A whole repository is an onboarding course: overview and structure map first, then the flows you pick from Nyangi's recommendations, then the house rules and your first task. A single feature is a flow quest.
-- A stage is a chapter: most of it is the explanation and code walk, then one thinking question that the explanation alone lets you answer. If your reply shows it did not land, Nyangi explains again more simply and checks with a new small case; if it did, you pick where to go next (deeper, sideways, next stage).
+- A stage is a chapter: the explanation and code walk, then **Let's try one** (the same reasoning the question needs, worked through once on a similar case), then one thinking question on a new case. If your reply shows it did not land, Nyangi explains again more simply and checks with a new small case; if it did, you pick where to go next (deeper, sideways, next stage).
 - Everything you need is in the message. Options are printed as text and you answer by typing; a pick list (`AskUserQuestion`) is used only after the message itself has been shown in full.
 
 For full multi-turn walkthroughs (stages, easier re-explanations, branches and side paths, tutorials, sub-quests, save, the finale and the clear report) see [`example-session.ko.md`](../skills/review-nyangi/references/example-session.ko.md) and [`example-session.en.md`](../skills/review-nyangi/references/example-session.en.md). Knowledge quests are described in [`knowledge-quests.md`](../skills/review-nyangi/references/knowledge-quests.md).
@@ -38,7 +39,7 @@ For full multi-turn walkthroughs (stages, easier re-explanations, branches and s
 > 🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 「정수 처리 공정」이다냥.
 
 📍 퀘스트 맵 「물방울 하나의 여행」
-정찰: 첨부 노트 `water-treatment-notes.md` (7개 절 + 한 줄 요약) · 이 노트를 근거로 진행하고, 노트에 없는 내용은 출처나 "일반 지식"이라고 표시한다냥 · 세계관: 냥이네 대청소 (흩날리는 먼지를 물로 엉기게 하고, 뭉치로 키우고, 쓸어 담고, 닦고, 살균하는 순서) · 택배: 강에서 막 들어온 물방울 하나
+정찰: 첨부 노트 `water-treatment-notes.md` (7개 절 + 한 줄 요약) · 이 노트를 근거로 진행하고, 노트에 없는 내용은 출처나 "일반 지식"이라고 표시한다냥 · 택배: 강에서 막 들어온 물방울 하나 · v1.8.0
 1. 받아서 섞기: 착수정과 응집제 혼화
 2. 뭉치 키워 가라앉히기: 플록 형성과 침전
 3. 걸러서 지키기: 여과, 소독, 공급
@@ -65,8 +66,8 @@ For full multi-turn walkthroughs (stages, easier re-explanations, branches and s
 ````markdown
 > 🐾 レビューにゃんこ登場だにゃ！今日は `order-api` を、新しく入ったチームメンバーのオンボーディングみたいに一緒に回るにゃ。
 
-📍 コースマップ「ラーメン屋の注文サーバー オンボーディング」
-偵察：Python · FastAPI · Pydantic v2 · 6つの部分（routers, services, repositories, schemas, models, deps）· カフェアプリからの注文を受けて金額を計算し保存するAPI · 世界観：ラーメン屋の食券機 · v1.7.0
+📍 コースマップ「order-api オンボーディング」
+偵察：Python · FastAPI · Pydantic v2 · 6つの部分（routers, services, repositories, schemas, models, deps）· カフェアプリからの注文を受けて金額を計算し保存するAPI · v1.8.0
 CH 1. 概要と構造マップ：何をするサーバーか、層がどう分かれてつながっているか
 CH 2+. 流れ 2〜3本：CH 1 が終わったらにゃんこが候補をすすめて、キミが選ぶにゃ
 CH R. 共通ルールと最初のタスク：このレポの決まりごと、機能を足すときどこから触るか
@@ -94,9 +95,9 @@ Python と FastAPI はどのくらい慣れてるにゃ？ 番号でも、自分
 > 🐾 Review-Nyangi has arrived-nya! You asked a question, so today it's a question quest, meow~ At the end you'll answer it yourself-nya.
 
 📍 Quest map 「Where Did My Coupon Go?」 · Your question: "Where and how is the coupon discount calculated?"
-Recon: Python · FastAPI · 3 files on the path (`app/schemas.py`, `app/services/order_service.py`, `app/repositories/coupon_repo.py`) · World: the Pizza Place (a coupon code clipped to the order slip travels past the register until it turns into money off)
-1. From the slip to the binder: where the code rides and how it is looked up
-2. Turning a code into money off: the discount line and what it subtracts from
+Recon: Python · FastAPI · 3 files on the path (`app/schemas.py`, `app/services/order_service.py`, `app/repositories/coupon_repo.py`) · v1.8.0
+1. From the request to the coupon lookup: where `coupon_code` travels and how the coupon is found
+2. The discount line: how the discount is computed and what it is subtracted from
 Finale: answer your own question
 Commands: `next` · `easier` · `deeper` · `hint` · `map` · `save` · `answer only` · `lang <code>` · `cat full/light/off` · ask anything anytime-nya (it opens a sub-quest)
 
@@ -121,12 +122,12 @@ How familiar are you with Python and FastAPI-nya? A number or your own words bot
 > 🐾 리뷰냥이 등장이다냥! 오늘 탐험할 곳은 `PipeFlowCalc`다냥.
 
 📍 퀘스트 맵 「계산 버튼 한 번의 여행」
-정찰: C# · .NET 8 · WPF · 직접 만든 MVVM(`ViewModelBase`, `RelayCommand`) · 진입점 `App.xaml.cs`의 `OnStartup` · 세계관: 냥냥 방송국 (시청자가 보낸 사연 문자(관경·유량)가 접수되고, 계산실을 거쳐 생방송 자막(유속)으로 뜨기까지)
-1. 방송국과 화면 연결: 시작 시 ViewModel을 화면에 붙이기
-2. 사연 접수와 방송 버튼: 입력 바인딩과 계산 명령
-3. 계산실: 유속 계산 서비스
-4. 생방송 자막: 결과가 화면에 뜨기까지(변경 알림)
-마무리: 자막 대추적 · 다음 퀘스트 후보: 숫자가 아닌 값을 넣었을 때의 흐름, 계산 버튼이 켜지고 꺼지는 흐름
+정찰: C# · .NET 8 · WPF · 직접 만든 MVVM(`ViewModelBase`, `RelayCommand`) · 진입점 `App.xaml.cs`의 `OnStartup` · 계산 버튼을 누르면 관경·유량으로 유속을 계산해 화면에 띄우는 흐름 · v1.8.0
+1. 시작과 화면 연결: `OnStartup`에서 `MainViewModel`을 `DataContext`로
+2. 입력 바인딩과 계산 명령: `DiameterMm` 바인딩, `CalculateCommand`
+3. 유속 계산 서비스: 관경·유량 → 유속
+4. 결과 표시: `VelocityText`와 `PropertyChanged`
+마무리: 계산 버튼 대추적 · 다음 퀘스트 후보: 숫자가 아닌 값을 넣었을 때의 흐름, 계산 버튼이 켜지고 꺼지는 흐름
 명령어: 다음 · 더 쉽게 · 더 깊게 · 힌트 · 맵 · 세이브 · 난이도 업/다운 · 궁금한 건 언제든 물어보라냥 (서브 퀘스트가 열린다냥)
 
 ❓ 몸풀기
@@ -149,10 +150,10 @@ C#이랑 WPF는 얼마나 익숙하냥? 번호로 답해도 되고 편하게 말
 ````markdown
 > 🐾 리뷰냥이 등장이다냥! 이번엔 변경분 퀘스트다냥. 탐험할 곳은 `order-api`의 `fix/coupon-expiry` 브랜치다냥.
 
-📍 퀘스트 맵 「쿠폰 창구 리모델링」
-정찰: Python · FastAPI · 변경 파일 1개 `app/services/order_service.py` (+10 / −1) · 커밋 "fix: reject expired coupons, add min order and discount cap" · 세계관: 냥냥 카페 쿠폰 창구 (주문서에 붙은 쿠폰이 창구에 도착해 할인 금액으로 바뀌기까지, 새로 생긴 검문소들)
-1. 브리핑과 유통기한 검사대: 왜 고쳤고, 만료 쿠폰은 어떻게 막히나
-2. 문턱과 상한선: 최소 주문 금액과 할인 상한
+📍 퀘스트 맵 「쿠폰 검사 강화 PR」
+정찰: Python · FastAPI · 변경 파일 1개 `app/services/order_service.py` (+10 / −1) · 커밋 "fix: reject expired coupons, add min order and discount cap" · v1.8.0
+1. 브리핑과 만료 검사: 왜 고쳤고, 만료 쿠폰은 `_discount_for`에서 어떻게 막히나
+2. 최소 주문 금액과 할인 상한: 새로 생긴 두 조건
 마무리: 파급효과 추적과 리뷰어 되기 · 다음 퀘스트 후보: 주문 생성 전체 흐름(레포 퀘스트), 쿠폰 조회 API 흐름
 명령어: 다음 · 더 쉽게 · 더 깊게 · 힌트 · 맵 · 세이브 · 난이도 업/다운 · 궁금한 건 언제든 물어보라냥 (서브 퀘스트가 열린다냥)
 
@@ -202,31 +203,36 @@ This one shows a full stage-style message: talk, status, explanation (with the c
 > 🐾 다시 왔냥! 반갑다냥. 세이브 시점 `3ca606b` 이후 `app/` 아래 파일은 하나도 안 바뀌어서 계획 그대로 간다냥.
 
 📍 지난 줄거리
-- STAGE 1 주문이 들어오는 길: 주문서는 `/orders` 창구로 들어오고, 규칙에 어긋나면 422로 바로 반송되며 함수는 실행조차 안 된다냥.
+- STAGE 1 주문이 들어오는 길: `POST /orders`의 JSON은 `create_order`가 불리기 전에 `OrderCreate` 규칙으로 검사되고, 어긋나면 422로 돌아가며 함수는 실행되지 않는다냥.
 - STAGE 2 일을 맡을 직원: `Depends` 이야기를 하다가 `lru_cache`가 궁금해져서 서브 퀘스트로 들어왔었다냥.
 
 📍 서브 퀘스트 · 「`lru_cache`는 왜 붙어 있냥?」 · 메인 STAGE 2 ⏸ │ 서브 S1 ▶ · 내 질문에 답하기
 (바로 답만 듣고 싶으면 `정답만`이라고 하라냥)
 
 📖 설명
-`@lru_cache`는 함수가 처음 실행됐을 때의 결과를 기억해 두었다가, 같은 인자로 다시 불리면 실행하지 않고 기억해 둔 걸 돌려주는 장식이다냥. `get_order_repo`는 인자가 없으니, 붙어 있으면 앱이 도는 동안 언제 불러도 **같은** `OrderRepository` 하나가 나온다냥. 이게 중요한 이유는 주문이 DB가 아니라 저장소 객체 안의 딕셔너리(메모리)에 적히기 때문이다냥. 손님이 올 때마다 장부를 새 공책으로 바꾼다면, 어제 적은 주문이 오늘 공책에는 없을 거다냥.
+`@lru_cache`는 함수가 처음 실행됐을 때의 결과를 기억해 두었다가, 같은 인자로 다시 불리면 실행하지 않고 기억해 둔 결과를 돌려주는 데코레이터다냥. `get_order_repo`는 인자가 없으니, 붙어 있으면 앱이 도는 동안 몇 번을 불러도 **같은** `OrderRepository` 객체 하나가 나온다냥. 이게 중요한 이유는 주문이 DB가 아니라 그 객체의 딕셔너리 `self._orders`(메모리)에 저장되기 때문이다냥. 주문 조회(`GET /orders/{order_id}`)는 그 딕셔너리에서 주문을 찾고, 없으면 404 "order not found"를 돌려준다냥.
 
 **코드에서 보면** `app/deps.py:10-12`, `app/repositories/order_repo.py:9-10`
 ```python
-@lru_cache                                   # ← 1
+@lru_cache                                   # 처음 결과를 기억해 둔다
 def get_order_repo() -> OrderRepository:
     return OrderRepository()
 def __init__(self) -> None:
-    self._orders: dict[str, Order] = {}      # ← 2
+    self._orders: dict[str, Order] = {}      # 주문이 저장되는 딕셔너리
 ```
-1이 "처음 만든 걸 기억해 둬"라는 표시이고, 2가 주문이 실제로 적히는 공책이다냥.
 
-**정리**
-- `lru_cache` + 인자 없음 = 앱 전체에서 저장소 하나.
-- 주문은 그 저장소 안 딕셔너리(메모리)에만 있다냥.
+**코드에서 보면** `app/routers/orders.py:30-32` (주문 조회)
+```python
+    order = await service.orders.get(order_id)   # 딕셔너리에서 찾고
+    if order is None:
+        raise HTTPException(status_code=404, detail="order not found")   # 없으면 404
+```
+
+**같이 해 보기**
+지금처럼 `@lru_cache`가 붙어 있을 때: 주문을 만들 때 `get_order_repo()`가 처음 실행되어 `OrderRepository` 객체 X가 생기고, 주문이 X의 `_orders`에 저장된다냥. 조회할 때 `get_order_repo()`를 다시 부르면 `lru_cache`가 기억해 둔 X를 돌려주니, X에서 주문을 찾아 정상 응답이 나간다냥.
 
 ❓ 생각해 보기 (예측)
-`@lru_cache`를 지운 상태에서 주문을 하나 만들고, 그 `order_id`로 `GET /orders/{id}`를 부르면 어떻게 될 것 같냥?
+이번엔 `@lru_cache`를 지운 상태다냥. 주문을 하나 만들고, 그 `order_id`로 `GET /orders/{order_id}`를 부르면 어떻게 될까냥?
 ```python
 # app/deps.py:10-12 (lru_cache를 지운 상태)
 def get_order_repo() -> OrderRepository:
@@ -242,7 +248,7 @@ D. 서버가 죽는다
 
 ## 🇰🇷 Korean · a reply that shows it did not land → easier explanation → new check
 
-Nyangi does not repeat the question or hand out a hint. It names the misunderstanding, explains again in smaller steps from another side, and checks with a new, easier case. (Eval case `ko-not-understood-reexplain`.)
+Nyangi does not repeat the question or hand out a hint. It names the misunderstanding, explains again in smaller steps, works the reasoning once more on a similar case (**같이 해 보기**), and only then checks with a new, easier case. (Eval case `ko-not-understood-reexplain`.)
 
 **User**
 
@@ -253,11 +259,11 @@ Nyangi does not repeat the question or hand out a hint. It names the misundersta
 **Review-Nyangi**
 
 ````markdown
-🔄 다시 보자냥 · 답은 B다냥. 규칙(`gt=0`)은 제대로 봤는데, 검사가 **언제** 일어나는지가 엇갈렸다냥. 검사는 함수 안이 아니라 함수 **문 앞**에서 일어난다냥.
+🔄 다시 보자냥 · 답은 B다냥. 규칙(`gt=0`)은 제대로 봤는데, 검사가 **언제** 일어나는지가 엇갈렸다냥. 검사는 `create_order` 안이 아니라 `create_order`를 부르기 **전에** 일어난다냥.
 > 🐾 여기가 FastAPI에서 제일 헷갈리는 데라냥. 순서대로 천천히 가 보자냥.
 
 📍 STAGE 1/4 · 주문이 들어오는 길 (이어서)
-진행 1 ▶ · 2 · 3 · 4 · 마무리 · 택배: 손님이 보낸 `POST /orders` JSON 주문서
+진행 1 ▶ · 2 · 3 · 4 · 마무리 · 택배: 손님이 보낸 `POST /orders` JSON
 
 📖 설명
 요청 하나가 들어오면 FastAPI가 하는 일을 순서대로 적으면 이렇다냥.
@@ -265,14 +271,20 @@ Nyangi does not repeat the question or hand out a hint. It names the misundersta
 2. 매개변수 목록을 본다. `req: OrderCreate`가 있으니 JSON으로 `OrderCreate`를 만들어 본다.
 3. 만들다가 규칙에 걸리면 여기서 멈추고 422를 돌려준다. `create_order`는 한 줄도 실행되지 않는다.
 4. 다 통과해야 비로소 만들어진 `OrderCreate`를 들고 `create_order`를 부른다.
-카페로 치면 카운터 냥이(`create_order`)는 검수 냥이가 도장을 찍어 준 주문서만 받는다냥. 도장을 못 받은 주문서는 카운터까지 오지도 못한다냥.
 
 **코드에서 보면** `app/routers/orders.py:11-12`
 ```python
 async def create_order(
     req: OrderCreate,       # FastAPI가 함수 부르기 전에 이걸 먼저 만든다 (2, 3단계)
 ```
-C처럼 "함수가 실행된 뒤 안에서 실패"하는 건 검사를 다 통과한 다음 함수 안의 코드가 에러를 낼 때다냥. 예를 들어 메뉴판에 없는 메뉴는 검사 규칙에 없으니 통과하고, 함수 안 서비스에서 404가 난다냥.
+```python
+# app/schemas.py:6, 11
+    quantity: int = Field(gt=0, le=20)              # 수량: 0보다 크고 20 이하
+    items: list[OrderItemIn] = Field(min_length=1)  # 메뉴는 최소 1개
+```
+
+**같이 해 보기**
+C처럼 "함수가 실행된 뒤 안에서 실패"하는 건 검사 규칙에 없는 문제일 때다냥. `menu_id`가 `"pizza"`처럼 메뉴판에 없는 값이어도 `menu_id: str`(문자열이면 됨)은 통과하니, 2~4단계를 지나 `create_order`가 실행되고 그 안의 `place_order`가 404를 낸다냥. 반대로 수량 0은 `gt=0`에 걸려 3단계에서 멈추니 함수까지 가지 않는다냥.
 
 ❓ 생각해 보기 (확인)
 이번엔 수량이 아니라 메뉴가 하나도 없다냥. `create_order`는 실행되냥?
@@ -281,8 +293,8 @@ C처럼 "함수가 실행된 뒤 안에서 실패"하는 건 검사를 다 통�
 ```
 ```python
 # app/schemas.py:11
-    items: list[OrderItemIn] = Field(min_length=1)
+    items: list[OrderItemIn] = Field(min_length=1)    # 메뉴는 최소 1개
 ```
 A. 실행된다, 그리고 빈 주문이 저장된다
-B. 실행되지 않는다, 문 앞에서 422로 돌아간다
+B. 실행되지 않는다, 3단계에서 422로 돌아간다
 ````

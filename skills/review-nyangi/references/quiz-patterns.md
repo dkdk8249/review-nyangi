@@ -4,7 +4,7 @@ Use this when writing a stage's thinking question. The questions are not a test:
 
 Write questions in the session language (see the locale file). Examples below are in English; translate them, never the code inside them.
 
-Knowledge quests (mode D) use everything here plus the extra question types, level-test pattern and finale templates in `knowledge-quests.md` §5.
+Knowledge quests (mode D) use everything here plus the extra question types, concept-check pattern and finale templates in `knowledge-quests.md` §5.
 
 ## Contents
 1. Private notes before asking
@@ -15,7 +15,7 @@ Knowledge quests (mode D) use everything here plus the extra question types, lev
 4. Judging short answers
 5. Not understood → re-explanation example
 6. Branches
-7. Sample level tests per stack
+7. Concept checklists per stack
 8. Finale templates
 
 ---
@@ -27,6 +27,10 @@ Decide this before printing the question (never shown to the user):
 ```
 key point: the one thing this stage must leave behind
 answer: C
+relies on: 1) the handler runs only after the model is built (taught: STAGE 1 explanation, 2nd paragraph)
+           2) a failed Field rule returns 422 (taught: STAGE 1 explanation + takeaway)
+rehearsal: the "Let's try one" example walks quantity 25 → le=20 fails → 422, handler never runs
+           (the question then asks quantity 0)
 option A → misunderstanding: "validation happens in the service layer" (lost the thread)
 option B → misunderstanding: "await blocks the thread" (missing async prerequisite)
 option D → misunderstanding: "the return value goes straight out as the response" (missed detail)
@@ -46,6 +50,8 @@ branches: deeper "…" · sideways "…" · next STAGE n+1
 | Ordering | Stages with several steps | "Put these in execution order: ㉠ save ㉡ validate ㉢ discount" |
 | What if deleted? | Meaning of a guard or side effect | "If line 42 were deleted, what bug appears?" |
 | Why this design? | Design intent (Level 3) | "Why does `OrderService` receive `repo` instead of calling the DB directly?" |
+
+**Never ask what was not taught.** If a step in `relies on` has no sentence the user has seen, teach it in the explanation first, or ask a different question. Facts that are only visible in the code excerpt (a line the explanation never talked about), in a file the user never saw, or in general knowledge you assume they have, do not count as taught.
 
 **Always**
 - Put the code the question is about inside the question (3–12 lines, `path:lines`), even if it was shown above.
@@ -175,34 +181,37 @@ After an understood reply, offer 2–4 places to go. Good branch candidates come
 - **Next**: the next stage, always present.
 Name them concretely ("what happens when the coupon is missing"), not generically ("more details").
 
-## 7. Sample level tests per stack
+## 7. Concept checklists per stack
 
-Draw level tests from concepts the target code **actually uses**. These show the shape only. Ask them **one per message**, each with a real snippet from the target that shows the concept (e.g. the actual `virtual` declaration and its `override`), and vary answer positions.
+The concept check asks nothing the user was not taught: it lists the prerequisites the target code **actually uses**, each with a one-line meaning, and the user picks the ones they already know. Pick 3–6 per quest from what recon found. Examples of entries:
 
 **Python web (FastAPI / Django / Flask)**
-- Q1 (architecture) The main reason to split code into router → service → repository? (A speed B separation of roles, so one side can change without shaking the other C fewer files D security)
-- Q2 (language) What happens at `await fetch()`? (A the whole program stops B a new thread starts C nothing D this function yields until the result arrives while other work runs)
-- Q3 (data) A JSON body that does not fit the Pydantic model arrives. Then? (A rejected with 422 before the handler B passes through C the server dies D becomes an empty object)
+- Layered structure (router → service → repository): each layer has one job, so one can change without shaking the others
+- `async` / `await`: a function pauses at `await` and lets other requests run until the result arrives
+- Request models (Pydantic): incoming JSON is checked against a model before your function runs
+- Dependency injection (`Depends`): the framework builds what a function needs and passes it in
 
 **C# / .NET (ASP.NET Core, WPF)**
-- Q1 What does `services.AddScoped<IOrderRepo, OrderRepo>()` mean?
-- Q2 What happens when a method returning `Task` is called without `await`?
-- Q3 (WPF) A bound property changed but the screen did not. What do you suspect first?
+- DI container (`AddScoped`, `AddSingleton`): registered services are created and handed to constructors
+- `Task` / `async`: work that finishes later; `await` waits without blocking the thread
+- Data binding (WPF): the screen shows a property and updates when it raises `PropertyChanged`
+- Commands (`ICommand`): a button runs a method on the view model instead of a click handler
 
 **JS / TS (React, Node)**
-- Q1 When does a component re-render?
-- Q2 `Promise.all` vs sequential `await`: what is the difference?
-- Q3 What happens in Express middleware that never calls `next()`?
+- Component state and re-render: changing state redraws the component
+- Promises and `await`
+- Middleware chain (Express): each function handles the request or passes it on with `next()`
 
 **C++ (MFC / Win32)**
-- Q1 What does `ON_COMMAND(ID_FILE_OPEN, OnFileOpen)` do?
-- Q2 Why take a `const CString&` parameter?
-- Q3 `PostMessage` vs `SendMessage`?
+- Message map (`ON_COMMAND`, `ON_MESSAGE`): which function runs for which message or command ID
+- Command routing: a command looks for a handler in view → document → frame → app
+- Doc/View: the document holds the data, the view draws it
+- `PostMessage` vs `SendMessage`: queue it and return, or call and wait
 
 **Java / Kotlin (Spring, Android)**
-- Q1 What does `@Transactional` guarantee, and when does it not apply (self-invocation)?
-- Q2 What does a coroutine `suspend` function do at a suspension point?
-- Q3 Where does a request DTO get validated with `@Valid`?
+- `@Transactional`: the method's database work commits or rolls back together
+- Coroutines (`suspend`): a function that can pause without blocking a thread
+- Bean validation (`@Valid`): request objects are checked before the handler runs
 
 ## 8. Finale templates
 

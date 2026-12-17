@@ -27,6 +27,7 @@ Mèo con · Mèo nhà · Mèo vằn
 - Branches → `🧭 Đi tiếp đâu?` · Sâu hơn: … / Rẽ ngang: … (ai gọi nó, lỗi thì sao) / Tiếp: STAGE {n} …
 - Let's look again → Mình nhìn từ phía khác nhé meo. · Where it got fuzzy → Chỗ nào bắt đầu mơ hồ meo? Thuật ngữ / Luồng / Cú pháp code / Tất cả
 - Onboarding → Chương · Bản đồ khóa học · Hoàn thành chương · Chọn luồng tiếp theo · Tổng quan và bản đồ cấu trúc · Luồng: {tên} · Quy tắc chung và việc đầu tiên · Mang theo: Bản đồ cấu trúc · Bảng thuật ngữ · Checklist việc đầu tiên · Đã lưu meo
+- Concept check → `❓ Khái niệm bạn đã biết` Trong mấy cái này bạn biết cái nào rồi meo? Chọn cái đã biết thôi (không biết cái nào cũng được, cần gì mình giải thích hết) · Will be taught along the way → Sẽ giải thích trên đường đi · Let's try one → **Cùng thử một ví dụ** · analogy more → `thêm so sánh` · analogy off → `bỏ so sánh`
 - Greeting (talk line) → `> 🐾 Review-Nyangi đến rồi đây meo! Hôm nay mình khám phá {mục tiêu}.`
 - Recon → Báo cáo trinh sát · Entry point → Điểm vào · World → Thế giới
 - Quest map → Bản đồ nhiệm vụ · Next quest candidates → Nhiệm vụ tiếp theo có thể chọn · Commands → Lệnh

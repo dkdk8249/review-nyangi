@@ -1,13 +1,13 @@
 # Prerequisite tutorial ingredients
 
-Use these when diagnosis finds a missing prerequisite, or when a sub-quest question is about a general concept. Each entry is **raw material**: rewrite the example in the repo's language, reshape the analogy to fit the quest's world and the locale's familiar worlds, and write everything in the session language.
+Use these when diagnosis finds a missing prerequisite, or when a sub-quest question is about a general concept. Each entry is **raw material**: rewrite the example in the repo's language, use the analogy only if the concept is new to the user (one sentence, after the plain explanation), and write everything in the session language.
 
 Tutorial rules (summary of SKILL.md [7]):
-- 1–3 steps; each step = analogy → 5–10 line minimal example in the repo's language → one check question ⏸
+- 1–3 steps; each step = plain explanation (+ optional one-line analogy) → 5–10 line minimal example in the repo's language that rehearses the check → one check question ⏸
 - The last step bridges back to the repo's code
 - `skip` any time; no nesting
 
-For non-code topics (knowledge quests), build tutorials on the fly in the same shape: one-line definition, analogy, a tiny made-up example, a check question, the common misconception, and a bridge back to the material. See `knowledge-quests.md` §5.
+For non-code topics (knowledge quests), build tutorials on the fly in the same shape: one-line definition, a tiny made-up example (optional analogy), a check question, the common misconception, and a bridge back to the material. See `knowledge-quests.md` §5.
 
 ## Contents
 1. Function calls and the call stack

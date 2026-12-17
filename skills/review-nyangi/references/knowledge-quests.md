@@ -1,13 +1,13 @@
 # Knowledge quests (mode D): any topic or document
 
-Read this before the first message of a knowledge quest. Everything in SKILL.md still applies: one stage per message, explain first, thinking questions and branches, easier re-explanations when something did not land, warm-up and level test, skippable tutorials, sub-quests, the finale, save, locales and cat speech. This file only replaces the parts that assume code.
+Read this before the first message of a knowledge quest. Everything in SKILL.md still applies: one stage per message, explain first, thinking questions and branches, easier re-explanations when something did not land, warm-up and concept check, never asking what was not taught, skippable tutorials, sub-quests, the finale, save, locales and cat speech. This file only replaces the parts that assume code.
 
 ## Contents
 1. What counts as a knowledge quest
 2. Recon: gathering the material
 3. Choosing the flow and the parcel
 4. Stage message: key evidence
-5. Questions, level test and finale for knowledge
+5. Questions, concept check and finale for knowledge
 6. Accuracy, sources and copyright
 7. Sensitive and time-sensitive topics
 8. Save block for mode D
@@ -36,7 +36,7 @@ The one-line recon report says which of these the quest stands on, e.g. "Recon: 
 
 ## 3. Choosing the flow and the parcel
 
-Code has a data flow; knowledge has a shape. Pick the one that fits and say it in the world line.
+Code has a data flow; knowledge has a shape. Pick the one that fits and say it in the recon line.
 
 | Shape of the topic | Stage order | Parcel (one case that travels through) |
 |---|---|---|
@@ -49,7 +49,7 @@ Code has a data flow; knowledge has a shape. Pick the one that fits and say it i
 
 Stage counts: 3–5 chapter-sized stages for a whole document or broad topic, 1–3 for a narrow question (+ finale). One stage = one chapter of the topic (1–3 closely related ideas) and one leg of the parcel's journey.
 
-Pick an analogy world from the locale file as usual. For knowledge quests the analogy explains the idea; the parcel is a real case from the topic itself. Keep them distinct so the user never mistakes the analogy for the fact.
+Explain with the field's own terms. An analogy is optional, one sentence after the real explanation, only for an idea that is new to the user; the parcel is always a real case from the topic itself, so the user never mistakes the analogy for the fact.
 
 ## 4. Stage message: key evidence
 
@@ -60,7 +60,7 @@ Use the stage layout from SKILL.md [4] (talk → status → explanation → ques
 {Progress} 1 ✓ · 2 ▶ · 3 · {Finale} · {Parcel}: {where the case is now}
 
 📖 {Explanation}
-{3–6 sentences in plain words with the analogy woven in. Introduce every term the question will need.}
+{3–6 sentences in plain words with the field's own terms. Introduce every term and rule the question will need. At most one optional analogy sentence.}
 
 **{In the material}** {location: `file`, p. 12, §3.2 | source name + link | General knowledge (no source)}
 > {a short excerpt in the material's words, or a formula, a small table, or a description of a figure}
@@ -77,7 +77,7 @@ Use the stage layout from SKILL.md [4] (talk → status → explanation → ques
 - Formulas: show them in plain text or LaTeX-style inline (`P(A|B) = P(B|A)·P(A) / P(B)`), then say what each symbol means right under it.
 - Figures: describe what the figure shows and where it is ("Fig. 3-4, p. 31: flow diagram from intake to clear well").
 
-## 5. Questions, level test and finale for knowledge
+## 5. Questions, concept check and finale for knowledge
 
 All question rules from SKILL.md [5] apply, including one question per message and the evidence inside the question (an excerpt, formula or table the question is about, with its location). Extra types that work well outside code:
 
@@ -89,13 +89,13 @@ All question rules from SKILL.md [5] apply, including one question per message a
 | Sort / classify | "Which of these are requirements and which are effects?" |
 | Explain in one sentence | "Say in one sentence why slow mixing comes after fast mixing." Judge the key point, not wording |
 
-**Warm-up, then level test** (one question per message): first "how familiar are you with this topic?", then Q1 big picture ("what is this process for?"), Q2 a key term the material relies on, Q3 a prerequisite skill (units, basic probability, reading a balance sheet). Same answer-position and "don't know" rules.
+**Warm-up, then concept check** (one prompt per message): first "how familiar are you with this topic?", then the prerequisite concepts the material relies on (a key term, units, basic probability, reading a balance sheet), each with a one-line meaning, for the user to pick the ones they know. Nothing untaught is asked.
 
 **Misunderstandings**: wrong options still map to concrete misunderstandings, so the reply tells Nyangi what to re-explain. Typical sources outside code: everyday meaning of a technical word ("pressure", "significant", "interest"), reversing cause and effect, confusing a rule with its exception, ignoring base rates, mixing units.
 
 **Branches**: deeper (a mechanism or exception the stage used), sideways (a related rule, a real-world case, a common mistake), next stage.
 
-**Prerequisite tutorials**: build them on the fly with the same shape as `prereq-tutorials.md` (one-line definition, analogy, minimal example, check question, common misconception, bridge back to the material). A minimal example is a tiny made-up case or number example, labeled as a tutorial example.
+**Prerequisite tutorials**: build them on the fly with the same shape as `prereq-tutorials.md` (one-line definition, minimal example, check question, common misconception, bridge back to the material). A minimal example is a tiny made-up case or number example, labeled as a tutorial example.
 
 **Finale** for knowledge quests: first **explain it back** ("Explain the whole process to Nyangi in a few sentences"; respond with what is right and the 1–3 gaps, each with its evidence), then 2–3 of:
 - **Apply to a new case**: a fresh scenario that needs several stages together.
@@ -125,7 +125,7 @@ cat: full
 mode: D
 target: {topic, or document title/file name}
 base: {document edition/date, or source URLs with access date}
-world: {analogy world}
+world: {analogy world, if any}
 parcel: {the one case that travels through}
 level: 2
 stages:
